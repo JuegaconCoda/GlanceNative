@@ -5,7 +5,7 @@ import com.glancenative.durable.DurableRuntime
 import com.glancenative.kit.AppHooks
 import kotlinx.coroutines.flow.MutableStateFlow
 
-/** In-memory policies. Presentation and recognition preferences do not change read access.           */
+/** In-memory policies. Presentation and recognition preferences do not change read access. */
 internal class ContentPolicies(private val clear: () -> Unit) {
     @Volatile private var values = emptyMap<String, AppContentPolicy>()
     fun snapshot() = values.toMap()

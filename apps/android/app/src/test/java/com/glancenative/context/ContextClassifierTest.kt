@@ -266,14 +266,17 @@ class ContextClassifierTest {
         val before = projectDurableSnapshot(session, epoch, 0, false, 5)!!.body
         assertTrue(before.substringAfter("\"contexts\":").contains("\"DISTANCE\":\"80 m\""))
         assertFalse(projectDurableSnapshot(session, epoch, 0, false, 4)!!.body.contains("\"contexts\""))
-        elapsed = 30_000L
-        assertEquals(ContextReason.INSTRUCTION_STALE, session.contextDiagnostics().single().observation.finding.reason)
-        val stale = session.contextHud(frame)!!
-        assertEquals(HudTemplate.NAVIGATION, stale.template)
-        assertNull(stale.state)
-        assertTrue(stale.fields.isEmpty())
-        assertTrue(projectDurableSnapshot(session, epoch, 0, false, 5)!!.body.substringAfter("\"contexts\":")
-            .contains("\"template\":\"NAVIGATION\",\"state\":null,\"fields\":{}"))
+        // 19D.1.2: the source notification is still active and simply has not been updated. Whatever the silence, the HUD keeps
+        // the last instruction (never a waiting text) and projects it in the signed snapshot.
+        for (silence in listOf(30_000L, 120_000L, 600_000L)) {
+            elapsed = silence
+            val held = session.contextHud(frame)!!
+            assertEquals(HudTemplate.NAVIGATION, held.template)
+            assertEquals(ContextState.NAVIGATING, held.state)
+            assertEquals("80 m", held.fields[ContextField.DISTANCE]?.value)
+            assertEquals("uturn", held.fields[ContextField.MANEUVER]?.value)
+            assertTrue(projectDurableSnapshot(session, epoch, 0, false, 5)!!.body.substringAfter("\"contexts\":").contains("\"DISTANCE\":\"80 m\""))
+        }
         emit("Gira a la izquierda", "navigation")
         assertNull(session.contextHud(frame))
         assertEquals("left", session.contextHud(session.transmittable().single())?.fields?.get(ContextField.DIRECTION)?.value)
@@ -320,14 +323,17 @@ class ContextClassifierTest {
         assertNull(session.contextHud(session.transmittable().single()))
     }
 
-    @Test fun `restored active navigation uses current evidence but never resurrects an old direction`() {
+    @Test fun `restored active navigation shows the current text of the still active notification and never recalculates it`() {
         elapsed = 180_000
         session.receive(source, false, true, { "one" },
             { input("Gira a la derecha en 120 m", "navigation") }, { wall - 150_000 }, reconstructed = true)
         val frame = session.transmittable().single()
         val hud = session.contextHud(frame)!!
         assertEquals(HudTemplate.NAVIGATION, hud.template)
-        assertTrue(hud.fields.isEmpty())
+        // 19D.1.2: the restored notification is still active, so its own current text is the content (not a waiting text), and
+        // nothing is recalculated from the time that passed.
+        assertEquals("right", hud.fields[ContextField.DIRECTION]?.value)
+        assertEquals("120 m", hud.fields[ContextField.DISTANCE]?.value)
         session.updatePolicy(source, full.copy(level = ContentLevel.NOTICE_ONLY, advanced = false))
         assertNull(session.contextHud(frame))
         emit(title = "Actualización")
@@ -376,11 +382,12 @@ class ContextClassifierTest {
         assertEquals(before + 1, session.wireRevision())
         assertEquals("right", session.contextHud(frame)?.fields?.get(ContextField.DIRECTION)?.value)
         assertEquals(ContextReason.FILTER_MATCH, session.contextDiagnostics().single().observation.finding.reason)
+        // 19D.1.2: the notification is still active, so the last instruction stays (it is never replayed as a newer one).
         elapsed = 30_000
-        assertTrue(session.contextHud(frame)?.fields?.isEmpty() == true)
+        assertEquals("right", session.contextHud(frame)?.fields?.get(ContextField.DIRECTION)?.value)
         session.updatePolicy(source, full)
         session.updatePolicy(source, selected)
-        assertTrue(session.contextHud(frame)?.fields?.isEmpty() == true)
+        assertEquals("right", session.contextHud(frame)?.fields?.get(ContextField.DIRECTION)?.value)
         assertNull(emit("150 m").field(ContextField.DIRECTION))
         assertNull(emit("Gira a la derecha\nGira a la izquierda").field(ContextField.DIRECTION))
         assertEquals("left", emit("Gira a la izquierda").field(ContextField.DIRECTION))

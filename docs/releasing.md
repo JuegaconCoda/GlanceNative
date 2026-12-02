@@ -33,16 +33,9 @@ How official Android versions will be published. **Nothing has been published ye
 
 ## Verifying against this source
 
-Since 0.9.0 the official APK is not byte-identical to a build of this tree. The maintainer's build names one internal package, its hook object and two empty hook functions differently (same length), and one connection hint mentions the maintainer's other app instead of "otra app similar". Everything else is the same:
+From 0.9.1 the maintainer's builds and this tree use the same names and texts, so the unsigned official APK and the official plugin package built from this tree are meant to be **byte-identical** to the maintainer's. Build as described in [building.md](building.md), then compare the SHA-256 of the unsigned APK (`app-release-unsigned.apk`) and of the plugin package with those in the [0.9.1 release notes](release-notes-0.9.1.md). The signed APK differs from the unsigned one only by the signature; verify it with `apksigner verify --print-certs` and compare the certificate fingerprint.
 
-- `aapt2 dump badging` and the manifest (`aapt2 dump xmltree --file AndroidManifest.xml`): identical, including the two permissions.
-- `aapt2 dump resources`: identical.
-- `classes.dex`: identical. `classes2.dex`: the same classes and code once those names are mapped; the only other difference is the order of the two empty functions.
-- `assets/dexopt/baseline.prof`: once decompressed, only the 4 bytes of the DEX checksum differ.
-
-The plugin package is not byte-identical either. In the published plugin 0.1.16, one error hint about the link code ends differently; this tree says "no una dirección web". The built web files are otherwise identical, apart from the content-hashed file name of the script that contains that hint.
-
-A later version may adopt these names and texts in the maintainer's builds too, so that both become byte-identical again.
+Versions up to 0.9.0 are not byte-identical to this tree (see the [0.9.0 notes](release-notes-0.9.0.md)): one internal package and hook object were named differently, and one connection hint. The manifest, permissions and resources were the same.
 
 ## Not tied to one channel
 

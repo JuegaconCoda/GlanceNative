@@ -6,7 +6,7 @@ GlanceNative is an Android companion for smart glasses, bringing contextual noti
 
 > **Independent project.** GlanceNative is not developed, sponsored, endorsed by or affiliated with Even Realities. "Even", "Even Realities", "Even G2", "Even App" and "Even Hub" belong to their owners and are mentioned only to describe compatibility.
 
-> **Status: Beta candidate 0.9.0, not published.** Current code: Android 0.9.0, plugin 0.1.16 ([release notes](docs/release-notes-0.9.0.md)). There are no public downloads yet, and **no license has been granted** (see [License](#license)). The project was formerly called "Even Intelligence".
+> **Status: Beta candidate 0.9.1, not published.** Current code: Android 0.9.1, plugin 0.1.17 ([release notes](docs/release-notes-0.9.1.md)). There are no public downloads yet, and **no license has been granted** (see [License](#license)). The project was formerly called "Even Intelligence".
 
 ## What it does
 
@@ -69,7 +69,7 @@ Compatibility with other platforms (for example MentraOS) is **not available**. 
 
 ## Develop
 
-[Architecture](docs/architecture.md) · [Build and test](docs/building.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/releasing.md) · [0.9.0 release notes](docs/release-notes-0.9.0.md) · [Changelog](CHANGELOG.md)
+[Architecture](docs/architecture.md) · [Build and test](docs/building.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/releasing.md) · [0.9.1 release notes](docs/release-notes-0.9.1.md) · [Changelog](CHANGELOG.md)
 
 ## License
 

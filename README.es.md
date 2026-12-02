@@ -6,7 +6,7 @@ GlanceNative es una app Android compañera para gafas inteligentes: lleva a tu c
 
 > **Proyecto independiente.** GlanceNative no está desarrollado, patrocinado ni avalado por Even Realities, ni afiliado a ella. «Even», «Even Realities», «Even G2», «Even App» y «Even Hub» son de sus titulares y se citan solo para indicar compatibilidad.
 
-> **Estado: candidata Beta 0.9.0, sin publicar.** Código actual: Android 0.9.0 y plugin 0.1.16 ([notas de versión](docs/release-notes-0.9.0.es.md)). Todavía no hay descargas públicas y **no se ha concedido ninguna licencia** (ver [Licencia](#licencia)). El proyecto se llamaba antes «Even Intelligence».
+> **Estado: candidata Beta 0.9.1, sin publicar.** Código actual: Android 0.9.1 y plugin 0.1.17 ([notas de versión](docs/release-notes-0.9.1.es.md)). Todavía no hay descargas públicas y **no se ha concedido ninguna licencia** (ver [Licencia](#licencia)). El proyecto se llamaba antes «Even Intelligence».
 
 ## Qué hace
 
@@ -69,7 +69,7 @@ La compatibilidad con otras plataformas (por ejemplo, MentraOS) **no está dispo
 
 ## Desarrollo
 
-[Arquitectura](docs/architecture.md) · [Compilar y probar](docs/building.md) · [Contribuir](CONTRIBUTING.md) · [Publicación](docs/releasing.md) · [Notas de la 0.9.0](docs/release-notes-0.9.0.es.md) · [Cambios](CHANGELOG.es.md)
+[Arquitectura](docs/architecture.md) · [Compilar y probar](docs/building.md) · [Contribuir](CONTRIBUTING.md) · [Publicación](docs/releasing.md) · [Notas de la 0.9.1](docs/release-notes-0.9.1.es.md) · [Cambios](CHANGELOG.es.md)
 
 ## Licencia
 

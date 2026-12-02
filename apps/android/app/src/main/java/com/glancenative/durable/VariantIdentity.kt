@@ -9,5 +9,5 @@ package com.glancenative.durable
  */
 internal const val OFFICIAL_APPLICATION_ID = "com.glancenative"
 
-/** Pure classification of a real package name. Any other package is not official.                                        */
+/** Pure classification of a real package name. Any other package is not official. */
 internal fun isOfficial(packageName: String): Boolean = packageName == OFFICIAL_APPLICATION_ID

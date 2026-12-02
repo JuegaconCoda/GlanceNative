@@ -31,7 +31,7 @@ cd apps/android
 ./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease
 ```
 
-On Windows use `gradlew.bat`. Result: `app/build/outputs/apk/release/app-release-unsigned.apk`, **unsigned**. With the same tools, two builds of the same commit are byte-identical. It is equivalent to the official 0.9.0 APK, but not byte-identical: this tree names an internal package and its hook object differently, and one hint says "otra app similar". Manifest, permissions, resources and the rest of the code are the same. Details in [releasing.md](releasing.md#verifying-against-this-source).
+On Windows use `gradlew.bat`. Result: `app/build/outputs/apk/release/app-release-unsigned.apk`, **unsigned**. With the same tools, two builds of the same commit are byte-identical. Since 0.9.1 it is byte-identical to the maintainer's unsigned official APK. Details in [releasing.md](releasing.md#verifying-against-this-source).
 
 To install it, sign it with a key of your own (`apksigner`, in the SDK's Build-Tools). Android treats it as a different publisher: it cannot update an official installation, nor be updated by one.
 

@@ -18,7 +18,7 @@ internal data class FilterSnapshot(
 
 /**
  * 19B.1B: process-wide user rules and custom filters, per install (app-private noBackupFilesDir, so two installs
- * never share them).     Built-in filters live in code; this store holds only what the user created.
+ * never share them). Built-in filters live in code; this store holds only what the user created.
  *
  * Lock order: the session monitor may call [record] (this monitor, then nothing else). [save] notifies [onChange]
  * after releasing this monitor, so DurableRuntime → session → UserFilters is the only nesting.
@@ -35,7 +35,7 @@ internal object UserFilters {
     @Volatile var library: FilterLibrary = FilterLibrary.EMPTY; private set
     @Volatile var onChange: (() -> Unit)? = null
 
-    /** Only the app-private directory is kept (no Context): each install has its own.             */
+    /** Only the app-private directory is kept (no Context): each install has its own. */
     private var dir: File? = null
     private val writer = Executors.newSingleThreadExecutor { Thread(it, "glancenative-filter-stats").apply { isDaemon = true } }
     private var statsDirty = false

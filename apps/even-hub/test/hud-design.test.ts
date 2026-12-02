@@ -76,3 +76,15 @@ test('navigation keeps its layout through a new design and still changes to the 
   const next = await project(3, 'left', false, 'n-002');
   assert.equal(next.layout, undefined);
 });
+
+test('19D.1.2: "Sigue recto" has no stray pixels in the shared glyph or in what is drawn on the G2', () => {
+  const rows = catalog.glyphs.straight.map(row => Array.from({ length: 12 }, (_, x) => (row & (1 << (11 - x))) ? '#' : '.').join(''));
+  assert.deepEqual(rows, ['.....##.....', '....####....', '...######...', '..########..', '.##########.',
+    '.....##.....', '.....##.....', '.....##.....', '.....##.....', '.....##.....', '.....##.....', '............']);
+  // The 48 x 48 bitmap sent to the glasses is the same matrix scaled by 4 (two gray pixels per byte, left first).
+  const bytes = contextIconPixels('straight', 48);
+  const lit = (x: number, y: number) => ((x % 2 ? bytes[(y * 48 + x) >> 1] & 15 : bytes[(y * 48 + x) >> 1] >> 4)) !== 0;
+  for (let y = 20; y < 24; y++) {
+    for (let x = 0; x < 48; x++) assert.equal(lit(x, y), x >= 20 && x < 28, `row 6 of the glyph, pixel ${x},${y}`);
+  }
+});

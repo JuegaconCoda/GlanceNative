@@ -24,7 +24,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,6 +59,9 @@ internal fun HudEditor(startIcon: String? = null, close: () -> Unit) {
     val scope = rememberCoroutineScope()
     var library by remember { mutableStateOf<HudLibrary?>(null) }
     var originals by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    // 19D.1.2: the icon menu offers the icons of the chosen category; "Ver todos los iconos" shows the whole catalog (a view filter only).
+    var groups by remember { mutableStateOf(HudIconGroups.NONE) }
+    var showAllIcons by rememberSaveable { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
     var feedback by remember { mutableStateOf("") }
     var saving by remember { mutableStateOf(false) }
@@ -147,6 +152,7 @@ internal fun HudEditor(startIcon: String? = null, close: () -> Unit) {
         val result = withContext(Dispatchers.IO) { runCatching { HudDesignStore.read(context) to HudDesignStore.originals(context) } }
         result.onSuccess { (items, icons) ->
             library = items; originals = icons
+            groups = runCatching { HudIconGroups.load(context) }.getOrDefault(HudIconGroups.NONE)
             // Reopen on what is applied to the glasses, not on "Original" (18.8, defect D4 of 18.5C).
             if (templateId.isEmpty()) selectTemplate(items.appliedTemplate(category))
             if (variantId.isEmpty()) items.appliedVariant(category, base)?.let(::selectIcon)
@@ -175,12 +181,17 @@ internal fun HudEditor(startIcon: String? = null, close: () -> Unit) {
                         }
                         Choice("Categoría", category.title, if (editingIcon) notificationCategories else HudCategory.entries, { it.title }) { next ->
                             if (next != category) discard {
-                                categoryId = next.name; base = next.icon; selectTemplate(items.appliedTemplate(next))
-                                selectIcon(items.appliedVariant(next, next.icon)); feedback = ""
+                                // The icon the category currently has assigned, not the one of the previous category.
+                                val assigned = items.assignedBase(next)
+                                categoryId = next.name; base = assigned; showAllIcons = false; selectTemplate(items.appliedTemplate(next))
+                                selectIcon(items.appliedVariant(next, assigned)); feedback = ""
                             }
                         }
                         if (editingIcon) {
-                            Choice("Icono original", iconName(base), originals.keys.sorted(), ::iconName) { next ->
+                            // A user filter (opened from Filtros) has no icon set of its own: it sees the whole catalog, grouped.
+                            val choices = iconChoices(groups, originals.keys, category, base, items.assignedBases(category), showAllIcons,
+                                custom = startIcon != null && category == HudCategory.GENERIC)
+                            IconChoiceMenu(base, choices, { showAllIcons = it }) { next ->
                                 if (next != base) discard { base = next; selectIcon(items.appliedVariant(category, next)); feedback = "" }
                             }
                             val variants = items.variants.filter { it.base == base }
@@ -305,6 +316,30 @@ private fun iconName(key: String) = when (key) {
     "home" -> "Casa"; "parcel" -> "Paquete"; "weather" -> "Tiempo"; "download" -> "Descarga"
     "transfer" -> "Transferencia"; "shield" -> "Protección"; "email" -> "Correo"; "sports" -> "Deportes"
     else -> key
+}
+
+@Composable
+private fun IconChoiceMenu(current: String, choices: List<IconChoice>, showAll: (Boolean) -> Unit, pick: (String) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        SelectorRow("Icono original", iconName(current)) { expanded = true }
+        DropdownMenu(expanded, { expanded = false }) {
+            choices.forEach { choice ->
+                when (choice) {
+                    is IconChoice.Heading -> DropdownMenuItem(text = { Text(choice.title, style = MaterialTheme.typography.labelLarge, color = Visual.muted) },
+                        onClick = {}, enabled = false)
+                    is IconChoice.Icon -> DropdownMenuItem(
+                        text = { Text(iconName(choice.key) + if (choice.foreign) " · de otra categoría" else "",
+                            fontWeight = if (choice.key == current) FontWeight.Bold else null) },
+                        modifier = Modifier.semantics { if (choice.key == current) stateDescription = "Seleccionado" },
+                        onClick = { expanded = false; pick(choice.key) })
+                    // These two swap the list in place, so the menu stays open.
+                    IconChoice.ShowAll -> DropdownMenuItem(text = { Text("Ver todos los iconos") }, onClick = { showAll(true) })
+                    is IconChoice.OnlyCategory -> DropdownMenuItem(text = { Text("Solo iconos de ${choice.title}") }, onClick = { showAll(false) })
+                }
+            }
+        }
+    }
 }
 
 @Composable

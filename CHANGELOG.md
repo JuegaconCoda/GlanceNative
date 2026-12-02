@@ -4,6 +4,14 @@
 
 No public version has been released. Entries describe the development candidates.
 
+## 0.9.1 (60) · plugin 0.1.17 · Beta candidate
+
+- HUD editor: *Icono original* offers the icons of the chosen category, plus *Ver todos los iconos* (grouped). Assigned or selected icons of another category stay listed and marked; custom filters see the whole set. It is only a view filter: no assignment, variant, copy or preference changes.
+- *Sigue recto* icon: two stray pixels removed. Copies saved from the old icon are untouched.
+- A notification that is still active keeps its last instruction on the HUD (navigation and transport no longer fall back to a waiting text after 30 seconds of silence). Nothing is recalculated or invented. Countdown rules (rest, timers) are unchanged.
+- Plugin 0.1.17: the Official plugin is built from the same source as this tree, so it is byte-identical.
+- The official APK and plugin are now byte-identical to a build of this tree (internal package `kit`, hooks `AppHooks`, public texts).
+
 ## 0.9.0 (59) · plugin 0.1.16 · Beta candidate
 
 - First Beta candidate. Same features as 0.2.5; only the version number changes.

@@ -2,7 +2,7 @@
 
 [English](PRIVACY.md) · **Español**
 
-> **Borrador pendiente de revisión.** Describe el comportamiento verificado de este código (Android 0.9.0 y plugin 0.1.16). No ha tenido revisión jurídica y no es todavía la política definitiva.
+> **Borrador pendiente de revisión.** Describe el comportamiento verificado de este código (Android 0.9.1 y plugin 0.1.17). No ha tenido revisión jurídica y no es todavía la política definitiva.
 >
 > **Pendiente antes de publicar.** Responsable: `{{PENDIENTE: responsable}}`. Contacto de privacidad: `{{PENDIENTE: contacto de privacidad}}`.
 

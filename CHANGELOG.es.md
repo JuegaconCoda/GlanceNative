@@ -4,6 +4,14 @@
 
 No se ha publicado ninguna versión. Las entradas describen los candidatos de desarrollo.
 
+## 0.9.1 (60) · plugin 0.1.17 · candidata Beta
+
+- Editor del HUD: *Icono original* ofrece los iconos de la categoría elegida y *Ver todos los iconos* (agrupados). Los iconos asignados o seleccionados de otra categoría siguen en la lista, marcados; los filtros propios ven el conjunto completo. Es solo un filtro de vista: no cambia ninguna asignación, variante, copia ni preferencia.
+- Icono *Sigue recto*: se quitaron dos píxeles sueltos. Las copias guardadas del icono antiguo no se tocan.
+- Un aviso que sigue activo conserva su última indicación en el HUD (navegación y transporte ya no caen a un texto de espera tras 30 segundos de silencio). No se recalcula ni se inventa nada. Las reglas de cuentas atrás (descanso, temporizadores) no cambian.
+- Plugin 0.1.17: el plugin Oficial se compila desde el mismo código que este árbol, por lo que es idéntico byte a byte.
+- El APK y el plugin oficiales son ahora idénticos byte a byte a una compilación de este árbol (paquete interno `kit`, hooks `AppHooks`, textos públicos).
+
 ## 0.9.0 (59) · plugin 0.1.16 · candidata Beta
 
 - Primera candidata Beta. Las mismas funciones que la 0.2.5; solo cambia el número de versión.

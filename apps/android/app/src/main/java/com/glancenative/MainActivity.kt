@@ -263,7 +263,7 @@ class MainActivity : ComponentActivity() {
                 if (screen == 3 && section == SettingsSection.ABOUT) item {
                     Column(verticalArrangement = Arrangement.spacedBy(Visual.gap)) { AboutSettings() }
                 }
-                // Ajustes -> Diagnostico: the former Diagnostico tab, unchanged.                                     
+                // Ajustes -> Diagnostico: the former Diagnostico tab, unchanged.
                 if (screen == 3 && section == SettingsSection.DIAGNOSTICS) {
                     item { TroubleshootingPanel { SetupGuidePreference.set(this@MainActivity, false); guideRequested = true; navigate(0) } }
                     item { Disclosure("Estado y conexión", "Vínculo, listener y canal local") {

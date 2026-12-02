@@ -24,7 +24,6 @@ internal class ContextLedger(
         const val TTL_MS = 120_000L
         private const val REMOVAL_TTL_MS = 15_000L
         private const val SAMPLE_FRESH_MS = 6_000L
-        private const val INSTRUCTION_FRESH_MS = 30_000L
         private val restTerminal = setOf(ContextState.REST_ENDED, ContextState.REST_CANCELLED)
     }
 
@@ -47,7 +46,11 @@ internal class ContextLedger(
                 (ContextField.EXERCISE in it.fields || ContextField.SET in it.fields)
         }
         val isRestTerminal get() = observation.finding.state in restTerminal
-        val neededForPresentation get() = hasWorkoutSummary || isRestTerminal || evidence != null && !partial ||
+        // 19D.1.2, one rule for every mode: a source that is still active is current content. Whatever presents a HUD template
+        // stays until the source removes it, replaces it or the channel stops; silence alone never expires it. The diagnostic
+        // receipts (observations) keep their own two-minute bound, and countdowns keep their own freshness rules (display()).
+        val activeSource get() = !removed && observation.finding.hudTemplate() != null
+        val neededForPresentation get() = hasWorkoutSummary || isRestTerminal || evidence != null && !partial || activeSource ||
             observation.finding.state == ContextState.WORKOUT_ENDED
         val restDeadline get() = lastPoint?.let { it.restUntil ?: it.at + SAMPLE_FRESH_MS }
     }
@@ -280,12 +283,6 @@ internal class ContextLedger(
         val observation = entry.observation
         val finding = observation.finding
         val age = now - entry.at
-        if (finding.category in navigation && age >= INSTRUCTION_FRESH_MS - entry.replayedAgeMs) {
-            val stale = if (entry.evidence != null && !entry.partial)
-                neutral(finding.category, ContextReason.INSTRUCTION_STALE)
-                else ContextFinding.generic(ContextReason.INSTRUCTION_STALE)
-            return observation.copy(finding = stale)
-        }
         if (finding.reason == ContextReason.INCOMPLETE_TRANSITION && entry.restDeadline?.let { now >= it } == true) {
             val accepted = entry.template ?: return observation
             return observation.copy(finding = accepted,

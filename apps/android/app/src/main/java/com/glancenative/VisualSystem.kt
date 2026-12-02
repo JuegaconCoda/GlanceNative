@@ -219,7 +219,7 @@ internal fun StatusChip(label: String, tone: Tone, modifier: Modifier = Modifier
     }
 }
 
-/** Compatibility wrapper: active → Ok, inactive → Neutral.                    */
+/** Compatibility wrapper: active → Ok, inactive → Neutral. */
 @Composable
 internal fun StatusPill(label: String, active: Boolean) = StatusChip(label, if (active) Tone.Ok else Tone.Neutral)
 

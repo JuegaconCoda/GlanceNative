@@ -21,7 +21,7 @@ internal enum class ThemeMode(val storage: String, val label: String) {
 }
 
 internal object ThemePreference {
-    // Internal storage name kept by the 19B rename (an existing install keeps its saved theme).     
+    // Internal storage name kept by the 19B rename (an existing install keeps its saved theme).
     private const val FILE = "even_intelligence_ui"
     private const val KEY = "theme_mode"
     private val mode = MutableStateFlow<ThemeMode?>(null)

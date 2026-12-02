@@ -124,7 +124,7 @@ internal fun DailyConnectionCard(notificationAccessGranted: Boolean, draft: Dail
 }
 
 /**
- * Extra pairing options (19A.1: moved from Sesión to Ajustes → Dispositivos y conexión). Same runtime calls and   
+ * Extra pairing options (19A.1: moved from Sesión to Ajustes → Dispositivos y conexión). Same runtime calls and
  * confirmations as before; [draft] is the session's pending authorization, cleared exactly as it was.
  */
 @Composable
