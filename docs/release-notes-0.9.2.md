@@ -57,8 +57,8 @@ The link code is a secret. If it leaks, tap *Desvincular* and create another.
 
 - **The interface is in Spanish only** (app and plugin).
 - **Up to 8 apps** configured at once.
-- **The package name reaches Even App.** From L1, Even App can receive the package name of every authorized app (for example, `com.whatsapp`), even when no text is sent. Replacing it with an alias in a future version is being studied, with no committed date.
-- **Locked phone:** how it behaves has not been verified physically in this version. With the default settings, the plugin is designed to stop receiving when the phone locks and to resume when it unlocks.
+- **The package name reaches Even App.** From L1, Even App can receive the package name of every authorized app (for example, `com.whatsapp`), even when no text is sent. Replacing it with an alias in a future version is being considered, with no committed date.
+- **Locked phone: not fully verified.** With the default settings, the plugin stops receiving when the phone locks and asks to clear the glasses, and normally resumes on return. This has not been fully verified on real hardware.
 - **Card limit:** up to 8 notifications are held at once. When a new one arrives with the limit full, the oldest one that is not pinned or the main card is dropped; that can be the temporary alert shown at that moment.
 - **Tested on a single physical phone model** (Nothing Phone (2)), with real Even G2, and on emulators. Other manufacturers may stop background apps and cut the connection. Battery use has not been measured.
 - The glasses do not confirm what they draw: "sent" means the plugin received it.

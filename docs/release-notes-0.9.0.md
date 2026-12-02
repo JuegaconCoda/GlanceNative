@@ -2,7 +2,7 @@
 
 **English** · [Español](release-notes-0.9.0.es.md)
 
-> **Candidate, not published.** Date, download address and APK SHA-256: *pending*; they are added on publication. This Beta goes first to a closed group of testers.
+> **Candidate, never published.** Superseded by the public Beta [0.9.2](release-notes-0.9.2.md). Kept as a record.
 
 ## What GlanceNative is
 

@@ -2,7 +2,7 @@
 
 **English** · [Español](release-notes-0.9.1.es.md)
 
-> **Candidate, not published.** Date, download address and signed-APK SHA-256: *pending*; they are added on publication. SHA-256 of the **unsigned** official APK built from this tree: `cabd97ac3332bcf35d706ae6f2457df7101a3707fca66d709d0bc58e4a3719d8`; of the official plugin package (0.1.17): `888d2a015540128cfe99d5d94c2265cda46ebf5cba46c14e878cddffcc915829` (same tools and LF line endings). This Beta goes first to a closed group of testers.
+> **Candidate, never published.** Superseded by the public Beta [0.9.2](release-notes-0.9.2.md). Kept as a record.
 
 ## What GlanceNative is
 

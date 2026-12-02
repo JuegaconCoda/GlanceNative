@@ -74,7 +74,7 @@ Notifications are processed on your phone and their text is kept **in memory onl
 
 - The interface is in **Spanish only** (app and plugin).
 - **Up to 8 apps** configured at a time.
-- **The package name reaches Even App.** From L1, Even App can receive the package name (for example, `com.whatsapp`) of every authorized app, even when no text is sent. Replacing it with an alias is planned for a later version, with no committed date ([PRIVACY.md](PRIVACY.md)).
+- **The package name reaches Even App.** From L1, Even App can receive the package name (for example, `com.whatsapp`) of every authorized app, even when no text is sent. Replacing it with an alias is being considered for a future version, with no committed date ([PRIVACY.md](PRIVACY.md)).
 - **Locked phone: not fully verified.** With the default settings the plugin stops receiving when the phone locks and asks to clear the glasses, and normally resumes on return. This has not been fully verified on real hardware.
 - **Tested on a single phone model** (Nothing Phone (2)). Other manufacturers may stop background apps and cut the connection. Battery use has not been measured.
 - **Card limit:** the app keeps up to 8 notifications at once. When a new one arrives with the limit full, the oldest one that is not pinned or the main card is dropped; that can be the temporary alert shown at that moment.

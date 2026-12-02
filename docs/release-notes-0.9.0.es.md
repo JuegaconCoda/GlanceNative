@@ -2,7 +2,7 @@
 
 [English](release-notes-0.9.0.md) · **Español**
 
-> **Candidata, sin publicar.** Fecha, dirección de descarga y SHA-256 del APK: *pendientes*; se añaden al publicar. Esta Beta se reparte primero a un grupo cerrado de probadores.
+> **Candidata, nunca publicada.** Sustituida por la Beta pública [0.9.2](release-notes-0.9.2.es.md). Se conserva como registro.
 
 ## Qué es GlanceNative
 

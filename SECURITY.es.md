@@ -22,7 +22,7 @@ Es un proyecto pequeño y voluntario, sin recompensas. Se intentará responder y
 | --- | --- |
 | Última versión publicada (hoy, la Beta 0.9.2) | Correcciones, en una versión nueva |
 | Versiones anteriores | Ninguno: actualiza a la última |
-| Candidatos de desarrollo (0.2.x) | Nunca publicados; sin soporte |
+| Candidatos de desarrollo (hasta la 0.9.1) | Nunca publicados; sin soporte |
 
 ## Superficie relevante
 

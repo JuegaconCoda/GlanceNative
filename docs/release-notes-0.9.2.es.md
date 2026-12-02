@@ -58,7 +58,7 @@ El código de vínculo es un secreto. Si se filtra, pulsa *Desvincular* y crea o
 - **La interfaz está solo en español** (app y plugin).
 - **Hasta 8 apps** configuradas a la vez.
 - **El nombre de paquete llega a Even App.** Desde L1, Even App puede recibir el nombre de paquete de cada app autorizada (por ejemplo, `com.whatsapp`), aunque no se envíe ningún texto. Se estudia sustituirlo por un alias en una versión futura, sin fecha comprometida.
-- **Teléfono bloqueado:** en esta versión no se ha verificado físicamente cómo se comporta. Con los ajustes por defecto, el plugin está diseñado para dejar de recibir al bloquear y volver al desbloquear.
+- **Teléfono bloqueado: sin verificar del todo.** Con los ajustes por defecto, el plugin deja de recibir al bloquear el teléfono y pide borrar las gafas, y normalmente se reanuda al volver. No se ha verificado del todo con hardware real.
 - **Tope de tarjetas:** se conservan hasta 8 notificaciones a la vez. Si llega una nueva con el tope lleno, se descarta la más antigua que no esté fijada ni sea la tarjeta principal; puede ser el aviso temporal que se muestra en ese momento.
 - **Probada en un solo modelo de teléfono físico** (Nothing Phone (2)), con Even G2 reales, y en emuladores. Otros fabricantes pueden detener las apps en segundo plano y cortar la conexión. No se ha medido el consumo de batería.
 - Las gafas no confirman lo que dibujan: «enviado» significa que el plugin lo recibió.

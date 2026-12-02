@@ -74,7 +74,7 @@ Las notificaciones se procesan en tu teléfono y su texto se guarda **solo en me
 
 - La interfaz está **solo en español** (app y plugin).
 - **Hasta 8 apps** configuradas a la vez.
-- **El nombre de paquete llega a Even App.** Desde L1, Even App puede recibir el nombre de paquete (por ejemplo, `com.whatsapp`) de cada app autorizada, aunque no se envíe texto. Está previsto sustituirlo por un alias en una versión posterior, sin fecha comprometida ([PRIVACY.es.md](PRIVACY.es.md)).
+- **El nombre de paquete llega a Even App.** Desde L1, Even App puede recibir el nombre de paquete (por ejemplo, `com.whatsapp`) de cada app autorizada, aunque no se envíe texto. Se estudia sustituirlo por un alias en una versión futura, sin fecha comprometida ([PRIVACY.es.md](PRIVACY.es.md)).
 - **Teléfono bloqueado: sin verificar del todo.** Con los ajustes por defecto, el plugin deja de recibir al bloquear el teléfono y pide borrar las gafas, y normalmente se reanuda al volver. No se ha verificado del todo con hardware real.
 - **Probada en un solo modelo de teléfono** (Nothing Phone (2)). Otros fabricantes pueden detener apps en segundo plano y cortar la conexión. No se ha medido el consumo de batería.
 - **Tope de tarjetas:** la app conserva hasta 8 notificaciones a la vez. Si llega una nueva con el tope lleno, se descarta la más antigua que no esté fijada ni sea la tarjeta principal; puede ser el aviso temporal que se muestra en ese momento.

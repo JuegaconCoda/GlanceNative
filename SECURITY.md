@@ -22,7 +22,7 @@ This is a small volunteer project, without rewards. We will try to reply and to 
 | --- | --- |
 | Latest published version (today, Beta 0.9.2) | Fixes, in a new version |
 | Earlier versions | None: update to the latest |
-| Development candidates (0.2.x) | Never published; no support |
+| Development candidates (up to 0.9.1) | Never published; no support |
 
 ## Relevant surface
 
