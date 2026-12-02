@@ -50,7 +50,7 @@ Para gestionar los avisos de una app autorizada, GlanceNative usa también en me
 
 | Dato | Almacenamiento | Contiene texto de avisos |
 | --- | --- | --- |
-| Contenido de los avisos | Solo en memoria, con límites; se descarta al detener la conexión, retirar el acceso, bajar el nivel o desvincular | Sí, solo mientras está en memoria |
+| Contenido de los avisos | Solo en memoria, con límites (la sesión y un tope de avisos recordados, no un temporizador: mientras la notificación de origen sigue activa se conserva su última indicación); se descarta al detener la conexión, retirar el acceso, bajar el nivel o desvincular | Sí, solo mientras está en memoria |
 | Ajustes por app, vínculo con el plugin y su origen | Privado y cifrado (AES-GCM, Android Keystore). No va cifrada una marca de un byte que indica que la conexión debe continuar | No |
 | Reglas y filtros propios | Privado | Solo las expresiones y nombres que escribes; también las apps que seleccionas |
 | Estadísticas de reglas | Privado | No: id de la regla, versiones, número de coincidencias, día aproximado, tu respuesta y hasta cuándo se aplaza |

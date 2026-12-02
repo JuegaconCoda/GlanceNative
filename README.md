@@ -54,7 +54,7 @@ Notifications are processed on your phone and their text is kept **in memory onl
 - Your own filters share the *Notificaciones* layout.
 - Rules do not inspect chat-style messages, calls or media notifications at L4.
 - Only one installed app can use local port 4179 at a time.
-- With the default settings, locking the phone stops reception and asks the SDK to clear the glasses; it normally resumes on return. In 0.9.0 this has not been verified physically. You can change it in the plugin, as far as Even App and Android keep it running.
+- With the default settings, locking the phone stops reception and asks the SDK to clear the glasses; it normally resumes on return. In 0.9.1 this has not been verified physically. You can change it in the plugin, as far as Even App and Android keep it running.
 - On Android 15 or later, Android itself hides notices in which it detects one-time codes.
 - Some manufacturers stop background apps, which can interrupt the connection. Battery life has not been measured.
 

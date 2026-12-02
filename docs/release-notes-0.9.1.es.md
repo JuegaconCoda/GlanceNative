@@ -2,7 +2,7 @@
 
 [English](release-notes-0.9.1.md) · **Español**
 
-> **Candidata, sin publicar.** Fecha, dirección de descarga y SHA-256 del APK: *pendientes*; se añaden al publicar. Esta Beta se reparte primero a un grupo cerrado de probadores.
+> **Candidata, sin publicar.** Fecha, dirección de descarga y SHA-256 del APK firmado: *pendientes*; se añaden al publicar. SHA-256 del APK oficial **sin firmar** compilado desde este árbol: `cabd97ac3332bcf35d706ae6f2457df7101a3707fca66d709d0bc58e4a3719d8`; del paquete del plugin oficial (0.1.17): `888d2a015540128cfe99d5d94c2265cda46ebf5cba46c14e878cddffcc915829` (mismas herramientas y finales de línea LF). Esta Beta se reparte primero a un grupo cerrado de probadores.
 
 ## Qué es GlanceNative
 

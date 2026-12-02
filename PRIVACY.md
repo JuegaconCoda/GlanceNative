@@ -50,7 +50,7 @@ To handle the notices of an authorized app, GlanceNative also uses in memory tec
 
 | Data | Storage | Contains notification text |
 | --- | --- | --- |
-| Notification contents | Memory only, with limits; discarded when the connection stops, access is withdrawn, the level is lowered or the link is removed | Yes, only while in memory |
+| Notification contents | Memory only, with limits (the session and a cap on remembered notifications, not a timer: while the source notification stays active its last instruction is kept); discarded when the connection stops, access is withdrawn, the level is lowered or the link is removed | Yes, only while in memory |
 | Per-app settings, link with the plugin and its origin | Private, encrypted (AES-GCM, Android Keystore). A one-byte marker that the connection should continue is not encrypted | No |
 | Rules and your own filters | Private | Only the expressions and names you type; also the apps you select |
 | Rule statistics | Private | No: rule id, versions, number of matches, approximate day, your answer and until when it is postponed |

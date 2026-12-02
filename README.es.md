@@ -54,7 +54,7 @@ Los avisos se procesan en tu teléfono y su texto se guarda **solo en memoria**.
 - Tus filtros propios comparten la distribución de *Notificaciones*.
 - En L4, las reglas no inspeccionan mensajes con estilo de chat, llamadas ni multimedia.
 - Solo una app instalada puede usar a la vez el puerto local 4179.
-- Con los ajustes por defecto, al bloquear el teléfono se detiene la recepción y se pide al SDK vaciar las gafas; normalmente continúa al volver. En la 0.9.0 no se ha verificado físicamente. Se puede cambiar en el plugin, hasta donde Even App y Android lo mantengan en marcha.
+- Con los ajustes por defecto, al bloquear el teléfono se detiene la recepción y se pide al SDK vaciar las gafas; normalmente continúa al volver. En la 0.9.1 no se ha verificado físicamente. Se puede cambiar en el plugin, hasta donde Even App y Android lo mantengan en marcha.
 - En Android 15 o posterior, el propio Android oculta los avisos en los que detecta códigos de un solo uso.
 - Algunos fabricantes detienen las apps en segundo plano y eso puede cortar la conexión. No se ha medido la autonomía.
 

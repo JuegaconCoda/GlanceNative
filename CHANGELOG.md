@@ -10,7 +10,7 @@ No public version has been released. Entries describe the development candidates
 - *Sigue recto* icon: two stray pixels removed. Copies saved from the old icon are untouched.
 - A notification that is still active keeps its last instruction on the HUD (navigation and transport no longer fall back to a waiting text after 30 seconds of silence). Nothing is recalculated or invented. Countdown rules (rest, timers) are unchanged.
 - Plugin 0.1.17: the Official plugin is built from the same source as this tree, so it is byte-identical.
-- The official APK and plugin are now byte-identical to a build of this tree (internal package `kit`, hooks `AppHooks`, public texts).
+- The official APK and plugin are now byte-identical to a build of this tree, checked with the same tools and LF line endings on one machine (internal package `kit`, hooks `AppHooks`, public texts).
 
 ## 0.9.0 (59) · plugin 0.1.16 · Beta candidate
 
