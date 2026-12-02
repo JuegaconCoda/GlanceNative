@@ -51,8 +51,9 @@ internal fun selectContextHud(
 
 internal fun ContextFinding.hudTemplate(): HudTemplate? {
     if (confidence != ContextConfidence.MEDIUM && confidence != ContextConfidence.HIGH) return null
-    val neutral = state == null && fields.isEmpty() &&
-        (reason == ContextReason.CONTEXT_CONTINUITY || reason == ContextReason.INSTRUCTION_STALE)
+    // The neutral layout (state null, no fields) is produced only for CONTEXT_CONTINUITY. 19D.1.3 retired INSTRUCTION_STALE: it was
+    // internal (never on the wire) and had no producer since 19D.1.2; plugins keep drawing a neutral context from any app version.
+    val neutral = state == null && fields.isEmpty() && reason == ContextReason.CONTEXT_CONTINUITY
     return when (category) {
         ContextCategory.WORKOUT -> HudTemplate.WORKOUT.takeIf {
             neutral || state == ContextState.WORKOUT_ENDED || EXERCISE in fields || SET in fields

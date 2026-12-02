@@ -6,7 +6,7 @@ GlanceNative is an Android companion for smart glasses, bringing contextual noti
 
 > **Independent project.** GlanceNative is not developed, sponsored, endorsed by or affiliated with Even Realities. "Even", "Even Realities", "Even G2", "Even App" and "Even Hub" belong to their owners and are mentioned only to describe compatibility.
 
-> **Status: Beta candidate 0.9.1, not published.** Current code: Android 0.9.1, plugin 0.1.17 ([release notes](docs/release-notes-0.9.1.md)). There are no public downloads yet, and **no license has been granted** (see [License](#license)). The project was formerly called "Even Intelligence".
+> **Status: Beta candidate 0.9.2, not published.** Current code: Android 0.9.2, plugin 0.1.17 ([release notes](docs/release-notes-0.9.2.md)). There are no public downloads yet, and **no license has been granted** (see [License](#license)). The project was formerly called "Even Intelligence".
 
 ## What it does
 
@@ -54,7 +54,7 @@ Notifications are processed on your phone and their text is kept **in memory onl
 - Your own filters share the *Notificaciones* layout.
 - Rules do not inspect chat-style messages, calls or media notifications at L4.
 - Only one installed app can use local port 4179 at a time.
-- With the default settings, locking the phone stops reception and asks the SDK to clear the glasses; it normally resumes on return. In 0.9.1 this has not been verified physically. You can change it in the plugin, as far as Even App and Android keep it running.
+- With the default settings, locking the phone stops reception and asks the SDK to clear the glasses; it normally resumes on return. In 0.9.2 this has not been verified physically. You can change it in the plugin, as far as Even App and Android keep it running.
 - On Android 15 or later, Android itself hides notices in which it detects one-time codes.
 - Some manufacturers stop background apps, which can interrupt the connection. Battery life has not been measured.
 
@@ -69,7 +69,7 @@ Compatibility with other platforms (for example MentraOS) is **not available**. 
 
 ## Develop
 
-[Architecture](docs/architecture.md) · [Build and test](docs/building.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/releasing.md) · [0.9.1 release notes](docs/release-notes-0.9.1.md) · [Changelog](CHANGELOG.md)
+[Architecture](docs/architecture.md) · [Build and test](docs/building.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/releasing.md) · [0.9.2 release notes](docs/release-notes-0.9.2.md) · [Changelog](CHANGELOG.md)
 
 ## License
 

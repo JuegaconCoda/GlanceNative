@@ -13,8 +13,8 @@ android {
         applicationId = "com.glancenative"
         minSdk = 26
         targetSdk = 37
-        versionCode = 60
-        versionName = "0.9.1"
+        versionCode = 61
+        versionName = "0.9.2"
     }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {

@@ -1,6 +1,54 @@
-* text=auto
+# 19D.1.3: text is stored AND checked out with LF on every machine, whatever core.autocrlf says, so any clone
+# (including a default Windows clone with core.autocrlf=true) builds byte-identical APK and EHPK files.
+* text=auto eol=lf
+
+# Build inputs and sources (explicit, so a file that looks binary to Git's heuristic is still normalized).
+*.kt text eol=lf
+*.kts text eol=lf
+*.java text eol=lf
+*.gradle text eol=lf
+*.properties text eol=lf
+*.pro text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.ts text eol=lf
+*.mts text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.py text eol=lf
 *.sh text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
 gradlew text eol=lf
+# PowerShell reads LF scripts; they are stored and checked out as LF like the rest.
+*.ps1 text eol=lf
+# cmd.exe needs CRLF in batch files.
 *.bat text eol=crlf
-*.jar binary
+*.cmd text eol=crlf
+
+# Binaries: never converted, never diffed as text.
 *.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.jar binary
+*.apk binary
+*.aab binary
+*.ehpk binary
+*.zip binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary

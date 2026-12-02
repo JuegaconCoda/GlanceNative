@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,7 +62,7 @@ internal fun HudEditor(startIcon: String? = null, close: () -> Unit) {
     var originals by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     // 19D.1.2: the icon menu offers the icons of the chosen category; "Ver todos los iconos" shows the whole catalog (a view filter only).
     var groups by remember { mutableStateOf(HudIconGroups.NONE) }
-    var showAllIcons by rememberSaveable { mutableStateOf(false) }
+    var iconMenu by rememberSaveable(stateSaver = iconMenuSaver) { mutableStateOf(IconMenuState()) }
     var error by remember { mutableStateOf(false) }
     var feedback by remember { mutableStateOf("") }
     var saving by remember { mutableStateOf(false) }
@@ -183,15 +184,15 @@ internal fun HudEditor(startIcon: String? = null, close: () -> Unit) {
                             if (next != category) discard {
                                 // The icon the category currently has assigned, not the one of the previous category.
                                 val assigned = items.assignedBase(next)
-                                categoryId = next.name; base = assigned; showAllIcons = false; selectTemplate(items.appliedTemplate(next))
+                                categoryId = next.name; base = assigned; iconMenu = IconMenuState(); selectTemplate(items.appliedTemplate(next))
                                 selectIcon(items.appliedVariant(next, assigned)); feedback = ""
                             }
                         }
                         if (editingIcon) {
                             // A user filter (opened from Filtros) has no icon set of its own: it sees the whole catalog, grouped.
-                            val choices = iconChoices(groups, originals.keys, category, base, items.assignedBases(category), showAllIcons,
+                            val choices = iconChoices(groups, originals.keys, category, base, items.assignedBases(category), iconMenu.showAll,
                                 custom = startIcon != null && category == HudCategory.GENERIC)
-                            IconChoiceMenu(base, choices, { showAllIcons = it }) { next ->
+                            IconChoiceMenu(base, choices, iconMenu, { iconMenu = it }) { next ->
                                 if (next != base) discard { base = next; selectIcon(items.appliedVariant(category, next)); feedback = "" }
                             }
                             val variants = items.variants.filter { it.base == base }
@@ -318,12 +319,14 @@ private fun iconName(key: String) = when (key) {
     else -> key
 }
 
+private val iconMenuSaver = listSaver<IconMenuState, Boolean>({ listOf(it.expanded, it.showAll) }, { IconMenuState(it[0], it[1]) })
+
 @Composable
-private fun IconChoiceMenu(current: String, choices: List<IconChoice>, showAll: (Boolean) -> Unit, pick: (String) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
+private fun IconChoiceMenu(current: String, choices: List<IconChoice>, state: IconMenuState, change: (IconMenuState) -> Unit,
+    pick: (String) -> Unit) {
     Box {
-        SelectorRow("Icono original", iconName(current)) { expanded = true }
-        DropdownMenu(expanded, { expanded = false }) {
+        SelectorRow("Icono original", iconName(current)) { change(state.opened()) }
+        DropdownMenu(state.expanded, { change(state.dismissed()) }) {
             choices.forEach { choice ->
                 when (choice) {
                     is IconChoice.Heading -> DropdownMenuItem(text = { Text(choice.title, style = MaterialTheme.typography.labelLarge, color = Visual.muted) },
@@ -332,10 +335,11 @@ private fun IconChoiceMenu(current: String, choices: List<IconChoice>, showAll: 
                         text = { Text(iconName(choice.key) + if (choice.foreign) " · de otra categoría" else "",
                             fontWeight = if (choice.key == current) FontWeight.Bold else null) },
                         modifier = Modifier.semantics { if (choice.key == current) stateDescription = "Seleccionado" },
-                        onClick = { expanded = false; pick(choice.key) })
+                        onClick = { change(state.picked()); pick(choice.key) })
                     // These two swap the list in place, so the menu stays open.
-                    IconChoice.ShowAll -> DropdownMenuItem(text = { Text("Ver todos los iconos") }, onClick = { showAll(true) })
-                    is IconChoice.OnlyCategory -> DropdownMenuItem(text = { Text("Solo iconos de ${choice.title}") }, onClick = { showAll(false) })
+                    IconChoice.ShowAll -> DropdownMenuItem(text = { Text("Ver todos los iconos") }, onClick = { change(state.showingAll(true)) })
+                    is IconChoice.OnlyCategory -> DropdownMenuItem(text = { Text("Solo iconos de ${choice.title}") },
+                        onClick = { change(state.showingAll(false)) })
                 }
             }
         }

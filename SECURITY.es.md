@@ -20,7 +20,7 @@ Es un proyecto pequeño y voluntario, sin recompensas. Como orientación, **no c
 | --- | --- |
 | Última versión publicada | Correcciones de seguridad |
 | Versiones anteriores | Ninguno |
-| Candidatos de desarrollo (0.2.x) y Beta 0.9.1 | Sin publicar; sin soporte |
+| Candidatos de desarrollo (0.2.x) y Beta 0.9.2 | Sin publicar; sin soporte |
 
 Todavía no hay versiones publicadas.
 

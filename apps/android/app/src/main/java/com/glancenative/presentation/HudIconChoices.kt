@@ -50,6 +50,18 @@ internal class HudIconGroups private constructor(private val byCategory: Map<Hud
     }
 }
 
+/**
+ * 19D.1.3: the view state of the "Icono original" menu. Every transition is local to the screen: opening, closing and swapping
+ * the list never write preferences or copies (only the editor's Save does, through HudDesignStore). Choosing an icon closes
+ * the menu and returns it to the category's filtered view, where [iconChoices] lists the chosen icon, marked if foreign.
+ */
+internal data class IconMenuState(val expanded: Boolean = false, val showAll: Boolean = false) {
+    fun opened() = copy(expanded = true)
+    fun dismissed() = copy(expanded = false)
+    fun showingAll(all: Boolean) = copy(showAll = all)
+    fun picked() = IconMenuState()
+}
+
 /** One row of the "Icono original" menu. */
 internal sealed interface IconChoice {
     data class Heading(val title: String) : IconChoice

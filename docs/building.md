@@ -14,10 +14,10 @@ Set `JAVA_HOME` and `ANDROID_HOME`, or create `apps/android/local.properties` wi
 
 ## 1. Clone
 
-Line endings matter for byte-identical results, and the Android Gradle Plugin rejects non-ASCII paths on Windows:
+A plain clone is enough: the repository's `.gitattributes` checks text out with LF line endings whatever your `core.autocrlf` is, so byte-identical results need no special options (from 0.9.2). The Android Gradle Plugin rejects non-ASCII paths on Windows, so clone into a path without accents:
 
 ```sh
-git -c core.autocrlf=false -c core.eol=lf clone <repository> glancenative
+git clone <repository> glancenative
 cd glancenative
 npm ci
 ```

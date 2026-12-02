@@ -6,7 +6,7 @@ GlanceNative es una app Android compañera para gafas inteligentes: lleva a tu c
 
 > **Proyecto independiente.** GlanceNative no está desarrollado, patrocinado ni avalado por Even Realities, ni afiliado a ella. «Even», «Even Realities», «Even G2», «Even App» y «Even Hub» son de sus titulares y se citan solo para indicar compatibilidad.
 
-> **Estado: candidata Beta 0.9.1, sin publicar.** Código actual: Android 0.9.1 y plugin 0.1.17 ([notas de versión](docs/release-notes-0.9.1.es.md)). Todavía no hay descargas públicas y **no se ha concedido ninguna licencia** (ver [Licencia](#licencia)). El proyecto se llamaba antes «Even Intelligence».
+> **Estado: candidata Beta 0.9.2, sin publicar.** Código actual: Android 0.9.2 y plugin 0.1.17 ([notas de versión](docs/release-notes-0.9.2.es.md)). Todavía no hay descargas públicas y **no se ha concedido ninguna licencia** (ver [Licencia](#licencia)). El proyecto se llamaba antes «Even Intelligence».
 
 ## Qué hace
 
@@ -54,7 +54,7 @@ Los avisos se procesan en tu teléfono y su texto se guarda **solo en memoria**.
 - Tus filtros propios comparten la distribución de *Notificaciones*.
 - En L4, las reglas no inspeccionan mensajes con estilo de chat, llamadas ni multimedia.
 - Solo una app instalada puede usar a la vez el puerto local 4179.
-- Con los ajustes por defecto, al bloquear el teléfono se detiene la recepción y se pide al SDK vaciar las gafas; normalmente continúa al volver. En la 0.9.1 no se ha verificado físicamente. Se puede cambiar en el plugin, hasta donde Even App y Android lo mantengan en marcha.
+- Con los ajustes por defecto, al bloquear el teléfono se detiene la recepción y se pide al SDK vaciar las gafas; normalmente continúa al volver. En la 0.9.2 no se ha verificado físicamente. Se puede cambiar en el plugin, hasta donde Even App y Android lo mantengan en marcha.
 - En Android 15 o posterior, el propio Android oculta los avisos en los que detecta códigos de un solo uso.
 - Algunos fabricantes detienen las apps en segundo plano y eso puede cortar la conexión. No se ha medido la autonomía.
 
@@ -69,7 +69,7 @@ La compatibilidad con otras plataformas (por ejemplo, MentraOS) **no está dispo
 
 ## Desarrollo
 
-[Arquitectura](docs/architecture.md) · [Compilar y probar](docs/building.md) · [Contribuir](CONTRIBUTING.md) · [Publicación](docs/releasing.md) · [Notas de la 0.9.1](docs/release-notes-0.9.1.es.md) · [Cambios](CHANGELOG.es.md)
+[Arquitectura](docs/architecture.md) · [Compilar y probar](docs/building.md) · [Contribuir](CONTRIBUTING.md) · [Publicación](docs/releasing.md) · [Notas de la 0.9.2](docs/release-notes-0.9.2.es.md) · [Cambios](CHANGELOG.es.md)
 
 ## Licencia
 

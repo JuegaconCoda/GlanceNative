@@ -6,7 +6,7 @@ How official Android versions will be published. **Nothing has been published ye
 
 1. Raise `versionCode` and `versionName`. A published `versionCode` is never reused.
 2. Update [CHANGELOG.md](../CHANGELOG.md) and the documents.
-3. Build from a clean clone with LF line endings and run every test ([building.md](building.md)).
+3. Build from a clean clone and run every test ([building.md](building.md)).
 4. Audit the unsigned APK: package `com.glancenative`, expected version, two permissions, five components.
 5. Record its SHA-256, and check that a second clean build gives the same one.
 
@@ -33,7 +33,7 @@ How official Android versions will be published. **Nothing has been published ye
 
 ## Verifying against this source
 
-From 0.9.1 the maintainer's builds and this tree use the same names and texts, so the unsigned official APK and the official plugin package built from this tree are meant to be **byte-identical** to the maintainer's. Build as described in [building.md](building.md), then compare the SHA-256 of the unsigned APK (`app-release-unsigned.apk`) and of the plugin package with those in the [0.9.1 release notes](release-notes-0.9.1.md). The signed APK differs from the unsigned one only by the signature; verify it with `apksigner verify --print-certs` and compare the certificate fingerprint.
+From 0.9.1 the maintainer's builds and this tree use the same names and texts, so the unsigned official APK and the official plugin package built from this tree are meant to be **byte-identical** to the maintainer's. Build as described in [building.md](building.md), then compare the SHA-256 of the unsigned APK (`app-release-unsigned.apk`) and of the plugin package with those in the [0.9.2 release notes](release-notes-0.9.2.md). From 0.9.2 this holds for any clone settings: the repository fixes its own line endings. The signed APK differs from the unsigned one only by the signature; verify it with `apksigner verify --print-certs` and compare the certificate fingerprint.
 
 Versions up to 0.9.0 are not byte-identical to this tree (see the [0.9.0 notes](release-notes-0.9.0.md)): one internal package and hook object were named differently, and one connection hint. The manifest, permissions and resources were the same.
 

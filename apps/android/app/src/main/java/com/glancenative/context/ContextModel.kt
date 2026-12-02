@@ -94,7 +94,6 @@ internal enum class ContextReason(val label: String) {
     NATIVE_COUNTDOWN("Cuenta atrás estándar de Android"),
     ZERO_WITHOUT_HISTORY("El valor cero carece de una cuenta activa previa en este aviso"),
     COUNTDOWN_STALE("Falta una actualización reciente de la cuenta"),
-    INSTRUCTION_STALE("La última instrucción ya no se considera reciente"),
     REFERENCE_ELAPSED("La referencia temporal pasó; falta una publicación que indique el final"),
     INCOMPLETE_TRANSITION("Falta evidencia para confirmar el cambio de estado"),
     REMOVED("Android retiró el aviso"),

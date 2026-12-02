@@ -2,7 +2,7 @@
 
 **English** · [Español](PRIVACY.es.md)
 
-> **Draft pending review.** It describes the verified behavior of this code (Android 0.9.1, plugin 0.1.17). It has had no legal review and is not yet the final policy.
+> **Draft pending review.** It describes the verified behavior of this code (Android 0.9.2, plugin 0.1.17). It has had no legal review and is not yet the final policy.
 >
 > **Pending before publication.** Person responsible: `{{PENDIENTE: responsable}}`. Privacy contact: `{{PENDIENTE: contacto de privacidad}}`.
 

@@ -20,7 +20,7 @@ This is a small volunteer project, without rewards. As orientation, **not as a c
 | --- | --- |
 | Latest published version | Security fixes |
 | Earlier versions | None |
-| Development candidates (0.2.x) and Beta 0.9.1 | Not published; no support |
+| Development candidates (0.2.x) and Beta 0.9.2 | Not published; no support |
 
 There are no published versions yet.
 
