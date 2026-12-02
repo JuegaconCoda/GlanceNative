@@ -60,6 +60,9 @@ class RetainedContentTest {
         session.updatePolicy(chat, policy(ContentLevel.NOTICE_ONLY))
         // The single re-evaluation point drops every frame, context entry and page of the source and moves the wire revision.
         assertTrue(session.wireRevision() > before)
+        // Isolate the invalidation from the level filter of transmittable(): the ledger and presentation forgot the card too.
+        assertTrue(session.contextDiagnostics().none { it.observation.source == chat })
+        assertNull(session.presentation().primary)
         assertTrue(frames(chat).isEmpty())
         assertFalse(body().contains(secret))
         assertFalse(body().contains("Contacto de prueba"))

@@ -8,7 +8,7 @@ No se ha publicado ninguna versión. Las entradas describen los candidatos de de
 
 - Revisión de privacidad de las tarjetas retenidas: bajar el nivel de una app, quitarla, pausar o cambiar sus filtros se aplica al instante a la tarjeta que el HUD sigue mostrando para un aviso todavía activo, en la app y en el plugin. El código ya lo hacía; la 0.9.2 añade las pruebas. No consta ningún caso de contenido por encima del nivel elegido.
 - Editor del HUD: tras elegir un icono desde *Ver todos los iconos*, el menú vuelve a los iconos de la categoría, con el elegido seleccionado.
-- El repositorio fija sus propios finales de línea (`.gitattributes`): cualquier clon, también uno de Windows por defecto, compila el mismo APK y plugin oficiales.
+- El repositorio fija sus propios finales de línea (`.gitattributes`): cualquier clon, también uno de Windows por defecto, compila el mismo APK y plugin oficiales con las mismas herramientas.
 - Plugin sin cambios (0.1.17).
 
 ## 0.9.1 (60) · plugin 0.1.17 · candidata Beta

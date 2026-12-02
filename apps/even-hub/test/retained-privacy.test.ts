@@ -48,7 +48,8 @@ test('case A in the plugin: a held L3 card lowered to L1 shows only L1 at the ne
 test('a context can never ride on a card below L3, so a lowered card cannot keep its old template', () => {
   assert.throws(() => parseDailyEnvelope(envelope(snapshot(2, [l1]), [{ ...message, version: 2 }])), /context-identity/);
   // An L1 card that still carried L3 text is rejected as a whole.
-  assert.throws(() => parseDailyEnvelope(envelope(snapshot(2, [{ ...l1, fields: { TEXT: l3.fields } }]))));
+  const text = (l3.fields as Record<string, unknown>).TEXT;
+  assert.throws(() => parseDailyEnvelope(envelope(snapshot(2, [{ ...l1, fields: { TEXT: text } }]))), /policy/);
 });
 
 test('pausing or losing the channel erases the held copy instead of hiding it', async () => {

@@ -8,7 +8,7 @@ No public version has been released. Entries describe the development candidates
 
 - Privacy review of held cards: lowering an app's level, removing it, pausing or changing its filters applies at once to a card the HUD keeps showing for a still-active notification, in the app and in the plugin. The code already did this; 0.9.2 adds the tests. No case of content above the chosen level is known.
 - HUD editor: after choosing an icon from *Ver todos los iconos*, the menu returns to the category's icons, with the choice selected.
-- The repository fixes its own line endings (`.gitattributes`): any clone, including a default Windows one, builds the same official APK and plugin.
+- The repository fixes its own line endings (`.gitattributes`): any clone, including a default Windows one, builds the same official APK and plugin with the same tools.
 - Plugin unchanged (0.1.17).
 
 ## 0.9.1 (60) · plugin 0.1.17 · Beta candidate

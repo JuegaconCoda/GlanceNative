@@ -175,6 +175,7 @@ internal fun HudEditor(startIcon: String? = null, close: () -> Unit) {
                     items == null -> CircularProgressIndicator(Modifier.padding(20.dp).size(28.dp))
                     else -> Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Segmented(listOf("Distribución", "Iconos"), if (editingIcon) 1 else 0) { tab ->
+                            iconMenu = iconMenu.dismissed()
                             // Icons belong to the kinds of notification; General has none of its own.
                             if (tab == 1 && isMaster) discard { categoryId = HudCategory.GENERIC.name; base = HudCategory.GENERIC.icon
                                 selectTemplate(items.appliedTemplate(HudCategory.GENERIC)); selectIcon(items.appliedVariant(HudCategory.GENERIC, base)); editingIcon = true }
@@ -319,7 +320,8 @@ private fun iconName(key: String) = when (key) {
     else -> key
 }
 
-private val iconMenuSaver = listSaver<IconMenuState, Boolean>({ listOf(it.expanded, it.showAll) }, { IconMenuState(it[0], it[1]) })
+// Only the list filter survives recreation; an open menu is not reopened by itself.
+private val iconMenuSaver = listSaver<IconMenuState, Boolean>({ listOf(it.showAll) }, { IconMenuState(showAll = it[0]) })
 
 @Composable
 private fun IconChoiceMenu(current: String, choices: List<IconChoice>, state: IconMenuState, change: (IconMenuState) -> Unit,
