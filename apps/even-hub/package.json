@@ -1,0 +1,20 @@
+{
+  "name": "@glancenative/even-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:official": "tsc --noEmit && vite build --mode hub-official && node ../../scripts/daily-package.mjs --official --finalize",
+    "pack:official": "npm run build:official && evenhub pack app.official.json dist-official --sdk-ver 0.0.16 -o glancenative-official.ehpk",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": { "@evenrealities/even_hub_sdk": "0.0.16" },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "0.2.0",
+    "@evenrealities/evenhub-simulator": "0.9.5",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vite": "7.3.8"
+  }
+}

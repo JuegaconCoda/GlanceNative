@@ -1,0 +1,15 @@
+{
+  "package_id": "com.evenintelligence.official.hub",
+  "edition": "202601",
+  "name": "GlanceNative",
+  "version": "0.1.16",
+  "min_app_version": "2.2.10",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [{
+    "name": "network",
+    "desc": "Vínculo revocable con GlanceNative para Android en el mismo teléfono.",
+    "whitelist": ["http://127.0.0.1:4179"]
+  }],
+  "supported_languages": ["es", "en"]
+}

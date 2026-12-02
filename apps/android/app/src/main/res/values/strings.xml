@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">GlanceNative</string>
+    <string name="listener_name">GlanceNative · notificaciones</string>
+</resources>

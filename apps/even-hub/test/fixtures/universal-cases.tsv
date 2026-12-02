@@ -1,0 +1,4 @@
+org.example.chat	Mensaje de prueba	Mensaje: Prueba controlada	MESSAGE
+org.example.clock	Temporizador de prueba	Remaining: 20 s	TIMER
+org.example.maps	Ruta de prueba	Gira a la derecha en 200 m	NAVIGATION
+org.example.unknown	Aviso de prueba	Contenido sin formato reconocido	GENERIC

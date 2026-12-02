@@ -1,0 +1,8 @@
+{
+  "package_id": "com.evenintelligence.official.hub",
+  "name": "GlanceNative",
+  "tagline": "GlanceNative for Even G2",
+  "description": "GlanceNative for Even G2 muestra en las gafas Even G2 las notificaciones de Android que autorices, con filtros de privacidad, presentación contextual y un HUD personalizable. Proyecto independiente, sin afiliación con Even Realities.",
+  "icon": "official.png",
+  "distribution": "private"
+}

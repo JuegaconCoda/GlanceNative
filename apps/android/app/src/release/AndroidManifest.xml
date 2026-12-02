@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- The habitual server binds to IPv4 loopback in DurableServer. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:label="${eiReleaseLabel}"
+        android:networkSecurityConfig="@xml/release_network_security"
+        tools:replace="android:label">
+        <service
+            android:name=".notifications.IntelligenceNotificationListener"
+            android:label="${eiReleaseListenerLabel}"
+            tools:replace="android:label" />
+    </application>
+</manifest>

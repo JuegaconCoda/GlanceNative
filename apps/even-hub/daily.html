@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>GlanceNative · conexión habitual</title>
+</head>
+<body>
+<main class="dashboard">
+  <header class="masthead" data-build="EI-F10-DAILY-01">
+    <div class="identity">
+      <span class="brand-photo" aria-hidden="true"></span>
+      <div><h1>GlanceNative</h1></div>
+    </div>
+  </header>
+  <div class="workspace">
+    <section class="panel display-panel" aria-labelledby="display-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="display-title">Vista en las G2</h2>
+        </div>
+        <label class="density">Detalle
+          <select id="daily-density">
+            <option value="compact">Compacta</option>
+            <option value="expanded">Ampliada</option>
+            <!-- automatic-detail -->
+          </select>
+        </label>
+      </div>
+      <div class="display-frame">
+        <pre id="daily-preview" aria-label="Vista previa G2" tabindex="0">GLANCENATIVE
+Iniciando conexión habitual</pre>
+      </div>
+      <p class="display-note">Fija tus apps desde Aplicaciones en Android. En las G2, toca para cambiar de app y desliza para leer más en Ampliada. Si hay un aviso temporal, el toque lo oculta primero.</p>
+    </section>
+    <section class="panel connection" aria-labelledby="connection-title">
+      <h2 id="connection-title">Conexión habitual</h2>
+      <p id="daily-device">Estado de las G2 pendiente</p>
+      <p id="daily-next" role="status">Preparando la pantalla</p>
+      <div class="actions">
+        <button id="daily-connect" class="primary" disabled>Conectar</button>
+        <button id="daily-pause" disabled>Pausar y vaciar</button>
+        <button id="daily-exit" disabled>Salir de las gafas</button>
+      </div>
+    </section>
+  </div>
+  <details class="settings" id="daily-settings" open>
+    <summary>Ajustes</summary>
+    <div class="details-body">
+    <details id="daily-pairing" open>
+      <summary>Vincular este móvil</summary>
+      <div class="details-body">
+        <p>En GlanceNative para Android, crea el vínculo y usa «Copiar código de vínculo». Pégalo aquí una sola vez.</p>
+        <form id="daily-form">
+          <label for="daily-code">Código privado</label>
+          <input id="daily-code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="166">
+          <button id="daily-save" class="primary" disabled>Guardar vínculo y conectar</button>
+        </form>
+        <button id="daily-forget" disabled>Olvidar vínculo en este plugin</button>
+        <p>Para revocar el código, usa «Desvincular» en Android.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Continuidad y reconexión</summary>
+      <div class="details-body">
+        <label class="check"><input id="daily-hidden" type="checkbox"> Permitir recepción con Even App oculta o pantalla bloqueada</label>
+        <p>La recepción oculta viene apagada. La reconexión automática usa el vínculo guardado mientras Even App permita ejecutar el plugin.</p>
+        <p>Pausar borra el contenido y detiene la conexión automática.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Privacidad y presentación</summary>
+      <div class="details-body">
+        <p>Se muestran las aplicaciones y los campos autorizados en Android.</p>
+        <label class="check"><input id="daily-generic" type="checkbox"> Usar siempre la tarjeta genérica en esta sesión</label>
+        <label class="check"><input id="daily-motion" type="checkbox"> Reducir movimiento: cambios de pantalla sin transición</label>
+      </div>
+    </details>
+    <details id="daily-diagnostics">
+      <summary>Diagnóstico</summary>
+      <div class="details-body">
+        <p id="daily-status" class="connection-detail">Esperando el puente oficial…</p>
+        <p id="daily-render-status"></p>
+        <p id="daily-performance"></p>
+        <button id="daily-test-turn" hidden disabled></button><p id="daily-test-turn-result" hidden></p>
+        <label class="check"><input id="daily-nav-trace" type="checkbox"> Ver diagnóstico técnico durante 5 min</label>
+        <p id="daily-nav-trace-result" style="white-space: pre-line" hidden></p>
+      </div>
+    </details>
+    <details>
+      <summary>Cómo conectar</summary>
+      <div class="details-body">
+        <ol>
+          <li>En Android, elige las aplicaciones, concede el acceso y activa la conexión habitual con las dos autorizaciones.</li>
+          <li>Cuando veas «Listo para Even App», abre el plugin con las G2 conectadas. Si el vínculo ya está guardado, el plugin intenta conectar automáticamente.</li>
+        </ol>
+      </div>
+    </details>
+    </div>
+  </details>
+</main>
+<script type="module" src="/src/daily.ts"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="context_filter_stop">Navigation</string>
+    <string name="context_filter_weight">Workout</string>
+    <string name="context_filter_call">Calls</string>
+    <string name="context_filter_message">Messaging</string>
+    <string name="context_filter_timer">Timers</string>
+    <string name="context_filter_media">Media</string>
+    <string name="context_filter_bank">Banking</string>
+    <string name="context_filter_calendar">Calendar</string>
+    <string name="context_filter_tasks">Reminders</string>
+    <string name="context_filter_bus">Public transit</string>
+    <string name="context_filter_car">Ride services</string>
+    <string name="context_filter_home">Smart home</string>
+    <string name="context_filter_parcel">Parcels and orders</string>
+    <string name="context_filter_weather">Weather</string>
+    <string name="context_filter_download">Downloads</string>
+    <string name="context_filter_transfer">Transfers and backups</string>
+    <string name="context_filter_shield">Security and system</string>
+    <string name="context_filter_email">Email</string>
+    <string name="context_filter_sports">Sports</string>
+    <string name="context_filter_notice">General</string>
+</resources>

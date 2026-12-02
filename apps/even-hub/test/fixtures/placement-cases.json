@@ -1,0 +1,1163 @@
+[
+ {
+  "name": "defaults",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   22,
+   8,
+   434,
+   8,
+   430,
+   237
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 22,
+    "y": 8,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 237,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 228,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [],
+  "valid": true
+ },
+ {
+  "name": "defaults pinned",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   22,
+   8,
+   434,
+   8,
+   430,
+   237
+  ],
+  "captioned": true,
+  "pinned": true,
+  "placed": {
+   "title": {
+    "x": 44,
+    "y": 8,
+    "w": 386,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 22,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 237,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 228,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [],
+  "valid": true
+ },
+ {
+  "name": "clock left, title right",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   160,
+   8,
+   10,
+   8,
+   430,
+   237
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 160,
+    "y": 8,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 160,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 10,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 237,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 228,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [],
+  "valid": true
+ },
+ {
+  "name": "battery group in the top bar",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   22,
+   8,
+   434,
+   8,
+   300,
+   14
+  ],
+  "captioned": true,
+  "pinned": true,
+  "placed": {
+   "title": {
+    "x": 44,
+    "y": 8,
+    "w": 386,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 22,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 300,
+    "y": 14,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 180,
+    "y": 5,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [
+   {
+    "kind": "covered",
+    "elements": [
+     "battery",
+     "title"
+    ]
+   }
+  ],
+  "valid": true
+ },
+ {
+  "name": "text block high, generic",
+  "layout": [
+   84,
+   50,
+   464,
+   160,
+   18,
+   60,
+   36,
+   1,
+   3,
+   22,
+   8,
+   434,
+   8,
+   430,
+   237
+  ],
+  "captioned": false,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 22,
+    "y": 8,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 237,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 228,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 50,
+    "w": 464,
+    "h": 160
+   },
+   "caption": {
+    "x": 84,
+    "y": 16,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 18,
+    "y": 60,
+    "w": 36,
+    "h": 36
+   }
+  },
+  "issues": [],
+  "valid": true
+ },
+ {
+  "name": "caption would leave the top",
+  "layout": [
+   84,
+   20,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   300,
+   240,
+   434,
+   240,
+   430,
+   210
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 300,
+    "y": 240,
+    "w": 276,
+    "h": 38
+   },
+   "pin": {
+    "x": 300,
+    "y": 249,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 434,
+    "y": 240,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 210,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 201,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 20,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": -14,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [
+   {
+    "kind": "bounds",
+    "elements": [
+     "text"
+    ]
+   },
+   {
+    "kind": "conflict",
+    "elements": [
+     "title",
+     "clock"
+    ]
+   },
+   {
+    "kind": "conflict",
+    "elements": [
+     "title",
+     "footer"
+    ]
+   }
+  ],
+  "valid": false
+ },
+ {
+  "name": "title over text",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   60,
+   120,
+   434,
+   8,
+   430,
+   237
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 60,
+    "y": 120,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 60,
+    "y": 129,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 237,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 228,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [
+   {
+    "kind": "conflict",
+    "elements": [
+     "title",
+     "text"
+    ]
+   }
+  ],
+  "valid": false
+ },
+ {
+  "name": "clock over title",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   22,
+   8,
+   300,
+   10,
+   430,
+   237
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 22,
+    "y": 8,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 300,
+    "y": 10,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 237,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 228,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [
+   {
+    "kind": "conflict",
+    "elements": [
+     "title",
+     "clock"
+    ]
+   }
+  ],
+  "valid": false
+ },
+ {
+  "name": "text over footer",
+  "layout": [
+   84,
+   150,
+   464,
+   118,
+   26,
+   68,
+   48,
+   0,
+   4,
+   22,
+   8,
+   434,
+   8,
+   430,
+   30
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 22,
+    "y": 8,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 30,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 21,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 150,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 116,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [
+   {
+    "kind": "conflict",
+    "elements": [
+     "text",
+     "footer"
+    ]
+   },
+   {
+    "kind": "covered",
+    "elements": [
+     "battery",
+     "clock"
+    ]
+   }
+  ],
+  "valid": false
+ },
+ {
+  "name": "icon over text is only covered",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   100,
+   110,
+   36,
+   1,
+   4,
+   22,
+   8,
+   434,
+   8,
+   430,
+   237
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 22,
+    "y": 8,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 237,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 228,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 100,
+    "y": 110,
+    "w": 36,
+    "h": 36
+   }
+  },
+  "issues": [
+   {
+    "kind": "covered",
+    "elements": [
+     "icon",
+     "text"
+    ]
+   }
+  ],
+  "valid": true
+ },
+ {
+  "name": "body out of the HUD",
+  "layout": [
+   400,
+   96,
+   240,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   22,
+   8,
+   434,
+   8,
+   430,
+   237
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 22,
+    "y": 8,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 237,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 228,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 400,
+    "y": 96,
+    "w": 240,
+    "h": 118
+   },
+   "caption": {
+    "x": 400,
+    "y": 62,
+    "w": 240,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [
+   {
+    "kind": "bounds",
+    "elements": [
+     "text"
+    ]
+   }
+  ],
+  "valid": false
+ },
+ {
+  "name": "title too narrow",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   400,
+   240,
+   434,
+   8,
+   430,
+   30
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 400,
+    "y": 240,
+    "w": 176,
+    "h": 38
+   },
+   "pin": {
+    "x": 400,
+    "y": 249,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 30,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 21,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [
+   {
+    "kind": "bounds",
+    "elements": [
+     "title"
+    ]
+   },
+   {
+    "kind": "conflict",
+    "elements": [
+     "title",
+     "footer"
+    ]
+   },
+   {
+    "kind": "covered",
+    "elements": [
+     "battery",
+     "clock"
+    ]
+   }
+  ],
+  "valid": false
+ },
+ {
+  "name": "battery too low",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   22,
+   8,
+   434,
+   8,
+   430,
+   260
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 22,
+    "y": 8,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 434,
+    "y": 8,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 430,
+    "y": 260,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 310,
+    "y": 251,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [
+   {
+    "kind": "bounds",
+    "elements": [
+     "battery"
+    ]
+   }
+  ],
+  "valid": false
+ },
+ {
+  "name": "clock bottom right",
+  "layout": [
+   84,
+   96,
+   464,
+   118,
+   26,
+   68,
+   48,
+   1,
+   4,
+   22,
+   8,
+   440,
+   248,
+   4,
+   248
+  ],
+  "captioned": true,
+  "pinned": false,
+  "placed": {
+   "title": {
+    "x": 22,
+    "y": 8,
+    "w": 408,
+    "h": 38
+   },
+   "pin": {
+    "x": 22,
+    "y": 17,
+    "w": 20,
+    "h": 20
+   },
+   "titleInset": 0,
+   "clock": {
+    "x": 440,
+    "y": 248,
+    "w": 132,
+    "h": 38
+   },
+   "power": {
+    "x": 4,
+    "y": 248,
+    "w": 124,
+    "h": 20
+   },
+   "powerText": {
+    "x": 0,
+    "y": 239,
+    "w": 244,
+    "h": 40
+   },
+   "body": {
+    "x": 84,
+    "y": 96,
+    "w": 464,
+    "h": 118
+   },
+   "caption": {
+    "x": 84,
+    "y": 62,
+    "w": 464,
+    "h": 34
+   },
+   "icon": {
+    "x": 26,
+    "y": 68,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "issues": [
+   {
+    "kind": "covered",
+    "elements": [
+     "battery",
+     "footer"
+    ]
+   }
+  ],
+  "valid": true
+ }
+]
