@@ -2,7 +2,7 @@
 
 [English](installation.md) · **Español**
 
-> **Hoy no hay nada que descargar.** Ni el APK ni el plugin público existen todavía. Mientras tanto, la única forma de probar GlanceNative es [compilarlo](building.md). Los pasos describen cómo se instalará la Beta 0.9.0 ([notas](release-notes-0.9.0.es.md)). *Pendiente: dirección de descarga, hash del APK y ficha del plugin.*
+> **Beta pública 0.9.2** ([notas](release-notes-0.9.2.es.md)). El APK está en la página Releases de este repositorio; el plugin se consigue por invitación (paso 2). También puedes [compilarlo tú](building.md).
 
 ## Qué necesitas
 
@@ -12,13 +12,17 @@
 
 ## 1. Instala la app
 
-1. Descarga el APK de la dirección oficial (*pendiente*) y compara su SHA-256 con el publicado.
+1. Descarga `GlanceNative-0.9.2-beta.apk` desde la página **Releases** de este repositorio, y de ningún otro sitio. Antes de abrirlo, compara su SHA-256 con el publicado en la versión (`SHA256SUMS.txt`): [cómo](../README.es.md#comprobar-el-sha-256). Si no coincide, bórralo.
 2. Ábrelo y sigue el instalador de Android. Te pedirá permiso para instalar desde ese origen; después puedes retirarlo.
 3. Si Play Protect o tu teléfono muestran un aviso, léelo. No desactives protecciones de seguridad para instalar GlanceNative.
 
 ## 2. Consigue el plugin
 
-Instala **GlanceNative for Even G2** desde Even Hub, dentro de Even App (*pendiente: ficha pública*).
+El plugin **GlanceNative for Even G2** está en una Beta privada de Even Hub, por invitación:
+
+1. Escribe a **glancenative@gmail.com** con el correo de tu cuenta de Even. No lo publiques nunca en un Issue: los Issues son públicos.
+2. Espera a que el mantenedor te añada. No hay un plazo fijo.
+3. Acepta la invitación en Even App e instala el plugin desde ahí.
 
 ## 3. Permite el acceso a notificaciones
 
@@ -34,7 +38,7 @@ Según la versión de Android:
 | 15 y posteriores | Lo mismo, y Android oculta los avisos con códigos de un solo uso |
 | Perfil de trabajo | Android ignora los servicios de escucha instalados dentro de él |
 
-Google está introduciendo además la [verificación de desarrolladores](https://developer.android.com/developer-verification) en teléfonos certificados: en 2026 para ciertas tiendas de cuatro países, y en todo el mundo en 2027. Puede afectar a cómo se instalan APK como este. La situación de GlanceNative está **pendiente**.
+Google está introduciendo además la [verificación de desarrolladores](https://developer.android.com/developer-verification) en teléfonos certificados: en 2026 para ciertas tiendas de cuatro países, y en todo el mundo en 2027. Puede afectar a cómo se instalan APK como este. El desarrollador de GlanceNative todavía no está registrado en ese programa; en los teléfonos donde se aplique, la instalación del APK podría bloquearse en el futuro.
 
 No uses herramientas ni comandos que eludan estas protecciones. GlanceNative no puede concederse este acceso, y solo lee las apps que autorices a continuación.
 

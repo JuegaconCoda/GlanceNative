@@ -2,7 +2,7 @@
 
 **English** · [Español](installation.es.md)
 
-> **Today there is nothing to download.** The APK and the public plugin do not exist yet. Until they do, the only way to try GlanceNative is to [build it](building.md). The steps below describe how Beta 0.9.0 will be installed ([notes](release-notes-0.9.0.md)). *Pending: download address, APK hash and plugin listing.*
+> **Public Beta 0.9.2** ([notes](release-notes-0.9.2.md)). The APK is on this repository's Releases page; the plugin is available by invitation (step 2). You can also [build it yourself](building.md).
 
 Button names are given in Spanish because the app's interface is currently only in Spanish.
 
@@ -14,13 +14,17 @@ Button names are given in Spanish because the app's interface is currently only 
 
 ## 1. Install the app
 
-1. Download the APK from the official address (*pending*) and check its SHA-256 against the published one.
+1. Download `GlanceNative-0.9.2-beta.apk` from this repository's **Releases** page, and nowhere else. Check its SHA-256 against the one published in the release (`SHA256SUMS.txt`) before opening it: [how](../README.md#check-the-sha-256). If it does not match, delete it.
 2. Open it and follow Android's installer. Android asks you to allow installing from that source; you can withdraw that permission afterwards.
 3. If Play Protect or your phone warns you, read the warning. Do not turn off security protections to install GlanceNative.
 
 ## 2. Get the plugin
 
-Install **GlanceNative for Even G2** from Even Hub, inside Even App (*pending: public listing*).
+The plugin **GlanceNative for Even G2** is in a private Beta of Even Hub, by invitation:
+
+1. Write to **glancenative@gmail.com** with the email address of your Even account. Never post it in an Issue: Issues are public.
+2. Wait until the maintainer adds you. There is no fixed delay.
+3. Accept the invitation in Even App and install the plugin from there.
 
 ## 3. Allow notification access
 
@@ -36,7 +40,7 @@ By Android version:
 | 15 and later | The same, and Android hides notices with one-time codes |
 | Work profile | Android ignores notification listeners installed inside it |
 
-Google is also introducing [developer verification](https://developer.android.com/developer-verification) for certified phones: in 2026 for certain stores in four countries, and globally in 2027. It may affect how APKs like this one are installed. GlanceNative's situation is **pending**.
+Google is also introducing [developer verification](https://developer.android.com/developer-verification) for certified phones: in 2026 for certain stores in four countries, and globally in 2027. It may affect how APKs like this one are installed. GlanceNative's developer is not registered in that program yet; on phones where it applies, installing the APK could be blocked in the future.
 
 Do not use tools or commands that bypass these protections. GlanceNative cannot grant this access by itself, and only reads the apps you authorize next.
 

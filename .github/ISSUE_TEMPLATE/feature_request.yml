@@ -1,0 +1,26 @@
+name: Feature request · Propuesta
+description: An idea or improvement · Una idea o mejora
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **Issues are public.** Do not include real notification text, contact names or other personal data.
+        > **Los Issues son públicos.** No incluyas texto real de notificaciones, nombres de contactos ni otros datos personales.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need · Problema o necesidad
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution · Solución propuesta
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered · Alternativas consideradas

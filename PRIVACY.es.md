@@ -1,10 +1,10 @@
-# Privacidad (borrador)
+# Privacidad
 
 [English](PRIVACY.md) · **Español**
 
-> **Borrador pendiente de revisión.** Describe el comportamiento verificado de este código (Android 0.9.2 y plugin 0.1.17). No ha tenido revisión jurídica y no es todavía la política definitiva.
+> Se aplica a la Beta pública: app Android 0.9.2 y plugin 0.1.17. Describe el comportamiento verificado de este código. No ha tenido revisión jurídica.
 >
-> **Pendiente antes de publicar.** Responsable: `{{PENDIENTE: responsable}}`. Contacto de privacidad: `{{PENDIENTE: contacto de privacidad}}`.
+> **Responsable:** el mantenedor de GlanceNative, un desarrollador voluntario particular que publica con el nombre del proyecto. **Contacto de privacidad:** glancenative@gmail.com.
 
 ## Quién trata qué
 
@@ -21,6 +21,7 @@ GlanceNative tiene una app Android y un plugin que se ejecuta dentro de Even App
 | Even App → plugin | Modelo, número de serie, conexión y batería de las gafas y del anillo, cómo se abrió el plugin, gestos y eventos de menú o de salida, y el código de vínculo y las preferencias que el plugin guardó allí. Se usan en memoria | SDK de Even Hub |
 | GlanceNative → portapapeles | El código de vínculo, solo cuando pulsas para copiarlo. Se marca como sensible y la app **no** lo borra: otro software que pueda leer tu portapapeles, o su sincronización, podría obtenerlo. *Desvincular* lo revoca | Portapapeles del sistema |
 | GlanceNative → navegador | Una dirección fija, solo cuando la pulsas (formulario o Ko-fi). Sin datos adjuntos | Tu navegador |
+| Tú → mantenedor | Solo lo que decidas enviar: el correo de tu cuenta de Even para pedir acceso al plugin, y los reportes que escribas | Correo o GitHub, por ti |
 
 No se ha encontrado en el código otro flujo que salga de la app Android. Las bibliotecas y el SDK cerrado de Even Hub no se han auditado línea a línea.
 
@@ -82,6 +83,12 @@ Los diagnósticos muestran estados, códigos fijos y contadores, sin texto de av
 - Eliminar una regla elimina sus estadísticas. Eliminar un filtro conserva sus reglas, inactivas, hasta que las elimines. Las respuestas sobre reglas se pueden restablecer.
 - *Quitar* elimina una imagen de tus gafas.
 - Desinstalar elimina todos los datos de la app. Los del plugin siguen en Even App hasta que los quites allí.
+
+## Contacto con el proyecto y acceso a la Beta
+
+Para conseguir el plugin escribes a glancenative@gmail.com con el correo de tu cuenta de Even. El mantenedor lo usa solo para añadirte a la Beta del plugin en Even Hub (donde lo trata Even Realities según sus condiciones) y, si lo pides, para avisarte de versiones nuevas. No se publica, no se vende ni se comparte con nadie más, y nunca se guarda en este repositorio. Pide en esa misma dirección que se borre; eso también retira tu acceso a la Beta. No publiques tu dirección en un Issue público.
+
+Los Issues de GitHub son públicos y se rigen por las condiciones de GitHub. El formulario *Reportar un problema* (Google Forms) lo trata Google según sus condiciones; el mantenedor lee las respuestas.
 
 ## Sin seguimiento
 

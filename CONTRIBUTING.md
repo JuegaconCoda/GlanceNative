@@ -1,23 +1,31 @@
 # Contributing
 
-**While the license is pending ([LICENSE-STATUS.md](LICENSE-STATUS.md)), code contributions cannot be accepted**: there would be no clear terms to integrate them. Bug reports and proposals are welcome. English and Spanish are both fine.
+**English** · [Español](CONTRIBUTING.es.md)
 
-## Reporting
+Thank you for your interest. GlanceNative is maintained by one volunteer, so this policy is short and the maintainer may adjust it.
 
-See [docs/support.md](docs/support.md). Never include real notification contents, link codes, passwords, keys or unreviewed logs. For vulnerabilities, read [SECURITY.md](SECURITY.md) first.
+- **Bugs and ideas:** open an Issue with its form. English and Spanish are both fine.
+- **Pull requests:** please **open an Issue first** and wait for a reply before writing code. A pull request without a prior Issue may be closed.
+- **Security problems:** never in public. Read [SECURITY.md](SECURITY.md).
+- **Plugin access:** by email, never in an Issue ([README](README.md#plugin-access)).
 
-## Once code contributions are open
+Never include real notification contents, contact names, link codes (`EIO.…`), passwords, keys, unreviewed logs or screenshots with personal data.
 
-1. For anything that is not small, open an issue before writing code.
-2. Branch from `main`, one topic per branch, small commits that explain why.
-3. Run the tests in [docs/building.md](docs/building.md). Add one for what you change.
-4. Update the documentation and [CHANGELOG.md](CHANGELOG.md) if users will notice.
+## License of contributions
+
+The project is licensed under `GPL-3.0-only` ([LICENSE](LICENSE)). By sending a contribution you agree that it is distributed under that same license, and you confirm that you have the right to do so.
+
+## If you write code
+
+1. Branch from `main`, one topic per branch, small commits that explain why.
+2. Run the tests in [docs/building.md](docs/building.md) and add one for what you change.
+3. Update the documentation and [CHANGELOG.md](CHANGELOG.md) if users will notice.
 
 **Style:** follow the code around your change. Kotlin official style; TypeScript in strict mode; prefer pure functions with tests.
 
 **Privacy:** tests, screenshots and commits use synthetic data. Nothing may read more than the app's level allows, store notification text, log it, or open connections. No telemetry or ads.
 
-**Needs prior review:** the local channel and its authentication, protocol versions 1–12, stored formats (all older ones must keep being read), manifest permissions and network policy, classification priority, and identifiers of the app or plugin.
+**Needs prior discussion:** the local channel and its authentication, protocol versions 1–12, stored formats (all older ones must keep being read), manifest permissions and network policy, classification priority, and identifiers of the app or plugin.
 
 **Dependencies:** avoid them. If one is necessary, explain why, pin its version, and add its license to [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

@@ -4,9 +4,11 @@
 
 ## Reporting a vulnerability
 
-> **Pending before publication.** Private channel: `{{PENDIENTE: canal privado para vulnerabilidades}}`.
+**Private channel: glancenative@gmail.com.** Write there with a subject starting with `[security]`.
 
-There is no confirmed private channel yet. Do not publish exploitable details in issues, discussions or any public form, and do not send them anywhere on the assumption that it is private. **The general problem form is not a private channel.** If GitHub's *private vulnerability reporting* is chosen, it will only exist once the repository is public and its owner enables it (Settings → Advanced Security).
+When this repository is public, GitHub's *private vulnerability reporting* will also be enabled: the **Report a vulnerability** button in the *Security* tab. Use either one.
+
+**Never** report a vulnerability in a public Issue, discussion or form. **The general problem form is not a private channel.**
 
 **Include:** version of GlanceNative, plugin, Even App and Android, steps with made-up data, and the effect you observed.
 
@@ -14,15 +16,13 @@ There is no confirmed private channel yet. Do not publish exploitable details in
 
 ## What to expect
 
-This is a small volunteer project, without rewards. As orientation, **not as a commitment**: an acknowledgement within about two weeks, and a first assessment within about a month. Please allow a reasonable time for a fix before disclosing.
+This is a small volunteer project, without rewards. We will try to reply and to assess every report, but **there are no committed deadlines**. Please allow a reasonable time for a fix before disclosing.
 
 | Version | Support |
 | --- | --- |
-| Latest published version | Security fixes |
-| Earlier versions | None |
-| Development candidates (0.2.x) and Beta 0.9.2 | Not published; no support |
-
-There are no published versions yet.
+| Latest published version (today, Beta 0.9.2) | Fixes, in a new version |
+| Earlier versions | None: update to the latest |
+| Development candidates (0.2.x) | Never published; no support |
 
 ## Relevant surface
 

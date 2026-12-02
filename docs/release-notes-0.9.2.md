@@ -2,7 +2,7 @@
 
 **English** · [Español](release-notes-0.9.2.es.md)
 
-> **Candidate, not published.** Date, download address and signed-APK SHA-256: *pending*; they are added on publication. SHA-256 of the **unsigned** official APK built from this tree: `e7a5fc4a26298412ac35fb19cb753126afde18633178173d983482f521961f78`; of the official plugin package (0.1.17): `888d2a015540128cfe99d5d94c2265cda46ebf5cba46c14e878cddffcc915829` (same tools; any clone settings). This Beta goes first to a closed group of testers.
+> **Public Beta**, 2 December 2026. Download `GlanceNative-0.9.2-beta.apk` from this repository's Releases page. SHA-256 of the **signed** APK: `18f261ce7daffd285f7d2bf9972141f58a49d5fdbb998f7ffe14fc7f0a57a2c3`. SHA-256 of the **unsigned** official APK built from this tree: `e7a5fc4a26298412ac35fb19cb753126afde18633178173d983482f521961f78`; of the official plugin package (0.1.17): `888d2a015540128cfe99d5d94c2265cda46ebf5cba46c14e878cddffcc915829` (same tools; any clone settings).
 
 ## What GlanceNative is
 
@@ -31,12 +31,12 @@ This is a Beta. It may have bugs; if something matters to you, do not rely only 
 
 - A phone with Android 8.0 or later.
 - Even G2 glasses already set up in Even App 2.2.10 or later.
-- Plugin GlanceNative for Even G2 **0.1.17**, installed from Even Hub inside Even App ([guide, step 2](installation.md#2-get-the-plugin)).
+- Plugin GlanceNative for Even G2 **0.1.17**, by invitation to its Even Hub Beta: write to glancenative@gmail.com with your Even account email ([guide, step 2](installation.md#2-get-the-plugin)).
 - No account is needed.
 
 ## Install
 
-1. Download the APK from the official address and compare its SHA-256 with the published one.
+1. Download `GlanceNative-0.9.2-beta.apk` from the Releases page and compare its SHA-256 with the one above and in `SHA256SUMS.txt`.
 2. Open it and follow Android's installer. It will ask for permission to install from that source; you can withdraw it afterwards.
 3. If you already have an earlier version of GlanceNative, install this one over it: your settings are kept. If Android asks you to uninstall first, stop: the APK is not signed with the same certificate.
 4. Open GlanceNative → **Inicio** → *Abrir acceso de Android* and turn GlanceNative on.
@@ -59,16 +59,21 @@ The link code is a secret. If it leaks, tap *Desvincular* and create another.
 - **Up to 8 apps** configured at once.
 - **The package name reaches Even App.** From L1, Even App can receive the package name of every authorized app (for example, `com.whatsapp`), even when no text is sent. Replacing it with an alias in a future version is being studied, with no committed date.
 - **Locked phone:** how it behaves has not been verified physically in this version. With the default settings, the plugin is designed to stop receiving when the phone locks and to resume when it unlocks.
-- **Tested on a single physical phone model**, with real Even G2, and on emulators. Other manufacturers may stop background apps and cut the connection. Battery use has not been measured.
+- **Card limit:** up to 8 notifications are held at once. When a new one arrives with the limit full, the oldest one that is not pinned or the main card is dropped; that can be the temporary alert shown at that moment.
+- **Tested on a single physical phone model** (Nothing Phone (2)), with real Even G2, and on emulators. Other manufacturers may stop background apps and cut the connection. Battery use has not been measured.
 - The glasses do not confirm what they draw: "sent" means the plugin received it.
 - Only one installed app can use local port 4179 at a time.
 - On Android 15 or later, Android hides notifications in which it detects one-time codes.
 
 ## Reporting a problem
 
-Use the channel the maintainer gave you. [What to include](support.md): versions of GlanceNative (Ajustes → Acerca de), the plugin, Even App and Android; phone model; steps; what you expected and what happened.
+Open an Issue on this repository with its form (Issues are public). [What to include](support.md): versions of GlanceNative (Ajustes → Acerca de), the plugin, Even App and Android; phone model; steps; what you expected and what happened.
 
 **Never send** your notification contents, screenshots that show them, link codes (they start with `EIO.`), passwords, keys or unreviewed logs. Vulnerabilities go through the channel in [SECURITY.md](../SECURITY.md).
+
+## License
+
+`GPL-3.0-only` ([LICENSE](../LICENSE)). No warranty.
 
 ## Privacy
 
@@ -77,7 +82,7 @@ GlanceNative has no servers and no telemetry, and notification text is kept only
 ## Verifying the APK
 
 ```
-apksigner verify --print-certs glancenative-0.9.2.apk
+apksigner verify --print-certs GlanceNative-0.9.2-beta.apk
 ```
 
 Certificate SHA-256: `0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e`. Package `com.glancenative`, version 0.9.2 (61). An APK signed with another key is not official.

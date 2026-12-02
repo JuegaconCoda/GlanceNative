@@ -2,11 +2,11 @@
 
 [English](README.md) · **Español**
 
-GlanceNative es una app Android compañera para gafas inteligentes: lleva a tu campo de visión notificaciones contextuales, un HUD personalizable y filtros a tu medida. Se está preparando para publicarse como código abierto. Hoy funciona con las **Even G2**, junto con el plugin **GlanceNative for Even G2**, que se ejecuta dentro de Even App.
+GlanceNative muestra en tus gafas **Even G2** las notificaciones que elijas de tu teléfono Android, filtradas en el propio teléfono con las reglas que tú pongas. Tiene dos partes que funcionan juntas: la app Android **GlanceNative** y el plugin **GlanceNative for Even G2**, que se ejecuta dentro de Even App.
 
-> **Proyecto independiente.** GlanceNative no está desarrollado, patrocinado ni avalado por Even Realities, ni afiliado a ella. «Even», «Even Realities», «Even G2», «Even App» y «Even Hub» son de sus titulares y se citan solo para indicar compatibilidad.
+> **Proyecto independiente.** GlanceNative no es una app oficial de Even Realities. No está desarrollada, patrocinada ni avalada por Even Realities, ni afiliada a ella. «Even», «Even Realities», «Even G2», «Even App» y «Even Hub» son de sus titulares y se citan solo para indicar compatibilidad.
 
-> **Estado: candidata Beta 0.9.2, sin publicar.** Código actual: Android 0.9.2 y plugin 0.1.17 ([notas de versión](docs/release-notes-0.9.2.es.md)). Todavía no hay descargas públicas y **no se ha concedido ninguna licencia** (ver [Licencia](#licencia)). El proyecto se llamaba antes «Even Intelligence».
+> **Beta pública 0.9.2.** Es software en pruebas: puede fallar y solo se ha probado en un modelo de teléfono. No dependas solo de lo que muestran las gafas para nada importante. Versiones actuales: app Android 0.9.2 y plugin 0.1.17 ([notas de versión](docs/release-notes-0.9.2.es.md)). El proyecto se llamaba antes «Even Intelligence».
 
 ## Qué hace
 
@@ -17,7 +17,7 @@ GlanceNative es una app Android compañera para gafas inteligentes: lleva a tu c
 - **Tarjetas fijadas y avisos temporales**, con prioridad por app.
 - **Tema claro, oscuro o del sistema.** Fotos opcionales de tus propias gafas. Sin anuncios, cuentas ni funciones de pago.
 
-## Compatibilidad
+## Requisitos
 
 | | |
 | --- | --- |
@@ -25,52 +25,88 @@ GlanceNative es una app Android compañera para gafas inteligentes: lleva a tu c
 | Gafas | Even G2, configuradas en Even App |
 | Even App | 2.2.10 o posterior, con plugins de Even Hub |
 | Idioma de la interfaz | Español |
-| Probado de verdad | Un teléfono Android físico con Even G2 reales, y emuladores Android (API 36 y 37) |
+| Probado de verdad | **Un solo teléfono: un Nothing Phone (2)**, con Even G2 reales; y emuladores Android (API 36 y 37) |
 
 No se han probado otros teléfonos. No se promete compatibilidad con todas las apps ni con todos los fabricantes.
 
-## Instalar y configurar
+## Instalar
 
-- [Guía de instalación](docs/installation.es.md), sin conocimientos de programación: instalar, dar acceso, vincular la app con el plugin, comprobar la conexión y recibir el primer aviso.
-- [Compilarlo tú](docs/building.md) (en inglés).
+La [guía de instalación](docs/installation.es.md) completa, paso a paso, no exige saber programar. En breve:
 
-En breve: instala la app y el plugin, permite el acceso a notificaciones en Android, elige una app y su nivel, crea el vínculo privado en **Sesión**, pégalo una vez en el plugin y activa la conexión. La tarjeta **Primeros pasos** indica el siguiente paso.
+1. **Descarga el APK** `GlanceNative-0.9.2-beta.apk` desde la página [Releases](../../releases) de este repositorio. Descárgalo solo de ahí.
+2. **Comprueba su SHA-256** antes de abrirlo (sección siguiente). Si no coincide, no lo instales.
+3. **Instálalo.** Android te pedirá permitir la instalación desde el navegador o el gestor de archivos; puedes retirar ese permiso después. No desactives Play Protect ni otras protecciones.
+4. **Permite el acceso a notificaciones:** GlanceNative → **Inicio** → *Abrir acceso de Android*. En **Android 13 o posterior** este ajuste puede aparecer como *restringido*, porque la app no viene de una tienda: Ajustes → Aplicaciones → GlanceNative → Más (⋮) → *Permitir ajustes restringidos*, y vuelve a intentarlo. Hazlo solo si el SHA-256 coincidió. El texto y el lugar cambian según el fabricante ([detalles](docs/installation.es.md#3-permite-el-acceso-a-notificaciones)).
+5. **Consigue el plugin** (ver [Acceso al plugin](#acceso-al-plugin)) y vincula la app con el plugin como explica la guía.
 
-## Personalizar
+### Comprobar el SHA-256
 
-- **HUD:** botón de lápiz en Sesión → *Personalización del HUD*.
-- **Filtros y reglas:** botón de lápiz → *Reglas de filtros*. Las reglas solo leen apps en L3 o L4. Una regla elige el filtro; nunca añade datos.
+El valor esperado está en las notas de la versión de la página Releases y en `SHA256SUMS.txt`, adjunto a la misma versión. Compara todos los caracteres.
 
-## Privacidad y funcionamiento local
+- **Windows** (PowerShell, en la carpeta donde lo descargaste):
+  ```powershell
+  Get-FileHash .\GlanceNative-0.9.2-beta.apk -Algorithm SHA256
+  ```
+- **macOS** (Terminal):
+  ```sh
+  shasum -a 256 GlanceNative-0.9.2-beta.apk
+  ```
+- **Linux:** `sha256sum GlanceNative-0.9.2-beta.apk`
+- **Android:** no trae ninguna herramienta. Compruébalo en un ordenador o con un gestor de archivos que muestre sumas SHA-256.
 
-Los avisos se procesan en tu teléfono y su texto se guarda **solo en memoria**. No se han encontrado conexiones salientes en el código de la app Android: entrega el contenido autorizado al plugin por un canal autenticado dentro del teléfono (`127.0.0.1:4179`). Lo que muestran las gafas **sí pasa por Even App** y por su conexión con ellas, según las condiciones de Even Realities. Este proyecto no añade telemetría. Detalle: [PRIVACY.es.md](PRIVACY.es.md).
+El APK oficial va firmado con el certificado cuyo SHA-256 es `0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e` ([SECURITY.es.md](SECURITY.es.md#verificar-un-apk-oficial)). También puedes [compilarlo tú](docs/building.md) y compararlo: el APK sin firmar compilado desde este repositorio es idéntico byte a byte al del mantenedor ([cómo](docs/releasing.md#verifying-against-this-source), en inglés).
+
+## Acceso al plugin
+
+El plugin **GlanceNative for Even G2** está en una Beta privada de Even Hub, por invitación:
+
+1. Escribe a **glancenative@gmail.com**, desde cualquier dirección, indicando **el correo de tu cuenta de Even** (el que usas en Even App).
+2. El mantenedor añade esa cuenta a la Beta del plugin a mano. No hay un plazo fijo: puede tardar unos días.
+3. Cuando te añada, acepta la invitación en Even App e instala el plugin desde ahí.
+
+**No publiques tu correo en un Issue**: los Issues son públicos. Tu dirección solo se usa para darte acceso a la Beta, y puedes pedir que se borre en esa misma dirección ([PRIVACY.es.md](PRIVACY.es.md)).
+
+## Privacidad
+
+Las notificaciones se procesan en tu teléfono y su texto se guarda **solo en memoria**; el proyecto no tiene servidores ni telemetría. Pero lo que muestran las gafas **pasa por Even App**, que es de Even Realities y sigue sus propias condiciones. Detalles: [PRIVACY.es.md](PRIVACY.es.md).
 
 ## Limitaciones conocidas
 
-- La interfaz está solo en español.
-- Hasta 8 apps configuradas a la vez.
-- Desde L1, Even App puede recibir el nombre de paquete de cada app autorizada ([PRIVACY.es.md](PRIVACY.es.md)).
-- Las gafas no confirman lo que dibujan; «enviado» significa que el plugin lo recibió.
-- Tus filtros propios comparten la distribución de *Notificaciones*.
-- En L4, las reglas no inspeccionan mensajes con estilo de chat, llamadas ni multimedia.
-- Solo una app instalada puede usar a la vez el puerto local 4179.
-- Con los ajustes por defecto, al bloquear el teléfono se detiene la recepción y se pide al SDK vaciar las gafas; normalmente continúa al volver. En la 0.9.2 no se ha verificado físicamente. Se puede cambiar en el plugin, hasta donde Even App y Android lo mantengan en marcha.
+- La interfaz está **solo en español** (app y plugin).
+- **Hasta 8 apps** configuradas a la vez.
+- **El nombre de paquete llega a Even App.** Desde L1, Even App puede recibir el nombre de paquete (por ejemplo, `com.whatsapp`) de cada app autorizada, aunque no se envíe texto. Está previsto sustituirlo por un alias en una versión posterior, sin fecha comprometida ([PRIVACY.es.md](PRIVACY.es.md)).
+- **Teléfono bloqueado: sin verificar del todo.** Con los ajustes por defecto, el plugin deja de recibir al bloquear el teléfono y pide borrar las gafas, y normalmente se reanuda al volver. No se ha verificado del todo con hardware real.
+- **Probada en un solo modelo de teléfono** (Nothing Phone (2)). Otros fabricantes pueden detener apps en segundo plano y cortar la conexión. No se ha medido el consumo de batería.
+- **Tope de tarjetas:** la app conserva hasta 8 notificaciones a la vez. Si llega una nueva con el tope lleno, se descarta la más antigua que no esté fijada ni sea la tarjeta principal; puede ser el aviso temporal que se muestra en ese momento.
+- Las gafas no confirman lo que dibujan: «enviado» significa que el plugin lo recibió.
+- Tus filtros propios comparten la distribución de *Notificaciones*. Las reglas no inspeccionan mensajes de chat, llamadas ni multimedia en L4.
+- Solo una app instalada puede usar el puerto local 4179 a la vez.
 - En Android 15 o posterior, el propio Android oculta los avisos en los que detecta códigos de un solo uso.
-- Algunos fabricantes detienen las apps en segundo plano y eso puede cortar la conexión. No se ha medido la autonomía.
 
-La compatibilidad con otras plataformas (por ejemplo, MentraOS) **no está disponible**. Es solo una posible línea futura.
+La compatibilidad con otras gafas o plataformas (por ejemplo, MentraOS) **no está disponible**. Es solo una posible línea de trabajo futura.
 
-## Ayuda
+## Reportar un problema
 
+- **Fallos e ideas:** abre un [Issue](../../issues/new/choose) con el formulario. No incluyas nunca el contenido de avisos, nombres de contactos, códigos de vínculo (`EIO.…`), contraseñas, claves ni capturas con datos personales. El botón *Reportar un problema* de la app abre un formulario aparte (Google Forms) que gestiona el mantenedor; el canal principal son los Issues.
+- **Problemas de seguridad:** nunca en un Issue. Lee [SECURITY.es.md](SECURITY.es.md) y escribe a glancenative@gmail.com.
 - **Solución de problemas:** Ajustes → Diagnóstico → *Solución de problemas*, y la [guía de instalación](docs/installation.es.md#si-algo-no-funciona).
-- **Reportar un problema:** [formulario externo](https://docs.google.com/forms/d/e/1FAIpQLScm2mD9zT83xO_x-bN5mTavqEZsrNEkXUIpwGjGo9g6tmKu7A/viewform?usp=header) (el mantenedor aún lo está preparando). No incluyas nunca el contenido de avisos, códigos de vínculo, contraseñas ni registros sin revisar.
-- **Seguridad:** [SECURITY.es.md](SECURITY.es.md).
-- **Apoyar el proyecto:** GlanceNative es y seguirá siendo gratuita. Aportaciones voluntarias: [Ko-fi](https://ko-fi.com/coda31641yt) (el mantenedor aún lo está preparando).
+
+La ayuda es voluntaria y sin plazos de respuesta garantizados.
+
+## Apoyar el proyecto (opcional)
+
+GlanceNative es y seguirá siendo gratuita, sin funciones de pago. Si quieres, puedes hacer una aportación voluntaria en [Ko-fi](https://ko-fi.com/coda31641yt). No da funciones ni prioridad extra.
 
 ## Desarrollo
 
-[Arquitectura](docs/architecture.md) · [Compilar y probar](docs/building.md) · [Contribuir](CONTRIBUTING.md) · [Publicación](docs/releasing.md) · [Notas de la 0.9.2](docs/release-notes-0.9.2.es.md) · [Cambios](CHANGELOG.es.md)
+[Arquitectura](docs/architecture.md) · [Compilar y probar](docs/building.md) · [Contribuir](CONTRIBUTING.es.md) · [Publicar versiones](docs/releasing.md) · [Notas de la 0.9.2](docs/release-notes-0.9.2.es.md) · [Cambios](CHANGELOG.es.md)
+
+Los documentos técnicos están en inglés.
 
 ## Licencia
 
-**Pendiente.** Mientras no exista un archivo `LICENSE`, este código no se ofrece bajo ninguna licencia de código abierto. Lo que falta por decidir está en [LICENSE-STATUS.md](LICENSE-STATUS.md). Los componentes de terceros conservan sus licencias: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Copyright © 2026 GlanceNative (glancenative@gmail.com).
+
+GlanceNative es software libre, con licencia **GNU General Public License, versión 3 únicamente** (`GPL-3.0-only`). Puedes usarlo, estudiarlo, compartirlo y modificarlo con las condiciones de [LICENSE](LICENSE) (texto oficial, en inglés). Se ofrece **sin ninguna garantía**.
+
+Los componentes de terceros conservan sus licencias: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). El plugin compilado contiene además el SDK de Even Hub de Even Realities (MIT), que Even Realities distribuye solo en forma minificada, sin su código fuente; no forma parte de este repositorio.

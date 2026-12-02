@@ -1,4 +1,6 @@
-<!-- While the license is pending, code contributions cannot be accepted: see LICENSE-STATUS.md. -->
+<!-- Please open an Issue before a pull request (CONTRIBUTING.md). Contributions are distributed under GPL-3.0-only. -->
+
+**Issue**: #
 
 **What changes and why**
 

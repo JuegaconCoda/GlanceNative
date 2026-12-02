@@ -4,9 +4,11 @@
 
 ## Comunicar una vulnerabilidad
 
-> **Pendiente antes de publicar.** Canal privado: `{{PENDIENTE: canal privado para vulnerabilidades}}`.
+**Canal privado: glancenative@gmail.com.** Escribe ahí con un asunto que empiece por `[security]`.
 
-Todavía no hay un canal privado confirmado. No publiques detalles explotables en issues, discusiones ni formularios públicos, y no los envíes a ningún sitio suponiendo que es privado. **El formulario general de problemas no es un canal privado.** Si se elige *private vulnerability reporting* de GitHub, solo existirá cuando el repositorio sea público y su propietario lo active (Settings → Advanced Security).
+Cuando este repositorio sea público se activará también el *private vulnerability reporting* de GitHub: el botón **Report a vulnerability** de la pestaña *Security*. Usa cualquiera de los dos.
+
+**Nunca** comuniques una vulnerabilidad en un Issue, una discusión o un formulario públicos. **El formulario general de problemas no es un canal privado.**
 
 **Incluye:** versión de GlanceNative, del plugin, de Even App y de Android, pasos con datos inventados y el efecto observado.
 
@@ -14,15 +16,13 @@ Todavía no hay un canal privado confirmado. No publiques detalles explotables e
 
 ## Qué esperar
 
-Es un proyecto pequeño y voluntario, sin recompensas. Como orientación, **no como compromiso**: acuse de recibo en unas dos semanas y primera valoración en un mes aproximadamente. Deja un plazo razonable para corregir antes de divulgar.
+Es un proyecto pequeño y voluntario, sin recompensas. Se intentará responder y valorar cada aviso, pero **no hay plazos comprometidos**. Deja un plazo razonable para corregir antes de divulgar.
 
 | Versión | Soporte |
 | --- | --- |
-| Última versión publicada | Correcciones de seguridad |
-| Versiones anteriores | Ninguno |
-| Candidatos de desarrollo (0.2.x) y Beta 0.9.2 | Sin publicar; sin soporte |
-
-Todavía no hay versiones publicadas.
+| Última versión publicada (hoy, la Beta 0.9.2) | Correcciones, en una versión nueva |
+| Versiones anteriores | Ninguno: actualiza a la última |
+| Candidatos de desarrollo (0.2.x) | Nunca publicados; sin soporte |
 
 ## Superficie relevante
 

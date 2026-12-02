@@ -2,9 +2,11 @@
 
 **English** · [Español](CHANGELOG.es.md)
 
-No public version has been released. Entries describe the development candidates.
+Versions up to 0.9.1 were development candidates and were never published. 0.9.2 is the first public Beta.
 
-## 0.9.2 (61) · plugin 0.1.17 · Beta candidate
+## 0.9.2 (61) · plugin 0.1.17 · public Beta
+
+- First public Beta, under `GPL-3.0-only` ([LICENSE](LICENSE)). APK on the Releases page; plugin by invitation to its Even Hub Beta (glancenative@gmail.com). Privacy and security contact: glancenative@gmail.com. Issue forms that warn against posting personal data.
 
 - Privacy review of held cards: lowering an app's level, removing it, pausing or changing its filters applies at once to a card the HUD keeps showing for a still-active notification, in the app and in the plugin. The code already did this; 0.9.2 adds the tests. No case of content above the chosen level is known.
 - HUD editor: after choosing an icon from *Ver todos los iconos*, the menu returns to the category's icons, with the choice selected.

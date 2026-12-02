@@ -1,6 +1,6 @@
 # Releasing
 
-How official Android versions will be published. **Nothing has been published yet.** The planned first channel is GitHub Releases. Every step that leaves the maintainer's computer is manual.
+How official Android versions are published. The channel is GitHub Releases, starting with the public Beta 0.9.2. Every step that leaves the maintainer's computer is manual.
 
 ## Prepare
 
@@ -20,7 +20,7 @@ How official Android versions will be published. **Nothing has been published ye
 ## Publish
 
 10. Create the tag on a reviewed commit of the publication branch. GitHub attaches source archives of that tag automatically.
-11. Draft the release as a **pre-release**. Attach only `glancenative-<version>.apk` and `SHA256SUMS.txt`.
+11. Draft the release as a **pre-release**. Attach only `GlanceNative-<version>.apk` (for example `GlanceNative-0.9.2-beta.apk`) and `SHA256SUMS.txt`.
 12. Notes: what changes, requirements, matching plugin version, known limits, checksum, certificate, and a link to the [installation guide](installation.md).
 13. Download the attached APK, compare its SHA-256, and only then publish.
 

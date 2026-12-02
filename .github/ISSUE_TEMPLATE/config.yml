@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Security problem · Problema de seguridad
+    url: mailto:glancenative@gmail.com?subject=%5Bsecurity%5D%20GlanceNative
+    about: Private, by email. Never in a public Issue (SECURITY.md) · Privado, por correo. Nunca en un Issue público (SECURITY.md)
+  - name: Plugin access · Acceso al plugin
+    url: mailto:glancenative@gmail.com?subject=GlanceNative%20plugin%20access
+    about: Send the email of your Even account by email, not here · Envía el correo de tu cuenta de Even por correo, no aquí

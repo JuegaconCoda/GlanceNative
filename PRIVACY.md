@@ -1,10 +1,10 @@
-# Privacy (draft)
+# Privacy
 
 **English** · [Español](PRIVACY.es.md)
 
-> **Draft pending review.** It describes the verified behavior of this code (Android 0.9.2, plugin 0.1.17). It has had no legal review and is not yet the final policy.
+> Applies to the public Beta: Android app 0.9.2 and plugin 0.1.17. It describes the verified behavior of this code. It has had no legal review.
 >
-> **Pending before publication.** Person responsible: `{{PENDIENTE: responsable}}`. Privacy contact: `{{PENDIENTE: contacto de privacidad}}`.
+> **Responsible:** the maintainer of GlanceNative, an individual volunteer developer who publishes under the project's name. **Privacy contact:** glancenative@gmail.com.
 
 ## Who processes what
 
@@ -21,6 +21,7 @@ GlanceNative has an Android app and a plugin that runs inside Even App, on the s
 | Even App → plugin | Model, serial number, connection and battery of the glasses and the ring, how the plugin was opened, gestures and menu or exit events, and the link code and preferences that the plugin saved there. Used in memory | Even Hub SDK |
 | GlanceNative → clipboard | The link code, only when you tap to copy it. It is marked as sensitive and is **not** cleared by the app: other software that can read your clipboard, or a clipboard sync, could obtain it. *Desvincular* revokes it | System clipboard |
 | GlanceNative → browser | A fixed address, only when you tap it (report form or Ko-fi). No data attached | Your browser |
+| You → maintainer | Only what you choose to send: your Even account email to request plugin access, and the reports you write | Email or GitHub, by you |
 
 No other flow out of the Android app has been found in its code. Libraries and the closed Even Hub SDK have not been audited line by line.
 
@@ -82,6 +83,12 @@ Diagnostics show states, fixed codes and counters, without notification text, an
 - Deleting a rule deletes its statistics. Deleting a filter keeps its rules, inactive, until you delete them. Answers about rules can be reset.
 - *Quitar* deletes a picture of your glasses.
 - Uninstalling deletes all the app's data. The plugin's data stays in Even App until you remove it there.
+
+## Contacting the project and Beta access
+
+To get the plugin you write to glancenative@gmail.com with the email address of your Even account. The maintainer uses it only to add you to the plugin's Beta in Even Hub (where Even Realities processes it under its terms) and, if you ask, to tell you about new versions. It is not published, sold or shared with anyone else, and it is never put in this repository. Ask at the same address to have it removed; that also removes your Beta access. Do not post your address in a public Issue.
+
+Issues on GitHub are public and governed by GitHub's terms. The *Reportar un problema* form (Google Forms) is processed by Google under its terms; the maintainer reads the answers.
 
 ## No tracking
 
