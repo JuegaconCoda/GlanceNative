@@ -52,7 +52,7 @@ async function until(check: () => boolean, label: string): Promise<void> {
   assert.ok(check(), label);
 }
 class Element extends EventTarget {
-  disabled = true; value = ''; checked = false; open = false; className = '';
+  disabled = true; hidden = false; value = ''; checked = false; open = false; className = '';
   readonly dataset: Record<string, string> = {};
   readonly messages: string[] = [];
   private text = '';
@@ -97,7 +97,7 @@ type Options = {
 async function page(options: Options = {}) {
   const clock = new Clock(), storage = options.storage ?? new Map<string, string>();
   const origin = options.origin ?? 'https://hub.example.invalid';
-  const ids = ['daily-status','daily-next','daily-preview','daily-device','daily-connect','daily-pause','daily-exit','daily-save','daily-forget','daily-code','daily-hidden','daily-form','daily-pairing','daily-settings','daily-density','daily-generic','daily-render-status','daily-performance','daily-diagnostics','daily-test-turn','daily-test-turn-result','daily-nav-trace','daily-nav-trace-result','daily-motion'];
+  const ids = ['daily-status','daily-next','daily-preview','daily-device','daily-connect','daily-pause','daily-exit','daily-save','daily-forget','daily-code','daily-hidden','daily-form','daily-pairing','daily-settings','daily-density','daily-generic','daily-render-status','daily-performance','daily-diagnostics','daily-test-turn','daily-test-turn-result','daily-nav-trace','daily-nav-trace-result','daily-motion','daily-download'];
   const nodes = new Map(ids.map(id => [id, new Element()]));
   const element = (id: string) => { const node = nodes.get(id); assert.ok(node); return node; };
   element('daily-pairing').open = true;
@@ -281,6 +281,10 @@ test('controls(): visible phone state across the session lifecycle in Other and 
       await until(() => unpaired.element('daily-next').textContent === 'Vincula este móvil para continuar.', 'Unpaired settles');
       assert.deepEqual(ui(unpaired), { next: 'Vincula este móvil para continuar.', device: '', connect: [true, true], pause: [true, true],
         exit: false, save: false, forget: true, hidden: false, turn: official }, `unpaired official=${official}`);
+      // 19D.2.1: only the Official plugin shows where to get the Android app (as text), on the page and on the glasses.
+      await until(() => unpaired.calls.draws.some(line => line.includes('Vincula este movil')), 'Unpaired screen is drawn');
+      assert.equal(unpaired.calls.draws.join(' ').includes('github.com/JuegaconCoda/GlanceNative'), official, `glasses address official=${official}`);
+      if (official) assert.equal(unpaired.element('daily-download').hidden, false);
     } finally { unpaired.close(); }
 
     const insecure = await page({ official, noSubtle: true, secureContext: false, network: true });

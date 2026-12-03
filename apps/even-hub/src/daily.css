@@ -93,3 +93,5 @@ li + li { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+/* 19D.2.1 (Official only): the address of the Android app is plain, selectable text, never a link. */
+.download-url { color: var(--light); font-family: ui-monospace, Consolas, monospace; font-size: .86rem; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }

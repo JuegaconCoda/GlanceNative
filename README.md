@@ -1,12 +1,26 @@
 # GlanceNative
 
+<p align="center"><img src="docs/assets/banner.png" alt="GlanceNative: your Android notifications, filtered by you, shown in green on Even G2 glasses" width="100%"></p>
+
 **English** · [Español](README.es.md)
+
+![Version 0.9.2-beta](https://img.shields.io/badge/version-0.9.2--beta-2ea44f) ![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--only-blue) ![Android and Even G2](https://img.shields.io/badge/platform-Android%20%2B%20Even%20G2-0a7a2f) ![Public Beta](https://img.shields.io/badge/status-public%20beta-orange)
+
+**Your Android notifications, filtered by you, on your Even G2 glasses.**
+
+<p align="center"><a href="https://github.com/JuegaconCoda/GlanceNative/releases/latest"><b>⬇ Download the Beta</b></a> &nbsp;·&nbsp; <a href="https://juegaconcoda.github.io/GlanceNative/en/"><b>Website</b></a></p>
+
+<p align="center">
+  <img src="docs/assets/hud-navigation-1152.png" width="32%" alt="Glasses view: a navigation instruction, turn right in 150 metres">
+  <img src="docs/assets/hud-workout-1152.png" width="32%" alt="Glasses view: a workout set, series 2 of 4">
+  <img src="docs/assets/hud-message-1152.png" width="32%" alt="Glasses view: a message from a contact called Alex">
+</p>
 
 GlanceNative shows the notifications you choose from your Android phone on your **Even G2** glasses, filtered on the phone by rules you set. It has two parts that work together: the Android app **GlanceNative** and the plugin **GlanceNative for Even G2**, which runs inside Even App.
 
 > **Independent project.** GlanceNative is not an official Even Realities app. It is not developed, sponsored or endorsed by Even Realities, nor affiliated with it. "Even", "Even Realities", "Even G2", "Even App" and "Even Hub" belong to their owners and are mentioned only to describe compatibility.
 
-> **Public Beta 0.9.2.** This is test software: it may fail, and it has been tested on a single phone model. Do not rely only on what the glasses show for anything important. Current versions: Android app 0.9.2, plugin 0.1.17 ([release notes](docs/release-notes-0.9.2.md)). The project was formerly called "Even Intelligence".
+> **Public Beta 0.9.2.** This is test software: it may fail, and it has been tested on a single phone model. Do not rely only on what the glasses show for anything important. Current versions: Android app 0.9.2, plugin 0.1.18 ([release notes](docs/release-notes-0.9.2.md)). The project was formerly called "Even Intelligence".
 
 ## What it does
 
@@ -16,6 +30,21 @@ GlanceNative shows the notifications you choose from your Android phone on your 
 - **Filter rules and your own filters.** Teach it that "esperando línea" means a bus, for every app or only some. Test a rule before saving it, and review later whether it worked.
 - **Pinned cards and temporary alerts**, with priority per app.
 - **Light, dark and system themes.** Optional pictures of your own glasses. No ads, no accounts, no paid features.
+
+## Screenshots
+
+Mock-ups with sample data: the text is made up and the background is a blurred illustration. Illustration backgrounds generated with AI. On the real glasses you see the green text over what is in front of you. The app names are only examples of notification sources; they imply no affiliation.
+
+<table>
+<tr>
+<td align="center"><img src="docs/assets/hud-navigation.webp" width="400" alt="Mock-up of the glasses display: Organic Maps tells you to turn right in 150 m, over a blurred street"><br><sub>Navigation</sub></td>
+<td align="center"><img src="docs/assets/hud-workout.webp" width="400" alt="Mock-up of the glasses display: a Hevy workout card, squat, series 2 of 4, 8 to 10 reps at 20 kg, over a blurred gym"><br><sub>Workout</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/assets/hud-message.webp" width="400" alt="Mock-up of the glasses display: a WhatsApp message from Alex saying they are at the entrance, over a blurred living room"><br><sub>Message at level L3</sub></td>
+<td align="center"><img src="docs/assets/hud-bus.webp" width="400" alt="Mock-up of the glasses display: a Moovit card, bus line B12, board at Plaza del Parque, destination Museo del Río, over a blurred bus stop"><br><sub>Bus</sub></td>
+</tr>
+</table>
 
 ## Requirements
 
@@ -30,6 +59,8 @@ GlanceNative shows the notifications you choose from your Android phone on your 
 Other phones have not been tested. Compatibility with every Android app or manufacturer is not promised.
 
 ## Install
+
+**[⬇ Download the latest Beta](https://github.com/JuegaconCoda/GlanceNative/releases/latest)** (the Releases page of this repository).
 
 The full, step-by-step [installation guide](docs/installation.md) needs no programming knowledge. In short:
 

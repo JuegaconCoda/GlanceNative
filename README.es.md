@@ -1,12 +1,26 @@
 # GlanceNative
 
+<p align="center"><img src="docs/assets/banner-es.png" alt="GlanceNative: tus notificaciones de Android, filtradas por ti, en verde en las gafas Even G2" width="100%"></p>
+
 [English](README.md) · **Español**
+
+![Version 0.9.2-beta](https://img.shields.io/badge/version-0.9.2--beta-2ea44f) ![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--only-blue) ![Android and Even G2](https://img.shields.io/badge/platform-Android%20%2B%20Even%20G2-0a7a2f) ![Public Beta](https://img.shields.io/badge/status-public%20beta-orange)
+
+**Tus notificaciones de Android, filtradas por ti, en tus gafas Even G2.**
+
+<p align="center"><a href="https://github.com/JuegaconCoda/GlanceNative/releases/latest"><b>⬇ Descargar la Beta</b></a> &nbsp;·&nbsp; <a href="https://juegaconcoda.github.io/GlanceNative/"><b>Web</b></a></p>
+
+<p align="center">
+  <img src="docs/assets/hud-navigation-1152.png" width="32%" alt="Vista de las gafas: una indicación de navegación, gira a la derecha en 150 metros">
+  <img src="docs/assets/hud-workout-1152.png" width="32%" alt="Vista de las gafas: una serie de entrenamiento, serie 2 de 4">
+  <img src="docs/assets/hud-message-1152.png" width="32%" alt="Vista de las gafas: un mensaje de un contacto llamado Alex">
+</p>
 
 GlanceNative muestra en tus gafas **Even G2** las notificaciones que elijas de tu teléfono Android, filtradas en el propio teléfono con las reglas que tú pongas. Tiene dos partes que funcionan juntas: la app Android **GlanceNative** y el plugin **GlanceNative for Even G2**, que se ejecuta dentro de Even App.
 
 > **Proyecto independiente.** GlanceNative no es una app oficial de Even Realities. No está desarrollada, patrocinada ni avalada por Even Realities, ni afiliada a ella. «Even», «Even Realities», «Even G2», «Even App» y «Even Hub» son de sus titulares y se citan solo para indicar compatibilidad.
 
-> **Beta pública 0.9.2.** Es software en pruebas: puede fallar y solo se ha probado en un modelo de teléfono. No dependas solo de lo que muestran las gafas para nada importante. Versiones actuales: app Android 0.9.2 y plugin 0.1.17 ([notas de versión](docs/release-notes-0.9.2.es.md)). El proyecto se llamaba antes «Even Intelligence».
+> **Beta pública 0.9.2.** Es software en pruebas: puede fallar y solo se ha probado en un modelo de teléfono. No dependas solo de lo que muestran las gafas para nada importante. Versiones actuales: app Android 0.9.2 y plugin 0.1.18 ([notas de versión](docs/release-notes-0.9.2.es.md)). El proyecto se llamaba antes «Even Intelligence».
 
 ## Qué hace
 
@@ -16,6 +30,21 @@ GlanceNative muestra en tus gafas **Even G2** las notificaciones que elijas de t
 - **Reglas de filtros y filtros propios.** Enséñale que «esperando línea» es un autobús, para todas las apps o solo para algunas. Prueba la regla antes de guardarla y valora después si funcionó.
 - **Tarjetas fijadas y avisos temporales**, con prioridad por app.
 - **Tema claro, oscuro o del sistema.** Fotos opcionales de tus propias gafas. Sin anuncios, cuentas ni funciones de pago.
+
+## Capturas
+
+Maquetas con datos de ejemplo: el texto es inventado y el fondo es una ilustración desenfocada. Fondos de las ilustraciones generados con IA. En las gafas reales ves el texto verde sobre lo que tienes delante. Los nombres de las apps son solo ejemplos de fuentes de avisos; no implican ninguna afiliación.
+
+<table>
+<tr>
+<td align="center"><img src="docs/assets/hud-navigation.webp" width="400" alt="Maqueta de la pantalla de las gafas: Organic Maps indica girar a la derecha en 150 m, sobre una calle desenfocada"><br><sub>Navegación</sub></td>
+<td align="center"><img src="docs/assets/hud-workout.webp" width="400" alt="Maqueta de la pantalla de las gafas: tarjeta de Hevy, sentadilla, serie 2 de 4, 8 a 10 repeticiones con 20 kg, sobre un gimnasio desenfocado"><br><sub>Entrenamiento</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/assets/hud-message.webp" width="400" alt="Maqueta de la pantalla de las gafas: un mensaje de WhatsApp de Alex que dice que ya está en la entrada, sobre un salón desenfocado"><br><sub>Mensaje en nivel L3</sub></td>
+<td align="center"><img src="docs/assets/hud-bus.webp" width="400" alt="Maqueta de la pantalla de las gafas: tarjeta de Moovit, línea B12, subir en Plaza del Parque, destino Museo del Río, sobre una parada de autobús desenfocada"><br><sub>Autobús</sub></td>
+</tr>
+</table>
 
 ## Requisitos
 
@@ -30,6 +59,8 @@ GlanceNative muestra en tus gafas **Even G2** las notificaciones que elijas de t
 No se han probado otros teléfonos. No se promete compatibilidad con todas las apps ni con todos los fabricantes.
 
 ## Instalar
+
+**[⬇ Descargar la última Beta](https://github.com/JuegaconCoda/GlanceNative/releases/latest)** (página de Releases de este repositorio).
 
 La [guía de instalación](docs/installation.es.md) completa, paso a paso, no exige saber programar. En breve:
 

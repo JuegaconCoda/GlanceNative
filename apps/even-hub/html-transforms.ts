@@ -36,6 +36,18 @@ const PAIRING_TEXT = 'En GlanceNative para Android, crea el vínculo';
 const PAIRING_PARAGRAPH = 'En GlanceNative para Android, crea el vínculo y usa «Copiar código de vínculo». Pégalo aquí una sola vez.';
 const CODE_INPUT = 'id="daily-code" type="password"';
 
+// Phase 19D.2.1: where to get the Android app, shown ONLY in the Official plugin and ONLY as plain text.
+// Why no link: the Even Hub SDK has no API to open a URL or to copy to the clipboard, and the official FAQ lists a system-browser
+// link as "TBD" (Even Hub compliance review, link design). <a href>, window.open and location.href could replace the plugin page
+// inside the WebView, so they are not used. EXTENSION POINT: when Even Realities confirms a mechanism, replace the two snippets
+// below with a button that calls it (the text stays as the fallback), and add the call in daily.ts. Until then no navigable
+// element, no extra network permission (app.json is unchanged) and no copy button or QR code.
+export const OFFICIAL_DOWNLOAD_URL = 'https://github.com/JuegaconCoda/GlanceNative/releases/latest';
+export const DOWNLOAD_STATE_MARKER = '<!-- official-download-state -->';
+export const DOWNLOAD_HELP_MARKER = '<!-- official-download-help -->';
+export const OFFICIAL_DOWNLOAD_STATE = `<p id="daily-download" class="download">¿No tienes la app GlanceNative para Android? Descárgala en: <span class="download-url">${OFFICIAL_DOWNLOAD_URL}</span></p>`;
+export const OFFICIAL_DOWNLOAD_HELP = `<p class="download-help">App GlanceNative para Android: <span class="download-url">${OFFICIAL_DOWNLOAD_URL}</span></p>`;
+
 const densitySelect = (html: string) => html.match(/<select id="daily-density">[\s\S]*?<\/select>/)?.[0] ?? '';
 const pairingBlock = (html: string) => html.match(/<details id="daily-pairing"[\s\S]*?<\/details>/)?.[0] ?? '';
 
@@ -54,7 +66,11 @@ export function transformOfficialDaily(html: string, context?: { filename?: stri
   if (!isDailyDocument(context)) return html;
   let output = applyAutomaticDetail(html);
   output = replaceExactlyOnce(output, PAIRING_TEXT, 'En la app oficial GlanceNative para Android, crea su propio vínculo', 'Official pairing wording');
+  output = replaceExactlyOnce(output, DOWNLOAD_STATE_MARKER, OFFICIAL_DOWNLOAD_STATE, 'Official download address (state)');
+  output = replaceExactlyOnce(output, DOWNLOAD_HELP_MARKER, OFFICIAL_DOWNLOAD_HELP, 'Official download address (help)');
   checkAutomaticDetail(output);
+  expect(occurrences(output, OFFICIAL_DOWNLOAD_URL) === 2 && once(output, OFFICIAL_DOWNLOAD_STATE) && once(output, OFFICIAL_DOWNLOAD_HELP), 'the download address must appear exactly twice, as plain text');
+  expect(!/<a[\s>]/i.test(output) && !/href=|target=|window\.open|location\.href/i.test(OFFICIAL_DOWNLOAD_STATE + OFFICIAL_DOWNLOAD_HELP), 'the download address must be plain text, with no navigable element');
   expect(once(output, 'id="daily-test-turn"') && once(output, '<button id="daily-test-turn" hidden disabled></button>'), 'the synthetic-turn button must be a single hidden, disabled stub');
   expect(once(output, 'id="daily-test-turn-result"') && once(output, '<p id="daily-test-turn-result" hidden></p>'), 'the synthetic-turn result must be a single hidden stub');
   expect(!/Probar giro sintético|La flecha de prueba/.test(output), 'synthetic-turn text must not remain in the Official page');

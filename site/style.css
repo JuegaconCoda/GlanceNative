@@ -1,0 +1,52 @@
+/* GlanceNative site. System fonts only, no scripts, no external resources. */
+:root {
+  --bg: #07100a;
+  --panel: #0e1a11;
+  --line: #24402b;
+  --green: #4dff6a;
+  --ink: #e8f5e9;
+  --muted: #b3c9b7;
+  --link: #8dffa4;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.skip { position: absolute; left: -999px; top: 0; background: var(--green); color: #031006; padding: .6rem 1rem; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+header, main, footer { max-width: 62rem; margin: 0 auto; padding: 0 1rem; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1rem; padding-bottom: .5rem; }
+.brand { font: 700 1.15rem/1 ui-monospace, Consolas, "Courier New", monospace; color: var(--green); letter-spacing: .02em; }
+.lang a { border: 1px solid var(--line); padding: .35rem .8rem; border-radius: 999px; text-decoration: none; display: inline-block; }
+.banner { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); margin: .5rem 0 1.5rem; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); margin: 0 0 .5rem; color: var(--green); }
+h2 { font-size: 1.45rem; margin: 2.5rem 0 .75rem; border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 42rem; margin: 0 0 1.25rem; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 1.5rem; }
+.button { display: inline-block; padding: .8rem 1.3rem; border-radius: 10px; font-weight: 700; text-decoration: none; border: 2px solid var(--green); color: var(--green); }
+.button.primary { background: var(--green); color: #031006; }
+.button:hover { background: #fff; color: #031006; border-color: #fff; }
+.views { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .75rem; margin: 1rem 0; }
+.views img, .shots img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: .35rem; }
+ol.steps { padding-left: 0; list-style: none; counter-reset: step; display: grid; gap: .75rem; }
+ol.steps li { counter-increment: step; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem .9rem 3.4rem; position: relative; }
+ol.steps li::before { content: counter(step); position: absolute; left: 1rem; top: .8rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--green); color: #031006; font-weight: 700; text-align: center; line-height: 1.8rem; }
+ul { padding-left: 1.2rem; }
+li { margin: .25rem 0; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 8px; padding: .8rem 1rem; margin: 1rem 0; }
+code { font-family: ui-monospace, Consolas, "Courier New", monospace; background: var(--panel); padding: .1rem .35rem; border-radius: 4px; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.25rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .92rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-bottom: .75rem; }
+@media (max-width: 30rem) { .button { width: 100%; text-align: center; } }

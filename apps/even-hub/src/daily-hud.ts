@@ -42,11 +42,16 @@ const states: Record<HudStatus, readonly [string, string]> = {
   error: ['Conexion interrumpida\nRevisa GlanceNative en el movil', 'Puedes volver a conectar'],
 };
 
-export function statusFrame(mode: HudMode, state: HudStatus, date = new Date()): HudFrame {
+/** Official plugin only (19D.2.1): short, plain-text address of the Android app, as a third line of the unpaired screen. */
+export const OFFICIAL_GLASSES_ADDRESS = 'github.com/JuegaconCoda/GlanceNative';
+
+export function statusFrame(mode: HudMode, state: HudStatus, date = new Date(), downloadHint?: string): HudFrame {
   if (state === 'empty' || state === 'removed') {
     return { mode, header: '', body: '', footer: '', hasContent: false, clock: localClock(date) };
   }
-  const [body, footer] = states[state];
+  const [text, footer] = states[state];
+  const body = state === 'unpaired' && downloadHint ? `${text}
+${downloadHint}` : text;
   return { mode, header: 'GLANCENATIVE', body, footer, hasContent: false };
 }
 

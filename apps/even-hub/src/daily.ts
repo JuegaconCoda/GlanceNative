@@ -3,7 +3,7 @@ import { initializePage, startupFailureMessage } from './page-startup';
 import { inputType } from './gestures';
 import { DurablePair, loadPair, savePair, forgetPair, PREFERENCES_STORAGE_KEY, officialHub } from './durable-pair';
 import { DurableClient, DurableFailure, DurableRetryBudget, DurableAnchor, type DailyEnvelope } from './durable-client';
-import { DailyHudReceiver, hasHudPin, hudContainers, hudEntrance, hudMotion, hudMotionSteps, statusFrame, untilNextMinute,
+import { DailyHudReceiver, OFFICIAL_GLASSES_ADDRESS, hasHudPin, hudContainers, hudEntrance, hudMotion, hudMotionSteps, statusFrame, untilNextMinute,
   type HudDetail, type HudFrame, type HudMotionIntent, type HudStep } from './daily-hud';
 import { HudBatteries, batteryPixels, batterySignature, hudBattery } from './hud-battery';
 import { contextIconPixels, hudContextIcon, hudPin, pinPixels } from './hud-icons';
@@ -39,6 +39,8 @@ const turnTest = element<HTMLButtonElement>('daily-test-turn');
 const turnResult = element('daily-test-turn-result');
 const navTrace = element<HTMLInputElement>('daily-nav-trace');
 const navReport = element('daily-nav-trace-result');
+// 19D.2.1: plain-text address of the Android app. It exists only in the Official page (html-transforms.ts).
+const downloadHint = officialHub ? element('daily-download') : undefined;
 const params = new URLSearchParams(location.search);
 const simulator = location.hostname === '127.0.0.1' && params.get('target') === 'simulator';
 const multipageFixture = false, contextualFixture = false, fixtureMode = false;
@@ -92,7 +94,7 @@ class DisplayUnavailable extends Error {}
 function setText(element: HTMLElement, text: string): void {
   if (element.textContent !== text) element.textContent = text;
 }
-const idle = () => statusFrame(receiver.mode, !pair ? 'unpaired' : stopped ? 'paused' : 'waiting');
+const idle = () => statusFrame(receiver.mode, !pair ? 'unpaired' : stopped ? 'paused' : 'waiting', undefined, officialHub ? OFFICIAL_GLASSES_ADDRESS : undefined);
 const contextRegion = (frame: HudFrame) => ({ ...hudContextIcon,
   xPosition: frame.layout?.[4] ?? hudContextIcon.xPosition,
   yPosition: frame.layout?.[5] ?? (frame.mode === 'expanded' ? 56 : 68),
@@ -128,6 +130,7 @@ function controls(): void {
   hidden.disabled = !active || busy || savingPreference || simulator;
   code.disabled = save.disabled;
   connect.hidden = !pair || polling && hasVerifiedResponse;
+  if (downloadHint) downloadHint.hidden = !!pair && polling && hasVerifiedResponse;
   pause.hidden = !pair || !polling;
   const deviceClass = retrying || deviceConnecting ? 'device-reconnecting'
     : hasVerifiedResponse && deviceConnected === true ? 'device-connected' : '';

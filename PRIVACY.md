@@ -2,7 +2,7 @@
 
 **English** · [Español](PRIVACY.es.md)
 
-> Applies to the public Beta: Android app 0.9.2 and plugin 0.1.17. It describes the verified behavior of this code. It has had no legal review.
+> Applies to the public Beta: Android app 0.9.2 and plugin 0.1.18. It describes the verified behavior of this code. It has had no legal review.
 >
 > **Responsible:** the maintainer of GlanceNative, an individual volunteer developer who publishes under the project's name. **Privacy contact:** glancenative@gmail.com.
 
@@ -46,6 +46,8 @@ To handle the notices of an authorized app, GlanceNative also uses in memory tec
 ## Permissions
 
 `INTERNET`, which Android requires to open the local server. It listens only on `127.0.0.1`, and no outgoing connection has been found in the app's code. No storage, location, contacts or camera permission is requested. AndroidX adds an internal permission that keeps its receivers private.
+
+**Plugin permission (Even Hub).** The plugin declares a single permission in its `app.json`: `network`, with one allowed address, `http://127.0.0.1:4179`, the local server of the GlanceNative app on the same phone. It is used only to talk to that app over this local connection. In the plugin's code the only network requests go to that address; none are made to the internet. The plugin declares no other permission (no location, microphone, camera or album). This describes the plugin's own code: Even App and the Even Hub SDK are closed and have not been audited (see *Even App and the glasses*). The plugin also shows the address of this project's download page as plain text; it does not open it and does not request it.
 
 ## What is stored on the phone
 

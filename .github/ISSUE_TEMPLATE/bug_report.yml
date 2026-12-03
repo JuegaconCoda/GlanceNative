@@ -24,7 +24,7 @@ body:
     attributes:
       label: Plugin version · Versión del plugin
       description: GlanceNative for Even G2, in Even App · en Even App
-      placeholder: "0.1.17"
+      placeholder: "0.1.18"
     validations:
       required: true
   - type: input

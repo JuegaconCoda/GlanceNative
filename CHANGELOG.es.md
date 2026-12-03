@@ -4,6 +4,12 @@
 
 Las versiones hasta la 0.9.1 fueron candidatas de desarrollo y nunca se publicaron. La 0.9.2 es la primera Beta pública.
 
+## Sin publicar · plugin 0.1.18 · presentación
+
+- **Plugin 0.1.18 (Oficial).** Cuando el plugin no tiene una app vinculada, o no la detecta, muestra ahora dónde descargar la app Android, **como texto** (`https://github.com/JuegaconCoda/GlanceNative/releases/latest`) en la página del teléfono, en *Vincular este móvil* y *Cómo conectar*, y como una línea corta (`github.com/JuegaconCoda/GlanceNative`) en la pantalla «sin vincular» de las gafas. No es un enlace: el SDK de Even Hub no ofrece forma de abrirlo. No cambia nada más: mismo permiso (`network`, solo `http://127.0.0.1:4179`), mismo protocolo de vínculo y mismos niveles de privacidad.
+- README y web (`site/`, GitHub Pages) con imágenes; maquetas con datos de ejemplo en `docs/assets/`. La app Android no cambia: la **0.9.2 (61)** es el mismo APK.
+- `PRIVACY.es.md` nombra ahora el permiso `network` del plugin y para qué se usa.
+
 ## 0.9.2 (61) · plugin 0.1.17 · Beta pública
 
 - Primera Beta pública, con licencia `GPL-3.0-only` ([LICENSE](LICENSE)). APK en la página Releases; plugin por invitación a su Beta de Even Hub (glancenative@gmail.com). Contacto de privacidad y de seguridad: glancenative@gmail.com. Formularios de Issues que advierten de no publicar datos personales.
