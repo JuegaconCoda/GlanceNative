@@ -32,10 +32,9 @@
   <span class="brand">GlanceNative</span>
   <span class="lang"><a href="en/" hreflang="en" lang="en">English</a></span>
 </header>
-<main id="contenido">
+<main id="contenido" tabindex="-1">
   <img class="banner" src="assets/banner-es.png" width="1600" height="500" alt="GlanceNative: tus notificaciones de Android, filtradas por ti, en tus gafas G2">
-  <h1>GlanceNative</h1>
-  <p class="lead">Tus notificaciones de Android, filtradas por ti, en tus gafas Even G2.</p>
+  <h1 class="sr-only">GlanceNative</h1>
   <div class="cta">
     <a class="button primary" href="https://github.com/JuegaconCoda/GlanceNative/releases/latest">Descargar Beta</a>
     <a class="button" href="https://github.com/JuegaconCoda/GlanceNative">Ver en GitHub</a>
@@ -69,12 +68,17 @@
   <h2>Privacidad</h2>
   <div class="note">
     <p>Las notificaciones se procesan en tu teléfono y su texto solo se guarda <strong>en memoria</strong>; el proyecto no tiene servidores ni telemetría. Pero lo que muestran las gafas <strong>pasa por Even App</strong>, que es de Even Realities y se rige por sus propias condiciones.</p>
-    <p>Ninguna app está autorizada por defecto y puedes revocarlo cuando quieras. Detalles en <a href="https://github.com/JuegaconCoda/GlanceNative/blob/main/PRIVACY.es.md">PRIVACY.es.md</a>.</p>
+    <p>Cada app tiene un nivel de privacidad que eliges tú: <strong>L0</strong> no se lee nada, <strong>L1</strong> solo que hay un aviso, <strong>L2</strong> el título, <strong>L3</strong> título y texto, <strong>L4</strong> los campos estándar autorizados. Ninguna app está autorizada por defecto y puedes revocarlo cuando quieras. Detalles en <a href="https://github.com/JuegaconCoda/GlanceNative/blob/main/PRIVACY.es.md">PRIVACY.es.md</a>.</p>
   </div>
 
   <h2>Descargar la Beta</h2>
   <p>Beta pública <strong>0.9.2</strong> (app Android) con el plugin <strong>0.1.18</strong>. Es software en pruebas: puede fallar.</p>
   <p><a class="button primary" href="https://github.com/JuegaconCoda/GlanceNative/releases/latest">Descargar Beta</a></p>
+  <p>SHA-256 del APK <code>GlanceNative-0.9.2-beta.apk</code> (compruébalo antes de instalarlo):</p>
+  <pre><code>18f261ce7daffd285f7d2bf9972141f58a49d5fdbb998f7ffe14fc7f0a57a2c3</code></pre>
+  <p>En PowerShell, desde la carpeta de la descarga:</p>
+  <pre><code>Get-FileHash .\GlanceNative-0.9.2-beta.apk -Algorithm SHA256</code></pre>
+  <p>El resultado debe coincidir con el valor de arriba.</p>
 
   <h2>Limitaciones conocidas</h2>
   <ul>
@@ -93,6 +97,7 @@
     <a href="https://github.com/JuegaconCoda/GlanceNative/blob/main/PRIVACY.es.md">Privacidad</a>
     <a href="mailto:glancenative@gmail.com">glancenative@gmail.com</a>
   </nav>
+  <p>Creado por Coda · <a href="https://github.com/JuegaconCoda">github.com/JuegaconCoda</a></p>
   <p><strong>Proyecto independiente.</strong> GlanceNative no es una app oficial de Even Realities ni está desarrollada, patrocinada, avalada o afiliada a esa empresa. «Even», «Even Realities», «Even G2», «Even App» y «Even Hub» son de sus titulares y se citan solo para indicar compatibilidad. Esta web no usa cookies, analíticas ni recursos externos.</p>
 </footer>
 </body>

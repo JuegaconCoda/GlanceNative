@@ -136,8 +136,12 @@ Los documentos técnicos están en inglés.
 
 ## Licencia
 
-Copyright © 2026 GlanceNative (glancenative@gmail.com).
+© 2026 Coda
 
 GlanceNative es software libre, con licencia **GNU General Public License, versión 3 únicamente** (`GPL-3.0-only`). Puedes usarlo, estudiarlo, compartirlo y modificarlo con las condiciones de [LICENSE](LICENSE) (texto oficial, en inglés). Se ofrece **sin ninguna garantía**.
 
 Los componentes de terceros conservan sus licencias: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). El plugin compilado contiene además el SDK de Even Hub de Even Realities (MIT), que Even Realities distribuye solo en forma minificada, sin su código fuente; no forma parte de este repositorio.
+
+---
+
+Creado por Coda · github.com/JuegaconCoda

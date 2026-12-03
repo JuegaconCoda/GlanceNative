@@ -134,8 +134,12 @@ GlanceNative is free and will stay free, with no paid features. If you want to, 
 
 ## License
 
-Copyright © 2026 GlanceNative (glancenative@gmail.com).
+© 2026 Coda
 
 GlanceNative is free software, licensed under the **GNU General Public License, version 3 only** (`GPL-3.0-only`). You can use, study, share and modify it under the terms in [LICENSE](LICENSE). It comes with **no warranty**.
 
 Third-party components keep their own licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The compiled plugin also contains Even Realities' Even Hub SDK (MIT), which Even Realities distributes only in minified form, without its source code; it is not part of this repository.
+
+---
+
+Made by Coda · github.com/JuegaconCoda
