@@ -114,7 +114,7 @@ internal fun SettingsRoot(theme: ThemeMode, onOpen: (SettingsSection) -> Unit) {
     Panel {
         SettingsSection.entries.forEachIndexed { index, section ->
             if (index > 0) HorizontalDivider(color = Visual.line)
-            val subtitle = if (section == SettingsSection.PERSONALIZATION) stringResource(R.string.settings_personalization_summary, theme.label)
+            val subtitle = if (section == SettingsSection.PERSONALIZATION) stringResource(R.string.settings_personalization_summary, stringResource(theme.label))
                 else stringResource(section.description)
             NavigationRow(section.icon(), stringResource(section.title), subtitle, external = !section.page) {
                 if (section.page) onOpen(section) else failed = !open(ExternalLinks.REPORT_PROBLEM)
@@ -138,38 +138,37 @@ internal fun SettingsBack(section: SettingsSection, onBack: () -> Unit) {
 @Composable
 internal fun PersonalizationSettings(theme: ThemeMode, onTheme: (ThemeMode) -> Unit, onHudEditor: () -> Unit) {
     Panel {
-        SectionTitle("Tema de la aplicación")
+        SectionTitle(stringResource(R.string.theme_title))
         Column(Modifier.selectableGroup()) {
             ThemeMode.entries.forEach { mode ->
                 Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     .selectable(selected = theme == mode, role = Role.RadioButton, onClick = { onTheme(mode) }),
                     verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(selected = theme == mode, onClick = null, modifier = Modifier.padding(end = 12.dp))
-                    Text(mode.label)
+                    Text(stringResource(mode.label))
                 }
             }
         }
-        Text("El verde de GlanceNative se mantiene en ambos temas.", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.theme_green_note), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
     }
     Panel {
-        SectionTitle("HUD y reglas de filtros")
-        Text("Personalización del HUD (distribución, plantillas e iconos pixel-art) y Reglas de filtros (tus reglas y filtros propios). Es el mismo acceso del botón de lápiz de Sesión.",
+        SectionTitle(stringResource(R.string.personalization_hud_title))
+        Text(stringResource(R.string.personalization_hud_body),
             color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
         OutlinedButton(onClick = onHudEditor, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(18.dp)); Text("  Abrir personalización")
+            Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(18.dp)); Text(stringResource(R.string.personalization_hud_open))
         }
     }
     Panel {
-        SectionTitle("Detalle y movimiento en las G2")
-        Text("Detalle (Compacta, Ampliada o Automática) y «Reducir movimiento» los guarda el plugin de GlanceNative en " +
-            "Even App. Cámbialos en la página del plugin: así se respetan tal como los elegiste.",
+        SectionTitle(stringResource(R.string.personalization_detail_title))
+        Text(stringResource(R.string.personalization_detail_body),
             color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
     }
     GlassesPictureSettings()
     Panel {
-        SectionTitle("Indicadores de batería")
+        SectionTitle(stringResource(R.string.battery_title))
         PhoneBatterySetting()
-        Text("La batería de las G2 y la del anillo R1 la muestra el plugin cuando Even App la ofrece.",
+        Text(stringResource(R.string.battery_note),
             color = Visual.muted, style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -178,8 +177,8 @@ internal fun PersonalizationSettings(theme: ThemeMode, onTheme: (ThemeMode) -> U
 internal fun PhoneBatterySetting() {
     val channel by DurableRuntime.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    SettingToggle("Mostrar batería del móvil", channel.showPhoneBattery, enabled = !channel.storageError,
-        supporting = "Se envía a las G2 junto con los avisos autorizados.") { shown ->
+    SettingToggle(stringResource(R.string.battery_phone), channel.showPhoneBattery, enabled = !channel.storageError,
+        supporting = stringResource(R.string.battery_phone_note)) { shown ->
         scope.launch(Dispatchers.IO) { DurableRuntime.setPhoneBattery(shown) }
     }
 }
@@ -189,38 +188,36 @@ internal fun DeviceStatus() {
     val channel by DurableRuntime.state.collectAsStateWithLifecycle()
     Panel {
         SectionTitle("Even G2")
-        StatusChip(if (channel.transmitting) "Conexión habitual activa" else if (channel.transmitWanted) "Esperando a Even App" else "Conexión habitual apagada",
+        StatusChip(if (channel.transmitting) stringResource(R.string.daily_active) else if (channel.transmitWanted) stringResource(R.string.daily_waiting_even) else stringResource(R.string.daily_off),
             if (channel.transmitting) Tone.Ok else Tone.Neutral)
-        Text(if (channel.paired) "Vínculo guardado en este móvil" else "Sin vínculo", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
-        Text("La conexión diaria se activa y se detiene desde Sesión.", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+        Text(if (channel.paired) stringResource(R.string.pairing_saved) else stringResource(R.string.pairing_none), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.daily_from_session), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
     }
 }
 
 @Composable
 internal fun PrivacySettings(protectScreen: Boolean, onProtect: (Boolean) -> Unit, onApplications: () -> Unit, accessPanel: @Composable () -> Unit) {
     Panel {
-        SectionTitle("Niveles de cada aplicación")
-        Text("Ninguna app está autorizada por defecto. Cada una tiene su nivel, que eliges en Aplicaciones:", color = Visual.muted)
+        SectionTitle(stringResource(R.string.privacy_levels_title))
+        Text(stringResource(R.string.privacy_levels_intro), color = Visual.muted)
         for ((level, text) in listOf(
-            "L0" to "No se lee: el aviso se descarta antes de leer su contenido.",
-            "L1" to "Solo que hay un aviso y de qué app.",
-            "L2" to "Además, el título.",
-            "L3" to "Título y texto.",
-            "L4" to "Los campos estándar del aviso (texto ampliado, líneas, resumen) y, si activas «Lectura ampliada» para esa app, el texto público que muestra en pantalla.")) {
+            "L0" to stringResource(R.string.privacy_level_0),
+            "L1" to stringResource(R.string.privacy_level_1),
+            "L2" to stringResource(R.string.privacy_level_2),
+            "L3" to stringResource(R.string.privacy_level_3),
+            "L4" to stringResource(R.string.privacy_level_4))) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(level, style = MaterialTheme.typography.titleSmall, color = Visual.green)
                 Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             }
         }
-        Button(onClick = onApplications, modifier = Modifier.fillMaxWidth()) { Text("Gestionar aplicaciones") }
+        Button(onClick = onApplications, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.privacy_manage_apps)) }
     }
     Panel {
-        SectionTitle("Procesamiento local")
-        Text("Los avisos se procesan en este teléfono y solo viven en memoria. La app no se conecta a Internet: entrega el " +
-            "contenido autorizado al plugin de Even App por un canal local firmado. La política de privacidad se publicará " +
-            "con la versión pública.", color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
-        SettingToggle("Proteger contenido de pantalla", protectScreen,
-            supporting = "Puede bloquear capturas, grabaciones y compartición de esta app.", onChange = onProtect)
+        SectionTitle(stringResource(R.string.privacy_local_title))
+        Text(stringResource(R.string.privacy_local_body), color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
+        SettingToggle(stringResource(R.string.privacy_protect_screen), protectScreen,
+            supporting = stringResource(R.string.privacy_protect_screen_note), onChange = onProtect)
     }
     accessPanel()
 }

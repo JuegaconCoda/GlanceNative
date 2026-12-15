@@ -37,10 +37,11 @@ class SetupGuideTest {
     }
 
     @Test fun `troubleshooting covers every offline state of the phase`() {
+        // 19E.2: titles and answers are resources (their Spanish is checked against 0.9.3 by AppStringsTest).
         val titles = troubleshooting.map { it.first }
-        for (topic in listOf("Even App está cerrada", "El plugin no está instalado", "Las gafas están desconectadas",
-            "Android retiró el acceso", "cambió de puerto", "vínculo no es válido", "Reiniciaste el teléfono"))
-            assertTrue(topic, titles.any { it.contains(topic) })
-        assertTrue(troubleshooting.none { it.second.isBlank() })
+        for (topic in listOf(R.string.trouble_even_closed, R.string.trouble_no_plugin, R.string.trouble_glasses_off,
+            R.string.trouble_access_removed, R.string.trouble_port, R.string.trouble_pairing_invalid, R.string.trouble_restart))
+            assertTrue("$topic", topic in titles)
+        assertEquals(troubleshooting.size, troubleshooting.map { it.second }.toSet().size)
     }
 }

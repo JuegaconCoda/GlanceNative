@@ -51,6 +51,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import androidx.compose.ui.res.stringResource
 
 @RequiresApi(28)
 private fun stopAnimation(drawable: Drawable?) { (drawable as? AnimatedImageDrawable)?.stop() }
@@ -128,9 +129,8 @@ internal fun GlassesPictureSettings() {
     val state by GlassesPictures.importState.collectAsState()
     val running = (state as? GlassesPictures.ImportState.Running)?.slot
     Panel {
-        SectionTitle("Imagen de tus gafas")
-        Text("Por defecto no se muestra ninguna imagen. Puedes añadir fotos o animaciones de tus propias gafas: PNG, JPEG, " +
-            "WebP o GIF, hasta 32 MB. Las muy grandes se reducen; las animaciones, hasta 4 MB. Se guardan solo en este teléfono y no se envían a ningún sitio.",
+        SectionTitle(stringResource(R.string.picture_title))
+        Text(stringResource(R.string.picture_intro),
             color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
         GlassesSlot.entries.forEach { slot ->
             val saved = slot in available
@@ -140,32 +140,31 @@ internal fun GlassesPictureSettings() {
             }
             // Text first and buttons on their own row, so the title never wraps next to two buttons.
             Column(Modifier.fillMaxWidth()) {
-                Text(slot.title, style = MaterialTheme.typography.titleSmall)
-                Text(if (saved) "Imagen guardada" else slot.hint, color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(slot.title), style = MaterialTheme.typography.titleSmall)
+                Text(if (saved) stringResource(R.string.picture_saved) else stringResource(slot.hint), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
                 if (saved) TextButton(enabled = running == null, onClick = {
                     GlassesPictures.clearResult()
                     scope.launch(Dispatchers.IO) { GlassesPictures.remove(context, slot) }
-                }) { Text("Quitar") }
+                }) { Text(stringResource(R.string.picture_remove)) }
                 OutlinedButton(enabled = running == null, onClick = {
                     GlassesPictures.clearResult()
                     try { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                     catch (_: ActivityNotFoundException) { GlassesPictures.noPicker(slot) }
-                }) { Text(if (saved) "Cambiar" else "Elegir") }
+                }) { Text(if (saved) stringResource(R.string.picture_change) else stringResource(R.string.picture_choose)) }
             }
             // Next to its own buttons: at the end of the panel the message was easily outside the screen (GN-001).
             if (running == slot) Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
-                Text("Importando la imagen…", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.picture_importing), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
                 LinearProgressIndicator(Modifier.fillMaxWidth())
             }
             (state as? GlassesPictures.ImportState.Finished)?.takeIf { it.slot == slot }?.let { finished ->
                 Box(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
                     when (val result = finished.result) {
-                        is PictureResult.Saved -> InlineNote("Imagen guardada (${result.format.label}" +
-                            (if (result.reduced) ", reducida por su tamaño" else "") + ").", Tone.Ok)
-                        is PictureResult.Rejected -> InlineNote(result.error.text, Tone.Error)
+                        is PictureResult.Saved -> InlineNote(stringResource(if (result.reduced) R.string.picture_saved_format_reduced else R.string.picture_saved_format, result.format.label), Tone.Ok)
+                        is PictureResult.Rejected -> InlineNote(stringResource(result.error.text), Tone.Error)
                     }
                 }
             }

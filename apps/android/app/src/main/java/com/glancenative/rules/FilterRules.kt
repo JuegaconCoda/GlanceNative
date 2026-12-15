@@ -19,6 +19,8 @@ import java.net.URLEncoder
 import java.text.Normalizer
 import java.util.Locale
 import java.util.UUID
+import com.glancenative.R
+import androidx.annotation.StringRes
 
 /**
  * 19B.1B: user rules and custom filters. Pure Kotlin (no Android types) so matching, priorities, privacy and storage are
@@ -32,8 +34,8 @@ internal enum class MatchMode(val label: String, val specificity: Int) {
 }
 
 /** Kinds of public transport the built-in extractor already knows; a rule may say which one (icon only). */
-internal enum class TransitMode(val label: String, val wire: String) {
-    BUS("Autobús", "bus"), TRAIN("Tren", "train"), METRO("Metro", "subway"), TRAM("Tranvía", "tram")
+internal enum class TransitMode(@StringRes val label: Int, val wire: String) {
+    BUS(R.string.transit_bus, "bus"), TRAIN(R.string.transit_train, "train"), METRO(R.string.transit_metro, "subway"), TRAM(R.string.transit_tram, "tram")
 }
 
 /** Built-in categories a rule can point to: the real classifier categories, plus Notificaciones (the fallback). */
@@ -44,9 +46,9 @@ internal val ruleTargets: List<ContextCategory> = listOf(
     ContextCategory.HOME, ContextCategory.WEATHER, ContextCategory.DOWNLOAD, ContextCategory.TRANSFER, ContextCategory.SECURITY,
     ContextCategory.SPORTS, ContextCategory.GENERIC,
 )
-internal fun ContextCategory.ruleLabel() = when (this) {
-    ContextCategory.GENERIC -> "Notificaciones"; ContextCategory.PUBLIC_TRANSPORT -> "Transporte"; ContextCategory.WORKOUT_REST -> "Descanso"
-    ContextCategory.MESSAGE -> "Mensajes"; ContextCategory.CALL -> "Llamadas"; else -> label
+@StringRes internal fun ContextCategory.ruleLabel(): Int = when (this) {
+    ContextCategory.GENERIC -> R.string.rule_target_generic; ContextCategory.PUBLIC_TRANSPORT -> R.string.rule_target_public_transport; ContextCategory.WORKOUT_REST -> R.string.rule_target_workout_rest
+    ContextCategory.MESSAGE -> R.string.rule_target_message; ContextCategory.CALL -> R.string.rule_target_call; else -> label
 }
 
 /** Where a rule sends a notice: a built-in category (optionally a transport kind) or one of the user's filters. */
@@ -198,7 +200,7 @@ internal object FilterRuleEngine {
 
 /** Result of "Probar regla". [blocked] explains why no rule may read this app's text. */
 internal data class RuleTrial(
-    val blocked: String? = null, val finding: ContextFinding? = null,
+    @StringRes val blocked: Int? = null, val finding: ContextFinding? = null,
     val candidates: List<FilterRuleEngine.Candidate> = emptyList(), val applied: FilterRuleEngine.Candidate? = null,
 ) {
     /** Rules that also matched but lost: shown as conflicts the user can review. */
@@ -214,13 +216,13 @@ internal object RuleTrials {
     fun run(library: FilterLibrary, title: String, text: String, source: String, level: ContentLevel,
         filters: Set<ContextFilter>, builtIn: (ContextRuleInput) -> ContextFinding): RuleTrial {
         if (level < ContentLevel.TITLE_AND_TEXT) return RuleTrial(blocked = when (level) {
-            ContentLevel.DISABLED -> "Esta aplicación no está autorizada: GlanceNative no lee sus avisos."
-            ContentLevel.NOTICE_ONLY -> "Con «Solo aviso», GlanceNative no lee el texto: ninguna regla puede actuar."
-            else -> "Con «Solo título», GlanceNative no clasifica el texto: ninguna regla puede actuar. Hace falta «Título y texto» o superior."
+            ContentLevel.DISABLED -> R.string.trial_blocked_off
+            ContentLevel.NOTICE_ONLY -> R.string.trial_blocked_notice
+            else -> R.string.trial_blocked_title
         })
         val full = level == ContentLevel.ALL_STANDARD_CONTENT
         if (!full && filters.isEmpty() && !library.covers(source)) return RuleTrial(blocked =
-            "Ninguna regla activa cubre esta aplicación y no tiene filtros elegidos: con «Título y texto» no se clasifica.")
+            R.string.trial_blocked_uncovered)
         val lines = buildList {
             title.lineSequence().map(String::trim).filter(String::isNotEmpty).take(4).forEach { add(ContextLine(ContextOrigin.TITLE, it.take(192))) }
             text.lineSequence().map(String::trim).filter(String::isNotEmpty).take(12).forEach { add(ContextLine(ContextOrigin.TEXT, it.take(192))) }
@@ -235,9 +237,9 @@ internal object RuleTrials {
 
 // ---- Local evaluation (13): counts only, never text ----
 
-internal enum class RuleStatus(val label: String) {
-    NEW("Nueva"), OBSERVING("En observación"), VALIDATED("Validada"), NEEDS_ADJUSTMENT("Necesita ajustes"), DISABLED("Desactivada"),
-    INCOMPATIBLE("Incompatible: su filtro ya no existe")
+internal enum class RuleStatus(@StringRes val label: Int) {
+    NEW(R.string.rule_status_new), OBSERVING(R.string.rule_status_observing), VALIDATED(R.string.rule_status_validated), NEEDS_ADJUSTMENT(R.string.rule_status_needs_adjustment), DISABLED(R.string.rule_status_disabled),
+    INCOMPATIBLE(R.string.rule_status_incompatible)
 }
 
 /** Per rule: version, number of matched notices, coarse day of the last match, and the user's answers. No content. */

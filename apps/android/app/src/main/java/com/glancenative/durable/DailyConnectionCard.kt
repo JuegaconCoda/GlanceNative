@@ -32,6 +32,8 @@ import com.glancenative.SettingToggle
 import com.glancenative.Tone
 import com.glancenative.Panel
 import com.glancenative.Visual
+import androidx.compose.ui.res.stringResource
+import com.glancenative.R
 
 internal class DailyAuthorizationDraft {
     var observation by mutableStateOf(false)
@@ -53,7 +55,8 @@ internal fun DailyConnectionCard(notificationAccessGranted: Boolean, draft: Dail
     val ready = notificationAccessGranted && local.connected && !state.storageError
     val sourceEnabled = policies.values.any { it.level != ContentLevel.DISABLED }
     val sourceCanSend = policies.values.any { it.level != ContentLevel.DISABLED && it.transmit }
-    var feedback by remember { mutableStateOf("") }
+    // 19E.2: the copy result is a resource id (0 = none); the error is recognised by its id, not by its wording.
+    var feedback by remember { mutableIntStateOf(0) }
     var diagnostics by remember { mutableStateOf(DurableRuntime.diagnostics()) }
     val owner = LocalLifecycleOwner.current
     LaunchedEffect(owner) {
@@ -74,51 +77,51 @@ internal fun DailyConnectionCard(notificationAccessGranted: Boolean, draft: Dail
     }
     val localAuthorized = state.observeWanted || draft.observation
     Panel {
-            Text(guidance.step.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-            Text(guidance.step.action, color = Visual.muted)
+            Text(stringResource(guidance.step.title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(guidance.step.action), color = Visual.muted)
             if (guidance.step == DailyReadinessStep.SOURCE || guidance.step == DailyReadinessStep.SOURCE_TRANSMISSION) {
-                OutlinedButton(onClick = onApplications, modifier = Modifier.fillMaxWidth()) { Text("Configurar aplicación") }
+                OutlinedButton(onClick = onApplications, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ready_configure_app)) }
             }
             // 19B: the apps of the former brand may stay installed and use the same loopback port; only one
             // companion can listen at a time and the signed channel rejects the other's pairing.
-            InlineNote("Solo una app compañera puede usar la conexión local a la vez. Si tienes otra instalada (otra app similar o una versión anterior), detén su conexión antes de activar esta.", Tone.Info)
-            if (!state.paired && !state.storageError) Button(onClick = { DurableRuntime.createPair() }, modifier = Modifier.fillMaxWidth()) { Text("Crear vínculo privado") }
+            InlineNote(stringResource(R.string.daily_one_companion), Tone.Info)
+            if (!state.paired && !state.storageError) Button(onClick = { DurableRuntime.createPair() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pair_create)) }
             // 19A.1: copying the code stays here (it is part of the setup); port changes and unlinking moved to
             // Ajustes → Dispositivos y conexión (PairingAdvanced).
-            if (state.paired) Disclosure("Código de vínculo") {
-                Button(onClick = { feedback = if (DurableRuntime.copyPair(context)) "Código copiado. Pégalo solo en tu plugin; no lo compartas." else "No se pudo copiar el código" },
-                    modifier = Modifier.fillMaxWidth()) { Text("Copiar código de vínculo") }
-                InlineNote("Pega el código solo en tu plugin. Copiarlo usa el portapapeles del móvil.", Tone.Info)
-                if (feedback.isNotEmpty()) InlineNote(feedback, if (feedback.startsWith("No se pudo")) Tone.Error else Tone.Ok)
-                Text("Reconexión por cambio de puerto y desvincular: Ajustes → Dispositivos y conexión.", color = Visual.muted,
+            if (state.paired) Disclosure(stringResource(R.string.pair_code_title)) {
+                Button(onClick = { feedback = if (DurableRuntime.copyPair(context)) R.string.pair_copied else R.string.pair_copy_failed },
+                    modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pair_copy)) }
+                InlineNote(stringResource(R.string.pair_paste_note), Tone.Info)
+                if (feedback != 0) InlineNote(stringResource(feedback), if (feedback == R.string.pair_copy_failed) Tone.Error else Tone.Ok)
+                Text(stringResource(R.string.pair_moved_note), color = Visual.muted,
                     style = MaterialTheme.typography.bodySmall)
             }
             if (!state.transmitting) {
             HorizontalDivider(color = Visual.line)
-            SectionTitle("Autorizaciones")
-            if (state.observeWanted) InlineNote("Autorización local guardada", Tone.Ok)
+            SectionTitle(stringResource(R.string.auth_title))
+            if (state.observeWanted) InlineNote(stringResource(R.string.auth_local_saved), Tone.Ok)
             else {
-                AuthorizationRow("Autorizar el modo habitual con las aplicaciones y niveles elegidos, también cuando Android lo reanude.",
+                AuthorizationRow(stringResource(R.string.auth_local_row),
                     checked = draft.observation, enabled = ready && sourceEnabled) {
                     draft.observation = it
                     if (!it) draft.transmission = false
                 }
                 Button(enabled = ready && draft.observation && sourceEnabled, modifier = Modifier.fillMaxWidth(),
-                    onClick = { DurableRuntime.enable(context, false) }) { Text("Guardar autorización local sin envío") }
+                    onClick = { DurableRuntime.enable(context, false) }) { Text(stringResource(R.string.auth_local_save)) }
             }
-            AuthorizationRow("Permitir por separado el envío local a Even App/G2 de las aplicaciones que tienen envío habilitado.",
+            AuthorizationRow(stringResource(R.string.auth_send_row),
                 checked = draft.transmission, enabled = ready && localAuthorized && state.paired && sourceCanSend) {
                 draft.transmission = it
             }
             Button(enabled = ready && localAuthorized && draft.transmission && state.paired && sourceCanSend, modifier = Modifier.fillMaxWidth(),
-                onClick = { draft.clear(); DurableRuntime.enable(context, true) }) { Text("Activar conexión habitual a G2") }
+                onClick = { draft.clear(); DurableRuntime.enable(context, true) }) { Text(stringResource(R.string.auth_activate)) }
             }
-            Text(state.message, color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(state.message), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
             if (state.observeWanted || state.transmitWanted) {
                 OutlinedButton(onClick = { draft.clear(); DurableRuntime.userStop() }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Detener y borrar contenido")
+                    Text(stringResource(R.string.daily_stop_clear))
                 }
-                Text("El vínculo se conserva.", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.daily_pair_kept), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
             }
     }
 }
@@ -133,33 +136,32 @@ internal fun PairingAdvanced(draft: DailyAuthorizationDraft) {
     var confirmUnlink by remember { mutableStateOf(false) }
     var confirmPortChanges by remember { mutableStateOf(false) }
     Panel {
-        SectionTitle("Vínculo y reconexión")
-        if (!state.paired && !state.storageError) Text("Todavía no hay un vínculo. Créalo desde Sesión.", color = Visual.muted)
+        SectionTitle(stringResource(R.string.pair_advanced_title))
+        if (!state.paired && !state.storageError) Text(stringResource(R.string.pair_none_yet), color = Visual.muted)
         if (state.paired) {
             val canChangePorts = !state.storageError && (state.localPortChangeEligible || state.allowLocalPortChanges)
-            SettingToggle("Reconectar si Even App cambia de puerto", state.allowLocalPortChanges, enabled = canChangePorts,
-                supporting = "Activada por defecto: permite recuperar la conexión cuando Even App cambia el puerto local, solo en el mismo " +
-                    "host local vinculado y con tu código privado. Cambiar la opción detiene el canal y requiere autorizarlo de nuevo.") {
+            SettingToggle(stringResource(R.string.pair_port_toggle), state.allowLocalPortChanges, enabled = canChangePorts,
+                supporting = stringResource(R.string.pair_port_toggle_note)) {
                 if (it) confirmPortChanges = true else {
                     DurableRuntime.setLocalPortChanges(false); draft.clear()
                 }
             }
             if (!state.localPortChangeEligible)
-                InlineNote("El origen guardado por Even App no admite cambios de puerto.", Tone.Warning)
+                InlineNote(stringResource(R.string.pair_port_unsupported), Tone.Warning)
         }
         if (state.paired || state.storageError) TextButton(onClick = { confirmUnlink = true },
-            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Desvincular y revocar código") }
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(stringResource(R.string.pair_unpair_revoke)) }
     }
-    if (confirmUnlink) AlertDialog(onDismissRequest = { confirmUnlink = false }, title = { Text("¿Revocar este vínculo?") },
-        text = { Text("Se detiene la conexión y el código anterior deja de funcionar. No cambia el permiso de Android.") },
+    if (confirmUnlink) AlertDialog(onDismissRequest = { confirmUnlink = false }, title = { Text(stringResource(R.string.pair_revoke_title)) },
+        text = { Text(stringResource(R.string.pair_revoke_text)) },
         confirmButton = { TextButton(onClick = { DurableRuntime.unlink(); draft.clear(); confirmUnlink = false },
-            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Desvincular") } },
-        dismissButton = { TextButton(onClick = { confirmUnlink = false }) { Text("Cancelar") } })
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(stringResource(R.string.pair_unpair)) } },
+        dismissButton = { TextButton(onClick = { confirmUnlink = false }) { Text(stringResource(R.string.action_cancel)) } })
     if (confirmPortChanges) AlertDialog(onDismissRequest = { confirmPortChanges = false },
-        title = { Text("¿Permitir cambios de puerto local?") },
-        text = { Text("Se admitirá otro puerto del mismo host local después de la primera conexión firmada compatible. Otro contexto de ese host con tu código privado también podría autenticarse. El canal se detendrá y sus autorizaciones quedarán apagadas.") },
-        confirmButton = { TextButton(onClick = { DurableRuntime.setLocalPortChanges(true); draft.clear(); confirmPortChanges = false }) { Text("Permitir y detener canal") } },
-        dismissButton = { TextButton(onClick = { confirmPortChanges = false }) { Text("Cancelar") } })
+        title = { Text(stringResource(R.string.pair_port_confirm_title)) },
+        text = { Text(stringResource(R.string.pair_port_confirm_text)) },
+        confirmButton = { TextButton(onClick = { DurableRuntime.setLocalPortChanges(true); draft.clear(); confirmPortChanges = false }) { Text(stringResource(R.string.pair_port_confirm)) } },
+        dismissButton = { TextButton(onClick = { confirmPortChanges = false }) { Text(stringResource(R.string.action_cancel)) } })
 }
 
 @Composable
@@ -175,13 +177,13 @@ private fun AuthorizationRow(label: String, checked: Boolean, enabled: Boolean, 
 @Composable
 private fun ConnectionDiagnostics(state: DurableUiState, diagnostics: DurableChannelDiagnostics, guidance: DailyReadiness) {
     val http = diagnostics.http
-    Text(state.message)
-    Text("Local: ${if (state.observeWanted) "autorizada" else "apagada"} · envío: ${if (state.transmitWanted) "autorizado" else "apagado"}")
-    Text(if (diagnostics.listening) "HTTP local · 127.0.0.1:4179" else "HTTP detenido · último estado",
+    Text(stringResource(state.message))
+    Text(stringResource(R.string.diag_local_state, stringResource(if (state.observeWanted) R.string.diag_allowed_f else R.string.diag_off_f), stringResource(if (state.transmitWanted) R.string.diag_allowed_m else R.string.diag_off_m)))
+    Text(if (diagnostics.listening) stringResource(R.string.diag_http_on) else stringResource(R.string.diag_http_off),
         style = MaterialTheme.typography.titleMedium)
-    Text("Conexiones ${http.connections} · peticiones ${http.requests} · OPTIONS ${http.preflights}")
-    Text("Desafíos ${http.challenges} · estados ${http.snapshots} · respuestas firmadas ${http.signed}")
-    Text("Eventos ${state.events} · acuse v${state.acknowledged} · omitidos ${state.displaced}")
-    Text("${http.result.label} · HTTP ${http.status.takeIf { it != 0 } ?: "sin respuesta"}")
-    guidance.responseHistory?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Visual.muted) }
+    Text(stringResource(R.string.diag_counts_1, http.connections, http.requests, http.preflights))
+    Text(stringResource(R.string.diag_counts_2, http.challenges, http.snapshots, http.signed))
+    Text(stringResource(R.string.diag_counts_3, state.events, state.acknowledged, state.displaced))
+    Text(stringResource(R.string.diag_http_result, stringResource(http.result.label), http.status.takeIf { it != 0 }?.toString() ?: stringResource(R.string.diag_no_response)))
+    guidance.responseHistory?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall, color = Visual.muted) }
 }

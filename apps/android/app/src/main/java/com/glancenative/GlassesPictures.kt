@@ -10,16 +10,17 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
+import androidx.annotation.StringRes
 
 /**
  * Optional pictures of the user's own glasses (phase 19A, owner's request). The app ships no product image: the Home
  * card shows none until the user chooses their own pictures here. They are copied into the app's private
  * no-backup storage, never leave the phone and are never sent to the glasses or to Even App.
  */
-internal enum class GlassesSlot(val fileName: String, val title: String, val hint: String) {
-    CLOSED("glasses-closed", "Sin conexión", "Cuando las gafas no reciben avisos"),
-    OPEN("glasses-open", "Conectadas", "Mientras Even App recibe avisos"),
-    OPENING("glasses-opening", "Al conectar", "Se reproduce una vez al conectar; ideal para un GIF o WebP animado"),
+internal enum class GlassesSlot(val fileName: String, @StringRes val title: Int, @StringRes val hint: Int) {
+    CLOSED("glasses-closed", R.string.picture_slot_closed, R.string.picture_slot_closed_hint),
+    OPEN("glasses-open", R.string.picture_slot_open, R.string.picture_slot_open_hint),
+    OPENING("glasses-opening", R.string.picture_slot_opening, R.string.picture_slot_opening_hint),
 }
 
 internal object GlassesPictures {

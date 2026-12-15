@@ -1,26 +1,28 @@
 package com.glancenative.durable
+import com.glancenative.R
+import androidx.annotation.StringRes
 
 /** Fixed outcomes only. Never retain an origin, request header, key, proof or notification. */
-internal enum class DurableHttpResult(val label: String) {
-    NONE("Sin peticiones"),
-    PREFLIGHT_OK("Preflight permitido"),
-    CHALLENGE_OK("Desafío autenticado"),
-    SNAPSHOT_OK("Respuesta firmada enviada"),
-    REQUEST_INVALID("Solicitud no válida"),
-    HOST_REJECTED("Host no permitido"),
-    ROUTE_REJECTED("Ruta no permitida"),
-    ORIGIN_MISSING("Origen no recibido"),
-    ORIGIN_INVALID("Origen no válido"),
-    ORIGIN_CHANGED("Origen distinto del autorizado"),
-    ORIGIN_LOCAL_PORT_CHANGED("Puerto local distinto del autorizado"),
-    PREFLIGHT_REJECTED("Preflight no permitido"),
-    METHOD_REJECTED("Método no permitido"),
-    ACCESS_CLOSED("Acceso o canal no disponible"),
-    AUTH_REJECTED("Autenticación rechazada"),
-    CHALLENGE_REJECTED("Desafío o acuse no válido"),
-    DATA_UNAVAILABLE("Estado no disponible"),
-    IO_FAILED("Petición incompleta o conexión cerrada"),
-    BUSY("Capacidad temporal ocupada"),
+internal enum class DurableHttpResult(@StringRes val label: Int) {
+    NONE(R.string.http_none),
+    PREFLIGHT_OK(R.string.http_preflight_ok),
+    CHALLENGE_OK(R.string.http_challenge_ok),
+    SNAPSHOT_OK(R.string.http_snapshot_ok),
+    REQUEST_INVALID(R.string.http_request_invalid),
+    HOST_REJECTED(R.string.http_host_rejected),
+    ROUTE_REJECTED(R.string.http_route_rejected),
+    ORIGIN_MISSING(R.string.http_origin_missing),
+    ORIGIN_INVALID(R.string.http_origin_invalid),
+    ORIGIN_CHANGED(R.string.http_origin_changed),
+    ORIGIN_LOCAL_PORT_CHANGED(R.string.http_port_changed),
+    PREFLIGHT_REJECTED(R.string.http_preflight_rejected),
+    METHOD_REJECTED(R.string.http_method_rejected),
+    ACCESS_CLOSED(R.string.http_access_closed),
+    AUTH_REJECTED(R.string.http_auth_rejected),
+    CHALLENGE_REJECTED(R.string.http_challenge_rejected),
+    DATA_UNAVAILABLE(R.string.http_data_unavailable),
+    IO_FAILED(R.string.http_io_failed),
+    BUSY(R.string.http_busy),
 }
 
 internal enum class DurableHttpPhase { OTHER, PREFLIGHT, CHALLENGE, SNAPSHOT }

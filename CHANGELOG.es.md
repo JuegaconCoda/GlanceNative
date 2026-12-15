@@ -4,6 +4,12 @@
 
 Las versiones hasta la 0.9.1 fueron candidatas de desarrollo y nunca se publicaron. La 0.9.2 es la primera Beta pública.
 
+## Sin publicar · 0.9.4 (63) · la app entera en inglés (candidato interno)
+
+- **Todas las pantallas de la app Android están traducidas.** Con *Ajustes → Idioma → English* (o con el teléfono en un idioma distinto del español), toda la app está en inglés; en español no cambia nada. El plugin de las gafas sigue en español y se traducirá en una versión posterior.
+- Las plantillas y variantes de icono nuevas reciben su nombre por defecto («Mi diseño · …») en el idioma de la app; los nombres que ya guardaste se quedan como están.
+- Ningún permiso ni acceso a la red nuevos; el plugin y el protocolo local no cambian.
+
 ## Sin publicar · 0.9.3 (62) · plugin 0.1.19 · idiomas (candidato interno)
 
 - **Ajuste de idioma.** *Ajustes → Idioma* ofrece Sistema, Español y English. Con Sistema, un teléfono en un idioma distinto del español o del inglés usa el inglés. Ajustes, sus secciones y Acerca de están traducidos; las demás pantallas siguen en español, y el propio ajuste lo indica.

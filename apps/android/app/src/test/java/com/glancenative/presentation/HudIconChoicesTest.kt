@@ -66,9 +66,9 @@ class HudIconChoicesTest {
 
     @Test fun `case E show all lists the full catalog grouped and can go back`() {
         val list = choices(HudCategory.NAVIGATION, all = true)
-        assertEquals(IconChoice.OnlyCategory("Navegación"), list.first())
+        assertEquals(IconChoice.OnlyCategory(com.glancenative.R.string.hud_cat_navigation), list.first())
         assertEquals(catalog.sorted(), keys(list).sorted())
-        assertTrue(list.filterIsInstance<IconChoice.Heading>().map { it.title }.containsAll(listOf("Notificaciones", "Entrenamiento", "Navegación")))
+        assertTrue(list.filterIsInstance<IconChoice.Heading>().map { com.glancenative.TestStrings.es(it.title) }.containsAll(listOf("Notificaciones", "Entrenamiento", "Navegación")))
         assertTrue(list.none { it == IconChoice.ShowAll })
     }
 

@@ -5,6 +5,7 @@ import com.glancenative.rules.RuleReviewPrompt
 import android.app.NotificationManager
 import android.app.UiModeManager
 import android.graphics.Color as AndroidColor
+import androidx.annotation.StringRes
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.Icons
@@ -128,7 +129,7 @@ class MainActivity : AppCompatActivity() {
         try {
             startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
         } catch (_: ActivityNotFoundException) {
-            onError("Este dispositivo no ofrece la pantalla de acceso a notificaciones.")
+            onError(getString(R.string.access_no_settings_screen))
         }
     }
 
@@ -187,11 +188,11 @@ class MainActivity : AppCompatActivity() {
             while (channel.transmitting && screen == 0) { receiving = withContext(Dispatchers.IO) { DurableRuntime.receivingRecently() }; delay(2_000) }
         }
         val setup = setupProgress(SetupInput(granted, policies.values, channel.paired, channel.transmitting, receiving))
-        val tabs = listOf("Inicio", "Aplicaciones", "Sesión", stringResource(R.string.settings_title))
+        val tabs = listOf(stringResource(R.string.tab_home), stringResource(R.string.tab_apps), stringResource(R.string.tab_session), stringResource(R.string.settings_title))
         Scaffold(containerColor = Visual.background, floatingActionButton = {
             // Pencil button of Sesion (owner decision, 19A.1): opens the existing HUD editor directly.
             if (screen == 2) FloatingActionButton(onClick = { hudScreen = "home" }, containerColor = MaterialTheme.colorScheme.primaryContainer) {
-                Icon(Icons.Outlined.Edit, contentDescription = "Abrir la personalización del HUD y las reglas de filtros")
+                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.hud_open_personalization))
             }
         }, bottomBar = {
             // Bottom-bar labels are capped at 1.3x so four tabs keep readable names; the content scales fully.
@@ -220,8 +221,8 @@ class MainActivity : AppCompatActivity() {
                         if (screen == 0) PageHeading("GlanceNative")
                         else if (screen == 3 && section != null) SettingsBack(section) { settingsPage = null }
                         else PageHeading(tabs[screen], when (screen) {
-                            1 -> "Elige qué avisos puede mostrar GlanceNative."
-                            2 -> "Conexión y presentación en las G2."
+                            1 -> stringResource(R.string.apps_subtitle)
+                            2 -> stringResource(R.string.session_subtitle)
                             else -> stringResource(R.string.settings_subtitle)
                         })
                     }
@@ -279,13 +280,13 @@ class MainActivity : AppCompatActivity() {
                 // Ajustes -> Diagnostico: the former Diagnostico tab, unchanged.
                 if (screen == 3 && section == SettingsSection.DIAGNOSTICS) {
                     item { TroubleshootingPanel { SetupGuidePreference.set(this@MainActivity, false); guideRequested = true; navigate(0) } }
-                    item { Disclosure("Estado y conexión", "Vínculo, listener y canal local") {
+                    item { Disclosure(stringResource(R.string.diagnostics_status_title), stringResource(R.string.diagnostics_status_summary)) {
                         DailyConnectionCard(granted)
                     } }
                     appContextDiagnostics(granted)
-                    item { Disclosure("Vista previa de las gafas", "Simulación con datos de prueba") {
-                        GlassesPreview("Reloj de prueba", "Temporizador", "Quedan 25 segundos", simulated = true,
-                            expandedBody = "Quedan 25 segundos. Este aviso de prueba incluye detalles adicionales para comparar la composición ampliada.")
+                    item { Disclosure(stringResource(R.string.diagnostics_preview_title), stringResource(R.string.diagnostics_preview_summary)) {
+                        GlassesPreview(stringResource(R.string.diagnostics_preview_app), stringResource(R.string.diagnostics_preview_category), stringResource(R.string.diagnostics_preview_body), simulated = true,
+                            expandedBody = stringResource(R.string.diagnostics_preview_expanded))
                         Text("Android ${Build.VERSION.RELEASE} · API ${Build.VERSION.SDK_INT} · ${BuildConfig.VERSION_NAME}",
                             color = Visual.muted, style = MaterialTheme.typography.bodySmall)
                     } }
@@ -315,21 +316,25 @@ class MainActivity : AppCompatActivity() {
 @Composable
 private fun AccessPanel(granted: Boolean, label: String, error: String?, connected: Boolean = false, open: () -> Unit) {
     Panel {
-        SectionTitle("Acceso de Android")
+        SectionTitle(stringResource(R.string.access_title))
         StatusChip(label, if (granted && connected) Tone.Ok else if (granted) Tone.Info else Tone.Warning)
-        if (!granted) InlineNote("GlanceNative solo lee las notificaciones que autorices. Android pide activar este acceso manualmente.", Tone.Info)
-        if (granted) OutlinedButton(onClick = open, modifier = Modifier.fillMaxWidth()) { Text("Gestionar acceso de Android") }
-        else Button(onClick = open, modifier = Modifier.fillMaxWidth()) { Text("Abrir acceso de Android") }
+        if (!granted) InlineNote(stringResource(R.string.access_note), Tone.Info)
+        if (granted) OutlinedButton(onClick = open, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.access_manage)) }
+        else Button(onClick = open, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.access_open)) }
         error?.let { InlineNote(it, Tone.Error) }
     }
 }
 
-internal fun connectionLabel(granted: Boolean, state: NotificationState): String = when {
-    !granted -> "Acceso de Android desactivado"
-    !state.connected -> "Acceso concedido · esperando conexión del sistema"
-    state.recording -> "Listener conectado · observando metadatos"
-    else -> "Listener conectado"
+@StringRes
+internal fun connectionLabelRes(granted: Boolean, state: NotificationState): Int = when {
+    !granted -> R.string.access_off
+    !state.connected -> R.string.access_waiting
+    state.recording -> R.string.access_listener_observing
+    else -> R.string.access_listener_connected
 }
+
+@Composable
+internal fun connectionLabel(granted: Boolean, state: NotificationState): String = stringResource(connectionLabelRes(granted, state))
 
 @Composable
 internal fun SettingSwitch(label: String, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) =

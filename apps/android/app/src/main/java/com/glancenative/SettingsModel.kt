@@ -10,10 +10,10 @@ import kotlinx.coroutines.flow.StateFlow
  * Phase 19A.1: pure model of the Settings tab, the app theme preference and the external links. Kept free of Compose
  * so the order, defaults and exact URLs are covered by JVM tests.
  */
-internal enum class ThemeMode(val storage: String, val label: String) {
-    SYSTEM("system", "Seguir configuración del sistema"),
-    LIGHT("light", "Claro"),
-    DARK("dark", "Oscuro");
+internal enum class ThemeMode(val storage: String, @StringRes val label: Int) {
+    SYSTEM("system", R.string.theme_system),
+    LIGHT("light", R.string.theme_light),
+    DARK("dark", R.string.theme_dark);
 
     companion object {
         /** Unknown or missing values follow the system, which is what every install did before 19A.1. */

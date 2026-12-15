@@ -3,6 +3,8 @@ package com.glancenative.presentation
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import com.glancenative.R
+import androidx.annotation.StringRes
 
 /**
  * 19B.1A: free placement of the HUD elements, the Android side of `apps/even-hub/src/hud-placement.ts`.
@@ -104,8 +106,8 @@ internal data class Issue(val kind: IssueKind, val elements: List<String>)
 internal data class HudAnchors(val titleX: Int, val titleY: Int, val clockX: Int, val clockY: Int, val powerX: Int, val powerY: Int)
 
 /** The five elements of the "Distribución del HUD" editor. The battery group always moves as one unit. */
-internal enum class HudElement(val title: String, val key: String) {
-    TEXT("Texto", "text"), ICON("Icono", "icon"), TITLE("Título", "title"), CLOCK("Reloj", "clock"), BATTERY("Baterías", "battery");
+internal enum class HudElement(@StringRes val title: Int, val key: String) {
+    TEXT(R.string.hud_element_text, "text"), ICON(R.string.hud_element_icon, "icon"), TITLE(R.string.hud_element_title, "title"), CLOCK(R.string.hud_element_clock, "clock"), BATTERY(R.string.hud_element_battery, "battery");
 
     fun box(layout: HudLayout): Box = HudPlacement.place(layout, false).let {
         when (this) {

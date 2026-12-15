@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 
 /**
  * GlanceNative visual system (phase 18.5B-UI).
@@ -302,10 +303,11 @@ internal fun SelectorRow(title: String, value: String, onClick: () -> Unit) {
 @Composable
 internal fun Disclosure(title: String, summary: String? = null, content: @Composable ColumnScope.() -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
+    val state = if (expanded) stringResource(R.string.disclosure_expanded) else stringResource(R.string.disclosure_collapsed)
     Panel {
         Row(Modifier.fillMaxWidth().heightIn(min = Visual.touch)
             .toggleable(expanded, role = Role.Button, onValueChange = { expanded = it })
-            .semantics { stateDescription = if (expanded) "Expandido" else "Contraído" },
+            .semantics { stateDescription = state },
             verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                 Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
@@ -370,9 +372,9 @@ internal fun GlassesPreview(
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(if (simulated) "Simulación · datos de prueba" else "Simulación · aviso real autorizado",
+        Text(if (simulated) stringResource(R.string.preview_simulated) else stringResource(R.string.preview_real),
             color = Visual.muted, style = MaterialTheme.typography.labelMedium)
-        Segmented(listOf("Compacta", "Ampliada"), if (expanded) 1 else 0) { expanded = it == 1 }
+        Segmented(listOf(stringResource(R.string.detail_compact), stringResource(R.string.detail_expanded)), if (expanded) 1 else 0) { expanded = it == 1 }
         Surface(shape = Visual.inset, color = Visual.display.lens, contentColor = Visual.display.ink) {
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(if (expanded) 4.dp else 10.dp)) {
                 Text(source.substringAfterLast('.'), color = Visual.display.ink.copy(alpha = .7f), style = MaterialTheme.typography.labelMedium,
@@ -391,11 +393,11 @@ internal fun GlassesPreview(
                             maxLines = if (expanded) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                Text(if (expanded) "1 aviso / Detalle" else "1 aviso / Compacta", color = Visual.display.ink.copy(alpha = .7f),
+                Text(if (expanded) stringResource(R.string.preview_footer_detail) else stringResource(R.string.preview_footer_compact), color = Visual.display.ink.copy(alpha = .7f),
                     style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 8.dp))
             }
         }
-        Text("Composición orientativa. La tipografía y el paso de página se comprueban en las G2.",
+        Text(stringResource(R.string.preview_note),
             color = Visual.muted, style = MaterialTheme.typography.bodySmall)
     }
 }

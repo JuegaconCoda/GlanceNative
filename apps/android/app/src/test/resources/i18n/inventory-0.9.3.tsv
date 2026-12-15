@@ -1,0 +1,1048 @@
+file	line	text
+com/glancenative/advanced/AdvancedExtractor.kt	16	DEPRECATION
+com/glancenative/advanced/AdvancedExtractor.kt	36	STANDARD_SUFFICIENT
+com/glancenative/advanced/AdvancedExtractor.kt	50	CIRCUIT_OPEN
+com/glancenative/advanced/AdvancedExtractor.kt	62	COMPLETE
+com/glancenative/advanced/AdvancedExtractor.kt	62	NO_TEXT
+com/glancenative/advanced/AdvancedText.kt	10	PublicText($origin, $role, withheld)
+com/glancenative/advanced/AdvancedText.kt	12	NOT_REQUESTED
+com/glancenative/advanced/AdvancedText.kt	14	AdvancedText($status, ${texts.size}, withheld)
+com/glancenative/advanced/ExtractionQueue.kt	8	EI-extraction
+com/glancenative/advanced/PublicViewClient.kt	15	NO_RESPONSE
+com/glancenative/advanced/PublicViewClient.kt	26	CANCELLED
+com/glancenative/advanced/PublicViewClient.kt	28	PAYLOAD_LIMIT
+com/glancenative/advanced/PublicViewClient.kt	29	PAYLOAD_FAILED
+com/glancenative/advanced/PublicViewClient.kt	35	DEPRECATION
+com/glancenative/advanced/PublicViewClient.kt	39	REPLY_FAILED
+com/glancenative/advanced/PublicViewClient.kt	46	BIND_FAILED
+com/glancenative/advanced/PublicViewClient.kt	47	CANCELLED
+com/glancenative/advanced/PublicViewClient.kt	50	DEADLINE
+com/glancenative/advanced/PublicViewClient.kt	51	IPC_FAILED
+com/glancenative/advanced/PublicViewClient.kt	52	IPC_FAILED
+com/glancenative/advanced/PublicViewClient.kt	53	CANCELLED
+com/glancenative/advanced/PublicViewService.kt	1	DEPRECATION
+com/glancenative/advanced/PublicViewService.kt	25	EI-public-views
+com/glancenative/advanced/PublicViewService.kt	34	PUBLIC_API_FAILED
+com/glancenative/advanced/PublicViewService.kt	97	COMPLETE
+com/glancenative/advanced/PublicViewService.kt	97	PUBLIC_API_FAILED
+com/glancenative/advanced/PublicViewService.kt	97	NO_TEXT
+com/glancenative/content/AndroidContentInput.kt	20	DEPRECATION
+com/glancenative/content/AndroidContentInput.kt	22	DEPRECATION
+com/glancenative/content/AndroidContentInput.kt	31	sin categoría
+com/glancenative/content/AppLabels.kt	36	DEPRECATION
+com/glancenative/content/ApplicationsPanel.kt	73	Desactivada
+com/glancenative/content/ApplicationsPanel.kt	73	Solo aviso
+com/glancenative/content/ApplicationsPanel.kt	73	Solo título
+com/glancenative/content/ApplicationsPanel.kt	73	Título y texto
+com/glancenative/content/ApplicationsPanel.kt	73	Campos estándar
+com/glancenative/content/ApplicationsPanel.kt	75	La aplicación queda excluida.
+com/glancenative/content/ApplicationsPanel.kt	76	Muestra el origen y un aviso genérico.
+com/glancenative/content/ApplicationsPanel.kt	77	Añade el título de la notificación.
+com/glancenative/content/ApplicationsPanel.kt	78	Añade el título y el texto principal.
+com/glancenative/content/ApplicationsPanel.kt	79	Incluye campos como texto ampliado y líneas adicionales.
+com/glancenative/content/ApplicationsPanel.kt	83	Normal
+com/glancenative/content/ApplicationsPanel.kt	84	Prioritaria
+com/glancenative/content/ApplicationsPanel.kt	85	Silenciosa
+com/glancenative/content/ApplicationsPanel.kt	88	Muestra sus avisos temporales en el turno habitual.
+com/glancenative/content/ApplicationsPanel.kt	89	Adelanta sus avisos pendientes en las G2.
+com/glancenative/content/ApplicationsPanel.kt	90	Omite las burbujas. Sus avisos pueden fijarse.
+com/glancenative/content/ApplicationsPanel.kt	96	DEPRECATION
+com/glancenative/content/ApplicationsPanel.kt	138	Buscar por nombre
+com/glancenative/content/ApplicationsPanel.kt	140	Configuradas ($configuredCount)
+com/glancenative/content/ApplicationsPanel.kt	140	Disponibles
+com/glancenative/content/ApplicationsPanel.kt	143	Android no pudo consultar las apps visibles. Usa Diagnóstico para añadir un paquete.
+com/glancenative/content/ApplicationsPanel.kt	144	Has alcanzado el máximo de aplicaciones configuradas.
+com/glancenative/content/ApplicationsPanel.kt	146	Sin coincidencias
+com/glancenative/content/ApplicationsPanel.kt	146	Prueba con otro nombre.
+com/glancenative/content/ApplicationsPanel.kt	147	Aún no tienes aplicaciones configuradas
+com/glancenative/content/ApplicationsPanel.kt	147	Elige una en Disponibles.
+com/glancenative/content/ApplicationsPanel.kt	148	No hay más aplicaciones
+com/glancenative/content/ApplicationsPanel.kt	148	Android no muestra más aplicaciones disponibles.
+com/glancenative/content/ApplicationsPanel.kt	159	Sin configurar
+com/glancenative/content/ApplicationsPanel.kt	160	L0 · Desactivada
+com/glancenative/content/ApplicationsPanel.kt	161	Envío a las G2
+com/glancenative/content/ApplicationsPanel.kt	162	Envío apagado
+com/glancenative/content/ApplicationsPanel.kt	186	Aplicación
+com/glancenative/content/ApplicationsPanel.kt	201	Añadir por paquete
+com/glancenative/content/ApplicationsPanel.kt	202	Paquete exacto
+com/glancenative/content/ApplicationsPanel.kt	207	Abrir opciones
+com/glancenative/content/ApplicationsPanel.kt	220	Desfijar $label en las G2
+com/glancenative/content/ApplicationsPanel.kt	220	Fijar $label en las G2
+com/glancenative/content/ApplicationsPanel.kt	248	App
+com/glancenative/content/ApplicationsPanel.kt	263	Envío activo
+com/glancenative/content/ApplicationsPanel.kt	263	Envío apagado
+com/glancenative/content/ApplicationsPanel.kt	269	Después de añadirla, elige su nivel de privacidad y activa «Mostrar en las G2» si quieres enviarlas.
+com/glancenative/content/ApplicationsPanel.kt	270	Añadir aplicación
+com/glancenative/content/ApplicationsPanel.kt	272	Mostrar en las G2
+com/glancenative/content/ApplicationsPanel.kt	273	Elige un nivel de privacidad para activarlo.
+com/glancenative/content/ApplicationsPanel.kt	276	Privacidad
+com/glancenative/content/ApplicationsPanel.kt	291	Contexto e iconos
+com/glancenative/content/ApplicationsPanel.kt	297	Automático
+com/glancenative/content/ApplicationsPanel.kt	297	Editar filtros (${selected.size})
+com/glancenative/content/ApplicationsPanel.kt	301	Prioridad de avisos
+com/glancenative/content/ApplicationsPanel.kt	305	Opciones avanzadas
+com/glancenative/content/ApplicationsPanel.kt	307	Lectura ampliada · nivel 4
+com/glancenative/content/ApplicationsPanel.kt	308	Lee el último mensaje estructurado y texto de vistas públicas con el permiso L4.
+com/glancenative/content/ApplicationsPanel.kt	314	Quitar de GlanceNative
+com/glancenative/content/ApplicationsPanel.kt	318	Cerrar
+com/glancenative/content/ApplicationsPanel.kt	332	Contexto e iconos
+com/glancenative/content/ApplicationsPanel.kt	335	Automático
+com/glancenative/content/ApplicationsPanel.kt	335	${draft.size} filtros seleccionados
+com/glancenative/content/ApplicationsPanel.kt	350	Restaurar Automático
+com/glancenative/content/ApplicationsPanel.kt	353	Aplicar filtros
+com/glancenative/content/ApplicationsPanel.kt	354	Cancelar
+com/glancenative/content/LocalContentSession.kt	53	ContentFrame(v=$sequence, $kind, content withheld)
+com/glancenative/content/LocalContentSession.kt	107	STOPPED
+com/glancenative/content/LocalContentSession.kt	110	SHA-256
+com/glancenative/content/LocalContentSession.kt	122	EXPIRED_OR_CLOCK_CHANGED
+com/glancenative/content/LocalContentSession.kt	342	ACCESS_LOST
+com/glancenative/content/LocalContentSession.kt	346	LIMIT_REACHED
+com/glancenative/content/LocalContentSession.kt	347	READ_FAILED
+com/glancenative/content/LocalContentSession.kt	351	LIMIT_REACHED
+com/glancenative/content/LocalContentSession.kt	401	READ_FAILED
+com/glancenative/content/LocalContentSession.kt	420	NOTIFICATION_REMOVED_NOT_CAUSE_PROOF
+com/glancenative/content/LocalContentSession.kt	420	NONE
+com/glancenative/content/LocalContentSession.kt	421	NOTICE_ONLY
+com/glancenative/content/LocalContentSession.kt	421	NONE
+com/glancenative/content/LocalContentSession.kt	479	MANUAL_REDACTION_ANNOTATION
+com/glancenative/content/LocalContentSession.kt	479	NONE
+com/glancenative/content/LocalContentSession.kt	485	STOPPED
+com/glancenative/content/NotificationContent.kt	5	Notification.EXTRA_TITLE
+com/glancenative/content/NotificationContent.kt	5	Notification.EXTRA_TEXT
+com/glancenative/content/NotificationContent.kt	6	Notification.EXTRA_BIG_TEXT
+com/glancenative/content/NotificationContent.kt	6	Notification.EXTRA_TEXT_LINES
+com/glancenative/content/NotificationContent.kt	7	Notification.EXTRA_SUB_TEXT
+com/glancenative/content/NotificationContent.kt	7	Notification.EXTRA_SUMMARY_TEXT
+com/glancenative/content/NotificationContent.kt	8	Notification.EXTRA_TITLE_BIG
+com/glancenative/content/NotificationContent.kt	8	Notification.EXTRA_INFO_TEXT
+com/glancenative/content/NotificationContent.kt	21	ContentValue($access, values withheld, truncated=$truncated)
+com/glancenative/content/NotificationContent.kt	46	ExtractedContent(content withheld)
+com/glancenative/content/NotificationContent.kt	90	READ_FAILED
+com/glancenative/context/ContextHud.kt	9	Entrenamiento
+com/glancenative/context/ContextHud.kt	10	Descanso
+com/glancenative/context/ContextHud.kt	11	Navegación
+com/glancenative/context/ContextHud.kt	12	Transporte
+com/glancenative/context/ContextHud.kt	13	Temporizador
+com/glancenative/context/ContextHud.kt	14	Mensaje
+com/glancenative/context/ContextHud.kt	15	Llamada
+com/glancenative/context/ContextHud.kt	16	Multimedia
+com/glancenative/context/ContextHud.kt	33	ContextHud($template, $state)
+com/glancenative/context/ContextModel.kt	13	Navegación
+com/glancenative/context/ContextModel.kt	13	Entrenamiento
+com/glancenative/context/ContextModel.kt	13	Llamadas
+com/glancenative/context/ContextModel.kt	14	Mensajería
+com/glancenative/context/ContextModel.kt	14	Temporizadores
+com/glancenative/context/ContextModel.kt	14	Multimedia
+com/glancenative/context/ContextModel.kt	15	Banca
+com/glancenative/context/ContextModel.kt	15	Calendario
+com/glancenative/context/ContextModel.kt	15	Recordatorios
+com/glancenative/context/ContextModel.kt	16	Transporte público
+com/glancenative/context/ContextModel.kt	16	Transporte bajo demanda
+com/glancenative/context/ContextModel.kt	17	Domótica
+com/glancenative/context/ContextModel.kt	17	Paquetería y pedidos
+com/glancenative/context/ContextModel.kt	17	Meteorología
+com/glancenative/context/ContextModel.kt	18	Descargas
+com/glancenative/context/ContextModel.kt	18	Transferencias y copias
+com/glancenative/context/ContextModel.kt	19	Seguridad y sistema
+com/glancenative/context/ContextModel.kt	19	Correo
+com/glancenative/context/ContextModel.kt	19	Deportes
+com/glancenative/context/ContextModel.kt	20	General
+com/glancenative/context/ContextModel.kt	24	Automático
+com/glancenative/context/ContextModel.kt	27	Genérica
+com/glancenative/context/ContextModel.kt	27	Mensaje
+com/glancenative/context/ContextModel.kt	27	Llamada
+com/glancenative/context/ContextModel.kt	27	Navegación
+com/glancenative/context/ContextModel.kt	28	Transporte público
+com/glancenative/context/ContextModel.kt	28	Entrenamiento
+com/glancenative/context/ContextModel.kt	28	Descanso entre series
+com/glancenative/context/ContextModel.kt	29	Temporizador
+com/glancenative/context/ContextModel.kt	29	Multimedia
+com/glancenative/context/ContextModel.kt	30	Calendario
+com/glancenative/context/ContextModel.kt	30	Recordatorio
+com/glancenative/context/ContextModel.kt	30	Transporte bajo demanda
+com/glancenative/context/ContextModel.kt	30	Domótica
+com/glancenative/context/ContextModel.kt	31	Paquetería y pedidos
+com/glancenative/context/ContextModel.kt	31	Meteorología
+com/glancenative/context/ContextModel.kt	31	Descarga
+com/glancenative/context/ContextModel.kt	31	Transferencia o copia
+com/glancenative/context/ContextModel.kt	32	Seguridad y sistema
+com/glancenative/context/ContextModel.kt	32	Correo
+com/glancenative/context/ContextModel.kt	32	Deportes
+com/glancenative/context/ContextModel.kt	32	Banca
+com/glancenative/context/ContextModel.kt	34	Filtro personalizado
+com/glancenative/context/ContextModel.kt	64	Ejercicio
+com/glancenative/context/ContextModel.kt	64	Descanso activo
+com/glancenative/context/ContextModel.kt	64	Fin de descanso indicado
+com/glancenative/context/ContextModel.kt	65	Cancelación indicada
+com/glancenative/context/ContextModel.kt	65	Entrenamiento finalizado
+com/glancenative/context/ContextModel.kt	66	Instrucción de navegación
+com/glancenative/context/ContextModel.kt	66	Llegada indicada
+com/glancenative/context/ContextModel.kt	67	Indicación de subida
+com/glancenative/context/ContextModel.kt	67	Indicación de bajada
+com/glancenative/context/ContextModel.kt	68	Temporizador activo
+com/glancenative/context/ContextModel.kt	68	Temporizador pausado
+com/glancenative/context/ContextModel.kt	68	Fin del temporizador indicado
+com/glancenative/context/ContextModel.kt	69	Mensaje indicado
+com/glancenative/context/ContextModel.kt	69	Llamada entrante
+com/glancenative/context/ContextModel.kt	69	Llamada en curso
+com/glancenative/context/ContextModel.kt	70	Llamada perdida
+com/glancenative/context/ContextModel.kt	74	Desconocida
+com/glancenative/context/ContextModel.kt	74	Baja
+com/glancenative/context/ContextModel.kt	74	Media
+com/glancenative/context/ContextModel.kt	74	Alta
+com/glancenative/context/ContextModel.kt	78	El nivel autorizado solo habilita la presentación básica
+com/glancenative/context/ContextModel.kt	79	Faltan señales que distingan el contexto
+com/glancenative/context/ContextModel.kt	80	Las señales se contradicen
+com/glancenative/context/ContextModel.kt	81	Categoría publicada por Android
+com/glancenative/context/ContextModel.kt	82	Estilo de notificación estructurado
+com/glancenative/context/ContextModel.kt	83	Campos o estados explícitos en el aviso
+com/glancenative/context/ContextModel.kt	84	El filtro de la aplicación ayuda a interpretar el aviso
+com/glancenative/context/ContextModel.kt	85	Las señales apuntan a un contexto fuera de los filtros seleccionados
+com/glancenative/context/ContextModel.kt	86	El paquete y un encabezado del aviso coinciden con una regla local
+com/glancenative/context/ContextModel.kt	87	El aviso describe una compartición de ubicación
+com/glancenative/context/ContextModel.kt	88	Se detectó una maniobra sin distancia ni categoría de navegación
+com/glancenative/context/ContextModel.kt	89	El aviso de navegación no aporta una maniobra reconocible
+com/glancenative/context/ContextModel.kt	90	Se conserva la plantilla mientras llega una actualización completa
+com/glancenative/context/ContextModel.kt	91	El aviso indica el fin de la navegación
+com/glancenative/context/ContextModel.kt	92	Estado publicado explícitamente en el aviso
+com/glancenative/context/ContextModel.kt	93	Cuenta atrás publicada en el texto
+com/glancenative/context/ContextModel.kt	94	Cuenta atrás estándar de Android
+com/glancenative/context/ContextModel.kt	95	El valor cero carece de una cuenta activa previa en este aviso
+com/glancenative/context/ContextModel.kt	96	Falta una actualización reciente de la cuenta
+com/glancenative/context/ContextModel.kt	97	La referencia temporal pasó; falta una publicación que indique el final
+com/glancenative/context/ContextModel.kt	98	Falta evidencia para confirmar el cambio de estado
+com/glancenative/context/ContextModel.kt	99	Android retiró el aviso
+com/glancenative/context/ContextModel.kt	100	Una regla del usuario eligió el filtro
+com/glancenative/context/ContextModel.kt	104	Ejercicio
+com/glancenative/context/ContextModel.kt	104	Serie
+com/glancenative/context/ContextModel.kt	104	Total de series
+com/glancenative/context/ContextModel.kt	104	Repeticiones
+com/glancenative/context/ContextModel.kt	105	Peso
+com/glancenative/context/ContextModel.kt	105	Unidad de peso
+com/glancenative/context/ContextModel.kt	105	Segundos restantes publicados
+com/glancenative/context/ContextModel.kt	106	Duración publicada en segundos
+com/glancenative/context/ContextModel.kt	106	Maniobra
+com/glancenative/context/ContextModel.kt	106	Dirección
+com/glancenative/context/ContextModel.kt	107	Distancia
+com/glancenative/context/ContextModel.kt	107	Instrucción
+com/glancenative/context/ContextModel.kt	107	Siguiente punto
+com/glancenative/context/ContextModel.kt	107	Destino
+com/glancenative/context/ContextModel.kt	108	Medio de transporte
+com/glancenative/context/ContextModel.kt	108	Línea
+com/glancenative/context/ContextModel.kt	108	Parada
+com/glancenative/context/ContextModel.kt	115	Vista compacta
+com/glancenative/context/ContextModel.kt	115	Vista expandida
+com/glancenative/context/ContextModel.kt	115	Compacta reconstruida
+com/glancenative/context/ContextModel.kt	116	Expandida reconstruida
+com/glancenative/context/ContextModel.kt	116	Categoría Android
+com/glancenative/context/ContextModel.kt	117	Estilo Android
+com/glancenative/context/ContextModel.kt	117	Tipo de llamada Android
+com/glancenative/context/ContextModel.kt	118	Cronómetro Android con cuenta atrás
+com/glancenative/context/ContextModel.kt	118	Progreso estándar de Android
+com/glancenative/context/ContextModel.kt	119	Paquete de un catálogo local
+com/glancenative/context/ContextModel.kt	129	ContextDatum($origins)
+com/glancenative/context/ContextModel.kt	139	ContextFinding($category, $state, $confidence, $reason)
+com/glancenative/context/ContextModel.kt	152	Fijado
+com/glancenative/context/ContextModel.kt	152	Principal automática
+com/glancenative/context/ContextModel.kt	152	Aviso temporal visible
+com/glancenative/context/ContextModel.kt	153	Aviso temporal en cola
+com/glancenative/context/ContextModel.kt	153	Silenciosa · sin burbuja nueva
+com/glancenative/context/ContextModel.kt	154	Disponible para fijar
+com/glancenative/context/ContextModel.kt	154	Retirado
+com/glancenative/context/ContextModel.kt	161	ContextObservation($occurrence, revision=$revision, $finding)
+com/glancenative/context/ContextSample.kt	11	ContextLine($origin)
+com/glancenative/context/ContextSample.kt	71	rest timer
+com/glancenative/durable/AndroidDurableStore.kt	22	EI-DURABLE-1
+com/glancenative/durable/AndroidDurableStore.kt	30	AndroidKeyStore
+com/glancenative/durable/AndroidDurableStore.kt	32	Durable key unavailable
+com/glancenative/durable/AndroidDurableStore.kt	33	AndroidKeyStore
+com/glancenative/durable/AndroidDurableStore.kt	46	Durable storage invalid
+com/glancenative/durable/AndroidDurableStore.kt	49	Durable storage invalid
+com/glancenative/durable/AndroidDurableStore.kt	50	AES/GCM/NoPadding
+com/glancenative/durable/AndroidDurableStore.kt	56	Pairing belongs to another environment
+com/glancenative/durable/AndroidDurableStore.kt	64	Durable consent revocation failed
+com/glancenative/durable/AndroidDurableStore.kt	67	Pairing belongs to another environment
+com/glancenative/durable/AndroidDurableStore.kt	72	AES/GCM/NoPadding
+com/glancenative/durable/AndroidDurableStore.kt	96	AndroidKeyStore
+com/glancenative/durable/DailyConnectionCard.kt	80	Configurar aplicación
+com/glancenative/durable/DailyConnectionCard.kt	84	Solo una app compañera puede usar la conexión local a la vez. Si tienes otra instalada (otra app similar o una versión anterior), detén su conexión antes de activar esta.
+com/glancenative/durable/DailyConnectionCard.kt	85	Crear vínculo privado
+com/glancenative/durable/DailyConnectionCard.kt	88	Código de vínculo
+com/glancenative/durable/DailyConnectionCard.kt	89	Código copiado. Pégalo solo en tu plugin; no lo compartas.
+com/glancenative/durable/DailyConnectionCard.kt	89	No se pudo copiar el código
+com/glancenative/durable/DailyConnectionCard.kt	90	Copiar código de vínculo
+com/glancenative/durable/DailyConnectionCard.kt	91	Pega el código solo en tu plugin. Copiarlo usa el portapapeles del móvil.
+com/glancenative/durable/DailyConnectionCard.kt	92	No se pudo
+com/glancenative/durable/DailyConnectionCard.kt	93	Reconexión por cambio de puerto y desvincular: Ajustes → Dispositivos y conexión.
+com/glancenative/durable/DailyConnectionCard.kt	98	Autorizaciones
+com/glancenative/durable/DailyConnectionCard.kt	99	Autorización local guardada
+com/glancenative/durable/DailyConnectionCard.kt	101	Autorizar el modo habitual con las aplicaciones y niveles elegidos, también cuando Android lo reanude.
+com/glancenative/durable/DailyConnectionCard.kt	107	Guardar autorización local sin envío
+com/glancenative/durable/DailyConnectionCard.kt	109	Permitir por separado el envío local a Even App/G2 de las aplicaciones que tienen envío habilitado.
+com/glancenative/durable/DailyConnectionCard.kt	114	Activar conexión habitual a G2
+com/glancenative/durable/DailyConnectionCard.kt	119	Detener y borrar contenido
+com/glancenative/durable/DailyConnectionCard.kt	121	El vínculo se conserva.
+com/glancenative/durable/DailyConnectionCard.kt	136	Vínculo y reconexión
+com/glancenative/durable/DailyConnectionCard.kt	137	Todavía no hay un vínculo. Créalo desde Sesión.
+com/glancenative/durable/DailyConnectionCard.kt	140	Reconectar si Even App cambia de puerto
+com/glancenative/durable/DailyConnectionCard.kt	141	Activada por defecto: permite recuperar la conexión cuando Even App cambia el puerto local, solo en el mismo 
+com/glancenative/durable/DailyConnectionCard.kt	142	host local vinculado y con tu código privado. Cambiar la opción detiene el canal y requiere autorizarlo de nuevo.
+com/glancenative/durable/DailyConnectionCard.kt	148	El origen guardado por Even App no admite cambios de puerto.
+com/glancenative/durable/DailyConnectionCard.kt	151	Desvincular y revocar código
+com/glancenative/durable/DailyConnectionCard.kt	153	¿Revocar este vínculo?
+com/glancenative/durable/DailyConnectionCard.kt	154	Se detiene la conexión y el código anterior deja de funcionar. No cambia el permiso de Android.
+com/glancenative/durable/DailyConnectionCard.kt	156	Desvincular
+com/glancenative/durable/DailyConnectionCard.kt	157	Cancelar
+com/glancenative/durable/DailyConnectionCard.kt	159	¿Permitir cambios de puerto local?
+com/glancenative/durable/DailyConnectionCard.kt	160	Se admitirá otro puerto del mismo host local después de la primera conexión firmada compatible. Otro contexto de ese host con tu código privado también podría autenticarse. El canal se detendrá y sus autorizaciones quedarán apagadas.
+com/glancenative/durable/DailyConnectionCard.kt	161	Permitir y detener canal
+com/glancenative/durable/DailyConnectionCard.kt	162	Cancelar
+com/glancenative/durable/DailyConnectionCard.kt	179	Local: ${if (state.observeWanted) "autorizada" else "apagada"} · envío: ${if (state.transmitWanted) "autorizado" else "apagado"}
+com/glancenative/durable/DailyConnectionCard.kt	180	HTTP local · 127.0.0.1:4179
+com/glancenative/durable/DailyConnectionCard.kt	180	HTTP detenido · último estado
+com/glancenative/durable/DailyConnectionCard.kt	182	Conexiones ${http.connections} · peticiones ${http.requests} · OPTIONS ${http.preflights}
+com/glancenative/durable/DailyConnectionCard.kt	183	Desafíos ${http.challenges} · estados ${http.snapshots} · respuestas firmadas ${http.signed}
+com/glancenative/durable/DailyConnectionCard.kt	184	Eventos ${state.events} · acuse v${state.acknowledged} · omitidos ${state.displaced}
+com/glancenative/durable/DailyConnectionCard.kt	185	${http.result.label} · HTTP ${http.status.takeIf { it != 0 } ?: 
+com/glancenative/durable/DailyReadiness.kt	21	Revisa el almacenamiento
+com/glancenative/durable/DailyReadiness.kt	21	No se pudo confirmar la configuración guardada. Revisa el aviso de abajo antes de continuar.
+com/glancenative/durable/DailyReadiness.kt	22	Falta acceso de Android
+com/glancenative/durable/DailyReadiness.kt	22	Concede manualmente el acceso a notificaciones y vuelve aquí.
+com/glancenative/durable/DailyReadiness.kt	23	Esperando a Android
+com/glancenative/durable/DailyReadiness.kt	23	El acceso está concedido, pero Android aún no ha conectado el servicio. Espera y revisa el acceso si sigue igual.
+com/glancenative/durable/DailyReadiness.kt	24	Elige una aplicación
+com/glancenative/durable/DailyReadiness.kt	24	Una sola aplicación basta. Añádela y selecciona L1 o superior en Privacidad.
+com/glancenative/durable/DailyReadiness.kt	25	Falta permitir el envío
+com/glancenative/durable/DailyReadiness.kt	25	Abre la aplicación configurada y activa «Mostrar en las G2».
+com/glancenative/durable/DailyReadiness.kt	26	Prepara el vínculo
+com/glancenative/durable/DailyReadiness.kt	26	Pulsa «Crear vínculo privado». El vínculo de este móvil se comprueba por separado en el plugin.
+com/glancenative/durable/DailyReadiness.kt	27	Falta activar el modo habitual
+com/glancenative/durable/DailyReadiness.kt	27	Marca las dos autorizaciones de abajo y pulsa «Activar conexión habitual a G2».
+com/glancenative/durable/DailyReadiness.kt	28	Envío habitual apagado
+com/glancenative/durable/DailyReadiness.kt	28	Autoriza por separado el envío y pulsa «Activar conexión habitual a G2».
+com/glancenative/durable/DailyReadiness.kt	29	Canal todavía no disponible
+com/glancenative/durable/DailyReadiness.kt	29	Espera a que aparezca «Listo para Even App». Si sigue detenido, revisa el aviso de abajo antes de volver a activarlo.
+com/glancenative/durable/DailyReadiness.kt	30	Listo para Even App
+com/glancenative/durable/DailyReadiness.kt	30	Abre en Even App el plugin correspondiente a este entorno. Usa «Guardar vínculo y conectar» la primera vez o «Conectar» si ya guardaste el código.
+com/glancenative/durable/DailyReadiness.kt	50	Se envió una respuesta al plugin durante este canal o el anterior. Esto no confirma la conexión actual; compruébala en Even App.
+com/glancenative/durable/DurableHttpDiagnostics.kt	5	Sin peticiones
+com/glancenative/durable/DurableHttpDiagnostics.kt	6	Preflight permitido
+com/glancenative/durable/DurableHttpDiagnostics.kt	7	Desafío autenticado
+com/glancenative/durable/DurableHttpDiagnostics.kt	8	Respuesta firmada enviada
+com/glancenative/durable/DurableHttpDiagnostics.kt	9	Solicitud no válida
+com/glancenative/durable/DurableHttpDiagnostics.kt	10	Host no permitido
+com/glancenative/durable/DurableHttpDiagnostics.kt	11	Ruta no permitida
+com/glancenative/durable/DurableHttpDiagnostics.kt	12	Origen no recibido
+com/glancenative/durable/DurableHttpDiagnostics.kt	13	Origen no válido
+com/glancenative/durable/DurableHttpDiagnostics.kt	14	Origen distinto del autorizado
+com/glancenative/durable/DurableHttpDiagnostics.kt	15	Puerto local distinto del autorizado
+com/glancenative/durable/DurableHttpDiagnostics.kt	16	Preflight no permitido
+com/glancenative/durable/DurableHttpDiagnostics.kt	17	Método no permitido
+com/glancenative/durable/DurableHttpDiagnostics.kt	18	Acceso o canal no disponible
+com/glancenative/durable/DurableHttpDiagnostics.kt	19	Autenticación rechazada
+com/glancenative/durable/DurableHttpDiagnostics.kt	20	Desafío o acuse no válido
+com/glancenative/durable/DurableHttpDiagnostics.kt	21	Estado no disponible
+com/glancenative/durable/DurableHttpDiagnostics.kt	22	Petición incompleta o conexión cerrada
+com/glancenative/durable/DurableHttpDiagnostics.kt	23	Capacidad temporal ocupada
+com/glancenative/durable/DurablePair.kt	11	Invalid hexadecimal value
+com/glancenative/durable/DurablePair.kt	15	SHA-256
+com/glancenative/durable/DurablePair.kt	23	SHA-256
+com/glancenative/durable/DurablePair.kt	34	EIO
+com/glancenative/durable/DurablePair.kt	35	Invalid pairing code
+com/glancenative/durable/DurablePair.kt	39	HmacSHA256
+com/glancenative/durable/DurablePair.kt	40	HmacSHA256
+com/glancenative/durable/DurablePair.kt	45	DurablePair(credentials withheld)
+com/glancenative/durable/DurablePair.kt	50	EI-D1\nHELLO\n$id\n$client\n$origin
+com/glancenative/durable/DurablePair.kt	51	EI-D1\nWELCOME\n$id\n$client\n$origin\n$epoch\n$nonce
+com/glancenative/durable/DurablePair.kt	52	EI-D1\nFETCH\n$id\n$client\n$origin\n$epoch\n$nonce\n$ack
+com/glancenative/durable/DurablePair.kt	53	EI-D1\nSNAPSHOT\n$id\n$client\n$origin\n$epoch\n$nonce\n${sha256(body)}
+com/glancenative/durable/DurablePair.kt	102	DurableChallenge(proof withheld)
+com/glancenative/durable/DurableRuntime.kt	34	Conexión habitual apagada
+com/glancenative/durable/DurableRuntime.kt	38	DurableUiState(content withheld)
+com/glancenative/durable/DurableRuntime.kt	97	No se pudo verificar el almacenamiento. Desvincula para restablecerlo.
+com/glancenative/durable/DurableRuntime.kt	123	Listener desconectado; se restaurará el modo autorizado cuando Android lo conecte
+com/glancenative/durable/DurableRuntime.kt	141	No se pudo verificar/guardar la configuración. Conexión detenida.
+com/glancenative/durable/DurableRuntime.kt	150	Conexión detenida; vínculo conservado
+com/glancenative/durable/DurableRuntime.kt	180	Conexión habitual apagada
+com/glancenative/durable/DurableRuntime.kt	237	Preferencia guardada; canal detenido. Autoriza y activa de nuevo cuando quieras usarlo.
+com/glancenative/durable/DurableRuntime.kt	250	Vínculo creado. Copia su código una vez al plugin.
+com/glancenative/durable/DurableRuntime.kt	255	GlanceNative · vínculo privado
+com/glancenative/durable/DurableRuntime.kt	269	Vínculo revocado. Las claves anteriores ya no autorizan ninguna lectura.
+com/glancenative/durable/DurableRuntime.kt	281	Falta conceder el acceso a notificaciones de Android a esta app.
+com/glancenative/durable/DurableRuntime.kt	282	El servicio de notificaciones de Android todavía no está conectado.
+com/glancenative/durable/DurableRuntime.kt	283	Detén el modo de prueba antes de activar la conexión habitual.
+com/glancenative/durable/DurableRuntime.kt	284	Elige L1 o superior para una aplicación.
+com/glancenative/durable/DurableRuntime.kt	285	Activa «Mostrar en las G2» en una aplicación.
+com/glancenative/durable/DurableRuntime.kt	286	Crea el vínculo privado de esta app.
+com/glancenative/durable/DurableRuntime.kt	299	No se pudo guardar o iniciar la autorización. Vuelve a intentarlo desde Sesión.
+com/glancenative/durable/DurableRuntime.kt	308	Esperando listener y configuración autorizada
+com/glancenative/durable/DurableRuntime.kt	312	Preparando conexión habitual local…
+com/glancenative/durable/DurableRuntime.kt	312	Observación autorizada; envío apagado. No se extrae contenido hasta activar envío.
+com/glancenative/durable/DurableRuntime.kt	368	Conexión habitual activa hasta que la detengas
+com/glancenative/durable/DurableRuntime.kt	373	Puerto local ocupado o no disponible. Detén el otro entorno. Reintento limitado…
+com/glancenative/durable/DurableRuntime.kt	380	No se pudo abrir el canal. Reintenta desde esta pantalla.
+com/glancenative/durable/DurableServer.kt	26	application/json; ei-presentation=2
+com/glancenative/durable/DurableServer.kt	27	application/json; ei-presentation=3
+com/glancenative/durable/DurableServer.kt	28	application/json; ei-presentation=4
+com/glancenative/durable/DurableServer.kt	29	application/json; ei-presentation=5
+com/glancenative/durable/DurableServer.kt	30	application/json; ei-presentation=6
+com/glancenative/durable/DurableServer.kt	31	application/json; ei-presentation=7
+com/glancenative/durable/DurableServer.kt	111	OPTIONS
+com/glancenative/durable/DurableServer.kt	131	Vary
+com/glancenative/durable/DurableServer.kt	131	Origin
+com/glancenative/durable/DurableServer.kt	131	X-EI-Response-Mac,X-EI-Instance
+com/glancenative/durable/DurableServer.kt	132	OPTIONS
+com/glancenative/durable/DurableServer.kt	134	GET
+com/glancenative/durable/DurableServer.kt	135	GET
+com/glancenative/durable/DurableServer.kt	137	GET
+com/glancenative/durable/DurableServer.kt	148	text/plain; charset=utf-8
+com/glancenative/durable/DurableServer.kt	159	application/json; ei-presentation=13
+com/glancenative/durable/DurableServer.kt	160	application/json; ei-presentation=12
+com/glancenative/durable/DurableServer.kt	161	application/json; ei-presentation=11
+com/glancenative/durable/DurableServer.kt	162	application/json; ei-presentation=10
+com/glancenative/durable/DurableServer.kt	163	application/json; ei-presentation=9
+com/glancenative/durable/DurableServer.kt	164	application/json; ei-presentation=8
+com/glancenative/durable/DurableServer.kt	184	application/json; charset=utf-8
+com/glancenative/durable/DurableServer.kt	193	Connection
+com/glancenative/durable/DurableServer.kt	194	HTTP/1.1 $status Response\r\n
+com/glancenative/durable/DurableServer.kt	194	${it.key}: ${it.value}\r\n
+com/glancenative/durable/DurableSnapshot.kt	11	DurableSnapshot(content withheld)
+com/glancenative/durable/DurableSnapshot.kt	48	${frame.alias}/v${frame.wireVersion} L${frame.content.level.ordinal} ${frame.kind}
+com/glancenative/durable/DurableState.kt	47	DurableState(configuration withheld)
+com/glancenative/durable/DurableState.kt	58	EI-DURABLE-7
+com/glancenative/durable/DurableState.kt	59	EI-DURABLE-6
+com/glancenative/durable/DurableState.kt	60	EI-DURABLE-5
+com/glancenative/durable/DurableState.kt	61	EI-DURABLE-4
+com/glancenative/durable/DurableState.kt	62	EI-DURABLE-3
+com/glancenative/durable/DurableState.kt	74	:${policy.contextFilters.sorted().joinToString(",") { it.name }.ifEmpty { 
+com/glancenative/durable/DurableState.kt	80	Invalid durable state
+com/glancenative/durable/DurableState.kt	82	Invalid durable state
+com/glancenative/durable/DurableState.kt	84	EI-DURABLE-1
+com/glancenative/durable/DurableState.kt	85	EI-DURABLE-2
+com/glancenative/durable/DurableState.kt	86	EI-DURABLE-3
+com/glancenative/durable/DurableState.kt	87	EI-DURABLE-4
+com/glancenative/durable/DurableState.kt	88	EI-DURABLE-5
+com/glancenative/durable/DurableState.kt	89	EI-DURABLE-6
+com/glancenative/durable/DurableState.kt	90	EI-DURABLE-7
+com/glancenative/durable/DurableState.kt	91	Invalid durable state
+com/glancenative/durable/HabitualOverview.kt	27	LiveNotice(content withheld)
+com/glancenative/durable/HabitualOverview.kt	36	Nuevo aviso autorizado
+com/glancenative/durable/HabitualOverview.kt	46	Notificación sin texto
+com/glancenative/durable/HabitualOverview.kt	85	Even G2
+com/glancenative/durable/HabitualOverview.kt	86	Vínculo guardado
+com/glancenative/durable/HabitualOverview.kt	86	Sin vincular
+com/glancenative/durable/HabitualOverview.kt	90	Even App está recibiendo
+com/glancenative/durable/HabitualOverview.kt	91	Esperando a Even App
+com/glancenative/durable/HabitualOverview.kt	92	Conexión habitual apagada
+com/glancenative/durable/HabitualOverview.kt	94	Gestionar conexión
+com/glancenative/durable/HabitualOverview.kt	98	Estado
+com/glancenative/durable/HabitualOverview.kt	101	Acceso de Android
+com/glancenative/durable/HabitualOverview.kt	101	Concedido
+com/glancenative/durable/HabitualOverview.kt	104	Vínculo con Even App
+com/glancenative/durable/HabitualOverview.kt	104	Guardado en este móvil
+com/glancenative/durable/HabitualOverview.kt	104	Aún no creado
+com/glancenative/durable/HabitualOverview.kt	107	Aplicaciones
+com/glancenative/durable/HabitualOverview.kt	107	Ninguna configurada
+com/glancenative/durable/HabitualOverview.kt	107	1 configurada
+com/glancenative/durable/HabitualOverview.kt	107	1 fijada
+com/glancenative/durable/HabitualOverview.kt	113	Pantalla principal de las G2
+com/glancenative/durable/HabitualOverview.kt	115	Solo fijadas
+com/glancenative/durable/HabitualOverview.kt	115	Principal automática
+com/glancenative/durable/HabitualOverview.kt	119	Los avisos de apps sin fijar desaparecen al terminar su plazo.
+com/glancenative/durable/HabitualOverview.kt	121	Duración de los avisos
+com/glancenative/durable/HabitualOverview.kt	127	Disponible mientras la conexión habitual está activa.
+com/glancenative/durable/HabitualOverview.kt	129	La prioridad, la fijación y el nivel de cada app se eligen en Aplicaciones.
+com/glancenative/durable/HabitualOverview.kt	131	Abrir Aplicaciones
+com/glancenative/durable/HabitualOverview.kt	136	Presentación en las G2
+com/glancenative/durable/HabitualOverview.kt	137	Pantalla principal: solo fijadas
+com/glancenative/durable/HabitualOverview.kt	137	Pantalla principal: automática
+com/glancenative/durable/HabitualOverview.kt	139	Ninguna página fijada activa. Elige qué fijar desde Aplicaciones.
+com/glancenative/durable/HabitualOverview.kt	140	${overview.pages} páginas fijadas activas
+com/glancenative/durable/HabitualOverview.kt	141	Duración de los avisos: ${overview.seconds} s
+com/glancenative/durable/HabitualOverview.kt	142	Batería del móvil: visible en las G2
+com/glancenative/durable/HabitualOverview.kt	142	Batería del móvil: oculta
+com/glancenative/durable/HabitualOverview.kt	145	Ver aviso actual
+com/glancenative/durable/HabitualOverview.kt	146	Cambiar en Ajustes
+com/glancenative/durable/HabitualOverview.kt	154	Vista previa de las G2
+com/glancenative/durable/HabitualOverview.kt	155	Cerrar
+com/glancenative/durable/HabitualOverview.kt	157	No hay avisos activos
+com/glancenative/durable/HabitualOverview.kt	157	Cuando llegue un aviso autorizado lo verás aquí.
+com/glancenative/GlassesPicture.kt	131	Imagen de tus gafas
+com/glancenative/GlassesPicture.kt	132	Por defecto no se muestra ninguna imagen. Puedes añadir fotos o animaciones de tus propias gafas: PNG, JPEG, 
+com/glancenative/GlassesPicture.kt	133	WebP o GIF, hasta 32 MB. Las muy grandes se reducen; las animaciones, hasta 4 MB. Se guardan solo en este teléfono y no se envían a ningún sitio.
+com/glancenative/GlassesPicture.kt	144	Imagen guardada
+com/glancenative/GlassesPicture.kt	151	Quitar
+com/glancenative/GlassesPicture.kt	156	Cambiar
+com/glancenative/GlassesPicture.kt	156	Elegir
+com/glancenative/GlassesPicture.kt	160	Importando la imagen…
+com/glancenative/GlassesPicture.kt	166	Imagen guardada (${result.format.label}
+com/glancenative/GlassesPicture.kt	167	, reducida por su tamaño
+com/glancenative/GlassesPictures.kt	20	Sin conexión
+com/glancenative/GlassesPictures.kt	20	Cuando las gafas no reciben avisos
+com/glancenative/GlassesPictures.kt	21	Conectadas
+com/glancenative/GlassesPictures.kt	21	Mientras Even App recibe avisos
+com/glancenative/GlassesPictures.kt	22	Al conectar
+com/glancenative/GlassesPictures.kt	22	Se reproduce una vez al conectar; ideal para un GIF o WebP animado
+com/glancenative/kit/TimerDiagnostics.kt	29	NONE
+com/glancenative/kit/TimerDiagnostics.kt	30	NONE
+com/glancenative/kit/TimerDiagnostics.kt	114	MEDIUM
+com/glancenative/kit/TimerDiagnostics.kt	114	LOW
+com/glancenative/kit/TimerDiagnostics.kt	114	NONE
+com/glancenative/MainActivity.kt	131	Este dispositivo no ofrece la pantalla de acceso a notificaciones.
+com/glancenative/MainActivity.kt	190	Inicio
+com/glancenative/MainActivity.kt	190	Aplicaciones
+com/glancenative/MainActivity.kt	190	Sesión
+com/glancenative/MainActivity.kt	194	Abrir la personalización del HUD y las reglas de filtros
+com/glancenative/MainActivity.kt	220	GlanceNative
+com/glancenative/MainActivity.kt	223	Elige qué avisos puede mostrar GlanceNative.
+com/glancenative/MainActivity.kt	224	Conexión y presentación en las G2.
+com/glancenative/MainActivity.kt	282	Estado y conexión
+com/glancenative/MainActivity.kt	282	Vínculo, listener y canal local
+com/glancenative/MainActivity.kt	286	Vista previa de las gafas
+com/glancenative/MainActivity.kt	286	Simulación con datos de prueba
+com/glancenative/MainActivity.kt	287	Reloj de prueba
+com/glancenative/MainActivity.kt	287	Temporizador
+com/glancenative/MainActivity.kt	287	Quedan 25 segundos
+com/glancenative/MainActivity.kt	288	Quedan 25 segundos. Este aviso de prueba incluye detalles adicionales para comparar la composición ampliada.
+com/glancenative/MainActivity.kt	289	Android ${Build.VERSION.RELEASE} · API ${Build.VERSION.SDK_INT} · ${BuildConfig.VERSION_NAME}
+com/glancenative/MainActivity.kt	318	Acceso de Android
+com/glancenative/MainActivity.kt	320	GlanceNative solo lee las notificaciones que autorices. Android pide activar este acceso manualmente.
+com/glancenative/MainActivity.kt	321	Gestionar acceso de Android
+com/glancenative/MainActivity.kt	322	Abrir acceso de Android
+com/glancenative/MainActivity.kt	328	Acceso de Android desactivado
+com/glancenative/MainActivity.kt	329	Acceso concedido · esperando conexión del sistema
+com/glancenative/MainActivity.kt	330	Listener conectado · observando metadatos
+com/glancenative/MainActivity.kt	331	Listener conectado
+com/glancenative/notifications/IntelligenceNotificationListener.kt	85	DEPRECATION
+com/glancenative/notifications/NotificationStore.kt	22	sin categoría
+com/glancenative/PictureImport.kt	32	PNG
+com/glancenative/PictureImport.kt	32	JPEG
+com/glancenative/PictureImport.kt	32	GIF
+com/glancenative/PictureImport.kt	32	WebP
+com/glancenative/PictureImport.kt	36	No se pudo leer la imagen. Comprueba que sigue en el teléfono y vuelve a elegirla.
+com/glancenative/PictureImport.kt	37	La imagen tarda demasiado en llegar. Si está en la nube, descárgala primero en el teléfono y vuelve a elegirla.
+com/glancenative/PictureImport.kt	38	Formato no admitido. Usa una imagen PNG, JPEG, WebP o GIF.
+com/glancenative/PictureImport.kt	39	La imagen está dañada o incompleta. Elige otra o vuelve a exportarla.
+com/glancenative/PictureImport.kt	40	La imagen supera 32 MB. Elige una más pequeña o redúcela antes.
+com/glancenative/PictureImport.kt	41	La imagen tiene demasiados píxeles (máximo 52 megapíxeles). Redúcela antes de elegirla.
+com/glancenative/PictureImport.kt	42	No hay memoria suficiente para abrir esta imagen. Redúcela antes de elegirla.
+com/glancenative/PictureImport.kt	43	La animación (o el GIF) supera 4 MB o 2048 × 2048 píxeles y no se puede reducir sin perder el movimiento. Elige una más pequeña.
+com/glancenative/PictureImport.kt	44	No se pudo guardar la imagen. Comprueba que queda espacio libre en el teléfono.
+com/glancenative/PictureImport.kt	45	Este teléfono no ofrece ningún selector de imágenes.
+com/glancenative/PictureImport.kt	89	PNG
+com/glancenative/PictureImport.kt	91	GIF87a
+com/glancenative/PictureImport.kt	91	GIF89a
+com/glancenative/PictureImport.kt	92	RIFF
+com/glancenative/PictureImport.kt	92	WEBP
+com/glancenative/PictureImport.kt	100	VP8X
+com/glancenative/presentation/HudDesign.kt	17	General
+com/glancenative/presentation/HudDesign.kt	17	Notificación de prueba\nEl aviso permanece actualizado
+com/glancenative/presentation/HudDesign.kt	18	Notificaciones
+com/glancenative/presentation/HudDesign.kt	18	Notificación de prueba\nEl aviso permanece actualizado
+com/glancenative/presentation/HudDesign.kt	19	Entrenamiento
+com/glancenative/presentation/HudDesign.kt	19	Press de banca\nSerie 2/4 · 12 repeticiones
+com/glancenative/presentation/HudDesign.kt	20	Descanso
+com/glancenative/presentation/HudDesign.kt	20	Quedan 0:45\nSiguiente serie preparada
+com/glancenative/presentation/HudDesign.kt	21	Navegación
+com/glancenative/presentation/HudDesign.kt	21	150 m\nGira a la derecha
+com/glancenative/presentation/HudDesign.kt	22	Transporte
+com/glancenative/presentation/HudDesign.kt	22	Autobús B12\nBaja en la próxima parada
+com/glancenative/presentation/HudDesign.kt	23	Temporizador
+com/glancenative/presentation/HudDesign.kt	23	Quedan 0:45
+com/glancenative/presentation/HudDesign.kt	24	Mensajes
+com/glancenative/presentation/HudDesign.kt	24	Notificación de prueba\nNos vemos a las cinco
+com/glancenative/presentation/HudDesign.kt	25	Llamadas
+com/glancenative/presentation/HudDesign.kt	25	Llamada entrante\nContacto de ejemplo
+com/glancenative/presentation/HudDesign.kt	26	Multimedia
+com/glancenative/presentation/HudDesign.kt	26	Reproduciendo\nPista de prueba
+com/glancenative/presentation/HudEditor.kt	105	¿Descartar los cambios sin guardar?
+com/glancenative/presentation/HudEditor.kt	124	No se pudo guardar. La edición sigue abierta.
+com/glancenative/presentation/HudEditor.kt	131	Mi ${iconName(base).lowercase()}
+com/glancenative/presentation/HudEditor.kt	132	La biblioteca admite hasta 12 variantes.
+com/glancenative/presentation/HudEditor.kt	133	Variante guardada
+com/glancenative/presentation/HudEditor.kt	138	Mi diseño · ${category.title}
+com/glancenative/presentation/HudEditor.kt	139	La biblioteca admite hasta 12 plantillas.
+com/glancenative/presentation/HudEditor.kt	140	Plantilla guardada
+com/glancenative/presentation/HudEditor.kt	145	Distribución general guardada: se aplica a todas las categorías con Original
+com/glancenative/presentation/HudEditor.kt	148	La biblioteca admite hasta 12 plantillas.
+com/glancenative/presentation/HudEditor.kt	149	Mi diseño · ${category.title}
+com/glancenative/presentation/HudEditor.kt	150	Copia personalizada creada. Aplícala para usarla en las G2
+com/glancenative/presentation/HudEditor.kt	169	Editor del HUD
+com/glancenative/presentation/HudEditor.kt	170	Cerrar
+com/glancenative/presentation/HudEditor.kt	174	No se pudo leer la biblioteca. Las gafas usan el diseño original.
+com/glancenative/presentation/HudEditor.kt	177	Distribución
+com/glancenative/presentation/HudEditor.kt	177	Iconos
+com/glancenative/presentation/HudEditor.kt	184	Categoría
+com/glancenative/presentation/HudEditor.kt	200	Variante
+com/glancenative/presentation/HudEditor.kt	200	Original
+com/glancenative/presentation/HudEditor.kt	200	Original
+com/glancenative/presentation/HudEditor.kt	203	En las gafas · ${it.name}
+com/glancenative/presentation/HudEditor.kt	203	En las gafas · icono original
+com/glancenative/presentation/HudEditor.kt	205	Nombre de la variante
+com/glancenative/presentation/HudEditor.kt	209	Icono original aplicado
+com/glancenative/presentation/HudEditor.kt	210	¿Eliminar esta variante?
+com/glancenative/presentation/HudEditor.kt	210	Variante eliminada
+com/glancenative/presentation/HudEditor.kt	214	Plantilla · Original
+com/glancenative/presentation/HudEditor.kt	215	Distribución general. Los cambios se aplicarán a todas las categorías que utilicen la plantilla Original.
+com/glancenative/presentation/HudEditor.kt	220	Tu plantilla «${former.name}» de la versión anterior se conserva en Notificaciones. Puedes partir de ella para la distribución general.
+com/glancenative/presentation/HudEditor.kt	221	Partir de «${former.name}»
+com/glancenative/presentation/HudEditor.kt	224	Plantilla
+com/glancenative/presentation/HudEditor.kt	224	Original · distribución General
+com/glancenative/presentation/HudEditor.kt	225	Original · distribución General
+com/glancenative/presentation/HudEditor.kt	228	En las gafas · ${it.name}
+com/glancenative/presentation/HudEditor.kt	229	En las gafas · Original (distribución General)
+com/glancenative/presentation/HudEditor.kt	232	Esta plantilla utiliza la distribución General.
+com/glancenative/presentation/HudEditor.kt	235	Editar General
+com/glancenative/presentation/HudEditor.kt	236	Crear copia personalizada
+com/glancenative/presentation/HudEditor.kt	242	Guardado en el teléfono. Se enviará al plugin de las G2 cuando se conecte.
+com/glancenative/presentation/HudEditor.kt	243	Enviado al plugin de las G2. Si las gafas no pudieran dibujarlo, el plugin vuelve al diseño original y lo indica en su página.
+com/glancenative/presentation/HudEditor.kt	244	Enviado al plugin de las G2. El plugin instalado aplica las posiciones a cada categoría, pero el HUD vacío usa la plantilla de Notificaciones. Actualiza el plugin.
+com/glancenative/presentation/HudEditor.kt	245	El plugin instalado no admite posiciones libres: las gafas usan la parte compatible o el diseño original. Actualiza el plugin.
+com/glancenative/presentation/HudEditor.kt	253	Nombre de la plantilla
+com/glancenative/presentation/HudEditor.kt	257	Original aplicada: esta categoría usa la distribución General
+com/glancenative/presentation/HudEditor.kt	258	¿Eliminar esta plantilla?
+com/glancenative/presentation/HudEditor.kt	258	Plantilla eliminada
+com/glancenative/presentation/HudEditor.kt	268	Corrige las superposiciones para guardar
+com/glancenative/presentation/HudEditor.kt	269	Cambios sin guardar
+com/glancenative/presentation/HudEditor.kt	270	No se pudo
+com/glancenative/presentation/HudEditor.kt	270	La biblioteca
+com/glancenative/presentation/HudEditor.kt	277	Cambios descartados
+com/glancenative/presentation/HudEditor.kt	277	Cancelar
+com/glancenative/presentation/HudEditor.kt	278	Guardar y aplicar a G2
+com/glancenative/presentation/HudEditor.kt	282	Original aplicada: esta categoría usa la distribución General
+com/glancenative/presentation/HudEditor.kt	283	Aplicar Original a G2
+com/glancenative/presentation/HudEditor.kt	286	Guarda una copia para poder aplicarla a las G2.
+com/glancenative/presentation/HudEditor.kt	286	Guarda los cambios para aplicarlos a las G2.
+com/glancenative/presentation/HudEditor.kt	289	Cambios descartados
+com/glancenative/presentation/HudEditor.kt	290	Cancelar
+com/glancenative/presentation/HudEditor.kt	293	Guardar
+com/glancenative/presentation/HudEditor.kt	293	Guardar copia
+com/glancenative/presentation/HudEditor.kt	296	Icono aplicado
+com/glancenative/presentation/HudEditor.kt	297	Plantilla aplicada en el teléfono
+com/glancenative/presentation/HudEditor.kt	298	Aplicar a G2
+com/glancenative/presentation/HudEditor.kt	306	Cancelar
+com/glancenative/presentation/HudEditor.kt	307	Confirmar
+com/glancenative/presentation/HudEditor.kt	313	Pesas
+com/glancenative/presentation/HudEditor.kt	313	Descanso
+com/glancenative/presentation/HudEditor.kt	313	Reloj
+com/glancenative/presentation/HudEditor.kt	313	Confirmación
+com/glancenative/presentation/HudEditor.kt	314	Sigue recto
+com/glancenative/presentation/HudEditor.kt	314	Giro izquierdo
+com/glancenative/presentation/HudEditor.kt	314	Giro derecho
+com/glancenative/presentation/HudEditor.kt	314	Cambio de sentido
+com/glancenative/presentation/HudEditor.kt	315	Llegada
+com/glancenative/presentation/HudEditor.kt	315	Autobús
+com/glancenative/presentation/HudEditor.kt	315	Tren
+com/glancenative/presentation/HudEditor.kt	315	Metro
+com/glancenative/presentation/HudEditor.kt	315	Parada
+com/glancenative/presentation/HudEditor.kt	316	Mensaje
+com/glancenative/presentation/HudEditor.kt	316	Llamada
+com/glancenative/presentation/HudEditor.kt	316	Temporizador
+com/glancenative/presentation/HudEditor.kt	316	Multimedia
+com/glancenative/presentation/HudEditor.kt	317	Aviso
+com/glancenative/presentation/HudEditor.kt	317	Banco
+com/glancenative/presentation/HudEditor.kt	317	Calendario
+com/glancenative/presentation/HudEditor.kt	317	Tareas
+com/glancenative/presentation/HudEditor.kt	317	Coche
+com/glancenative/presentation/HudEditor.kt	318	Casa
+com/glancenative/presentation/HudEditor.kt	318	Paquete
+com/glancenative/presentation/HudEditor.kt	318	Tiempo
+com/glancenative/presentation/HudEditor.kt	318	Descarga
+com/glancenative/presentation/HudEditor.kt	319	Transferencia
+com/glancenative/presentation/HudEditor.kt	319	Protección
+com/glancenative/presentation/HudEditor.kt	319	Correo
+com/glancenative/presentation/HudEditor.kt	319	Deportes
+com/glancenative/presentation/HudEditor.kt	330	Icono original
+com/glancenative/presentation/HudEditor.kt	337	 · de otra categoría
+com/glancenative/presentation/HudEditor.kt	339	Seleccionado
+com/glancenative/presentation/HudEditor.kt	342	Ver todos los iconos
+com/glancenative/presentation/HudEditor.kt	343	Solo iconos de ${choice.title}
+com/glancenative/presentation/HudEditor.kt	367	Duplicar
+com/glancenative/presentation/HudEditor.kt	368	Usar Original (General)
+com/glancenative/presentation/HudEditor.kt	369	Eliminar
+com/glancenative/presentation/HudEditor.kt	379	Ajustar
+com/glancenative/presentation/HudEditor.kt	396	Cuadrícula editable de doce por doce píxeles
+com/glancenative/presentation/HudEditor.kt	403	Icono a 48 píxeles lógicos
+com/glancenative/presentation/HudEditor.kt	406	Vista a escala del HUD
+com/glancenative/presentation/HudEditor.kt	409	Dibujar
+com/glancenative/presentation/HudEditor.kt	409	Borrar
+com/glancenative/presentation/HudEditor.kt	410	Intensidad
+com/glancenative/presentation/HudEditor.kt	412	Fila
+com/glancenative/presentation/HudEditor.kt	413	Columna
+com/glancenative/presentation/HudEditor.kt	415	Modificar celda seleccionada
+com/glancenative/presentation/HudEditor.kt	417	Limpiar cuadrícula
+com/glancenative/presentation/HudEditor.kt	424	Deshacer
+com/glancenative/presentation/HudEditor.kt	425	Rehacer
+com/glancenative/presentation/HudEditor.kt	426	Restaurar edición
+com/glancenative/presentation/HudIconChoices.kt	31	General
+com/glancenative/presentation/HudPlacement.kt	108	Texto
+com/glancenative/presentation/HudPlacement.kt	108	Icono
+com/glancenative/presentation/HudPlacement.kt	108	Título
+com/glancenative/presentation/HudPlacement.kt	108	Reloj
+com/glancenative/presentation/HudPlacement.kt	108	Baterías
+com/glancenative/presentation/HudPlacementEditor.kt	60	Personalización
+com/glancenative/presentation/HudPlacementEditor.kt	61	Cerrar
+com/glancenative/presentation/HudPlacementEditor.kt	63	Personalización del HUD
+com/glancenative/presentation/HudPlacementEditor.kt	64	Distribución de los elementos, plantillas por categoría e iconos pixel-art.
+com/glancenative/presentation/HudPlacementEditor.kt	65	Reglas de filtros
+com/glancenative/presentation/HudPlacementEditor.kt	66	Amplía los filtros integrados con tus reglas, crea filtros propios y pruébalos antes de guardarlos.
+com/glancenative/presentation/HudPlacementEditor.kt	74	Abrir $title
+com/glancenative/presentation/HudPlacementEditor.kt	88	el texto
+com/glancenative/presentation/HudPlacementEditor.kt	88	el icono
+com/glancenative/presentation/HudPlacementEditor.kt	88	el título
+com/glancenative/presentation/HudPlacementEditor.kt	88	el reloj
+com/glancenative/presentation/HudPlacementEditor.kt	89	las baterías
+com/glancenative/presentation/HudPlacementEditor.kt	89	el pie de página
+com/glancenative/presentation/HudPlacementEditor.kt	89	el rótulo
+com/glancenative/presentation/HudPlacementEditor.kt	94	${elementName(issue.elements[0]).replaceFirstChar(Char::uppercase)} sale del área de las G2.
+com/glancenative/presentation/HudPlacementEditor.kt	95	${elementName(issue.elements[0]).replaceFirstChar(Char::uppercase)} y ${elementName(issue.elements[1])} se superponen: el texto no se podría leer.
+com/glancenative/presentation/HudPlacementEditor.kt	96	${elementName(issue.elements[0]).replaceFirstChar(Char::uppercase)} queda sobre ${elementName(issue.elements[1])}. Es válido, pero revisa que se lea bien.
+com/glancenative/presentation/HudPlacementEditor.kt	135	Distribución del HUD
+com/glancenative/presentation/HudPlacementEditor.kt	136	Vista previa de la distribución General que usa esta categoría.
+com/glancenative/presentation/HudPlacementEditor.kt	137	Toca un elemento y arrástralo, o usa las flechas. Las guías y los límites solo se ven aquí, no en las gafas.
+com/glancenative/presentation/HudPlacementEditor.kt	142	Vista previa de las G2 con datos de ejemplo. Elemento seleccionado: ${selected.title}.
+com/glancenative/presentation/HudPlacementEditor.kt	191	Fijada · Ejemplo
+com/glancenative/presentation/HudPlacementEditor.kt	191	Ejemplo
+com/glancenative/presentation/HudPlacementEditor.kt	194	Rótulo
+com/glancenative/presentation/HudPlacementEditor.kt	204	1/2 · Toca
+com/glancenative/presentation/HudPlacementEditor.kt	211	Seleccionar ${element.title}
+com/glancenative/presentation/HudPlacementEditor.kt	217	${selected.title} · X ${box.x} · Y ${box.y}
+com/glancenative/presentation/HudPlacementEditor.kt	218	Mover ${selected.title} a la izquierda
+com/glancenative/presentation/HudPlacementEditor.kt	219	Subir ${selected.title}
+com/glancenative/presentation/HudPlacementEditor.kt	220	Bajar ${selected.title}
+com/glancenative/presentation/HudPlacementEditor.kt	221	Mover ${selected.title} a la derecha
+com/glancenative/presentation/HudPlacementEditor.kt	223	Cada toque de flecha mueve $step píxeles de las G2 (el HUD mide ${HudPlacement.W} × ${HudPlacement.H}).
+com/glancenative/presentation/HudPlacementEditor.kt	226	Guías
+com/glancenative/presentation/HudPlacementEditor.kt	227	Ajustar a guías
+com/glancenative/presentation/HudPlacementEditor.kt	228	Vista Ampliada
+com/glancenative/presentation/HudPlacementEditor.kt	228	Vista Compacta
+com/glancenative/presentation/HudPlacementEditor.kt	229	Tarjeta fijada
+com/glancenative/presentation/HudPlacementEditor.kt	232	Centrar en horizontal
+com/glancenative/presentation/HudPlacementEditor.kt	233	Restablecer posición
+com/glancenative/presentation/HudPlacementEditor.kt	238	Ancho
+com/glancenative/presentation/HudPlacementEditor.kt	239	Alto
+com/glancenative/presentation/HudPlacementEditor.kt	241	Brillo del texto
+com/glancenative/presentation/HudPlacementEditor.kt	242	Mostrar rótulo contextual
+com/glancenative/presentation/HudPlacementEditor.kt	245	Tamaño
+com/glancenative/presentation/HudPlacementEditor.kt	246	Gafas, anillo y móvil se mueven juntos. Solo se muestran las lecturas disponibles; si una no existe, no se inventa.
+com/glancenative/presentation/HudPlacementEditor.kt	248	El título muestra el nombre de la aplicación o el encabezado del aviso, y los avisos prioritarios. Si lo estrechas, se abrevia.
+com/glancenative/presentation/HudPlacementEditor.kt	250	El reloj sigue actualizándose una vez por minuto, esté donde esté.
+com/glancenative/presentation/HudPlacementEditor.kt	258	Mover ${elementName(culprit)} a la posición legible más cercana
+com/glancenative/presentation/HudPlacementEditor.kt	262	Deshacer
+com/glancenative/presentation/HudPlacementEditor.kt	263	Rehacer
+com/glancenative/presentation/HudPlacementEditor.kt	264	Restablecer distribución predeterminada
+com/glancenative/presentation/HudPlacementEditor.kt	279	Ajustar
+com/glancenative/rules/FilterRules.kt	31	Contiene el texto
+com/glancenative/rules/FilterRules.kt	31	Coincidencia exacta
+com/glancenative/rules/FilterRules.kt	31	Contiene alguna
+com/glancenative/rules/FilterRules.kt	31	Contiene todas
+com/glancenative/rules/FilterRules.kt	36	Autobús
+com/glancenative/rules/FilterRules.kt	36	Tren
+com/glancenative/rules/FilterRules.kt	36	Metro
+com/glancenative/rules/FilterRules.kt	36	Tranvía
+com/glancenative/rules/FilterRules.kt	48	Notificaciones
+com/glancenative/rules/FilterRules.kt	48	Transporte
+com/glancenative/rules/FilterRules.kt	48	Descanso
+com/glancenative/rules/FilterRules.kt	49	Mensajes
+com/glancenative/rules/FilterRules.kt	49	Llamadas
+com/glancenative/rules/FilterRules.kt	55	exactly one target
+com/glancenative/rules/FilterRules.kt	217	Esta aplicación no está autorizada: GlanceNative no lee sus avisos.
+com/glancenative/rules/FilterRules.kt	218	Con «Solo aviso», GlanceNative no lee el texto: ninguna regla puede actuar.
+com/glancenative/rules/FilterRules.kt	219	Con «Solo título», GlanceNative no clasifica el texto: ninguna regla puede actuar. Hace falta «Título y texto» o superior.
+com/glancenative/rules/FilterRules.kt	223	Ninguna regla activa cubre esta aplicación y no tiene filtros elegidos: con «Título y texto» no se clasifica.
+com/glancenative/rules/FilterRules.kt	239	Nueva
+com/glancenative/rules/FilterRules.kt	239	En observación
+com/glancenative/rules/FilterRules.kt	239	Validada
+com/glancenative/rules/FilterRules.kt	239	Necesita ajustes
+com/glancenative/rules/FilterRules.kt	239	Desactivada
+com/glancenative/rules/FilterRules.kt	240	Incompatible: su filtro ya no existe
+com/glancenative/rules/FilterRules.kt	292	GN-FILTERS-1
+com/glancenative/rules/FilterRules.kt	293	GN-RULE-STATS-1
+com/glancenative/rules/FilterRules.kt	294	UTF-8
+com/glancenative/rules/FilterRules.kt	295	UTF-8
+com/glancenative/rules/FilterRules.kt	323	unknown line
+com/glancenative/rules/FilterRulesScreen.kt	52	Desactivada
+com/glancenative/rules/FilterRulesScreen.kt	52	Solo aviso
+com/glancenative/rules/FilterRulesScreen.kt	52	Solo título
+com/glancenative/rules/FilterRulesScreen.kt	52	Título y texto
+com/glancenative/rules/FilterRulesScreen.kt	52	Campos estándar
+com/glancenative/rules/FilterRulesScreen.kt	56	Aviso
+com/glancenative/rules/FilterRulesScreen.kt	56	Parada
+com/glancenative/rules/FilterRulesScreen.kt	56	Pesa
+com/glancenative/rules/FilterRulesScreen.kt	56	Teléfono
+com/glancenative/rules/FilterRulesScreen.kt	56	Mensaje
+com/glancenative/rules/FilterRulesScreen.kt	56	Reloj
+com/glancenative/rules/FilterRulesScreen.kt	57	Música
+com/glancenative/rules/FilterRulesScreen.kt	57	Banco
+com/glancenative/rules/FilterRulesScreen.kt	57	Calendario
+com/glancenative/rules/FilterRulesScreen.kt	57	Tareas
+com/glancenative/rules/FilterRulesScreen.kt	57	Autobús
+com/glancenative/rules/FilterRulesScreen.kt	57	Coche
+com/glancenative/rules/FilterRulesScreen.kt	58	Casa
+com/glancenative/rules/FilterRulesScreen.kt	58	Paquete
+com/glancenative/rules/FilterRulesScreen.kt	58	Tiempo
+com/glancenative/rules/FilterRulesScreen.kt	58	Descarga
+com/glancenative/rules/FilterRulesScreen.kt	58	Transferencia
+com/glancenative/rules/FilterRulesScreen.kt	59	Escudo
+com/glancenative/rules/FilterRulesScreen.kt	59	Correo
+com/glancenative/rules/FilterRulesScreen.kt	59	Deporte
+com/glancenative/rules/FilterRulesScreen.kt	63	Con línea o parada escritas en el aviso usa la plantilla Transporte; si no, la tarjeta con el icono del vehículo.
+com/glancenative/rules/FilterRulesScreen.kt	64	Con una maniobra reconocible usa la plantilla Navegación; si no, la tarjeta con su icono.
+com/glancenative/rules/FilterRulesScreen.kt	65	Con ejercicio o serie en el aviso usa la plantilla Entrenamiento; si no, la tarjeta con su icono.
+com/glancenative/rules/FilterRulesScreen.kt	66	Muestra la cuenta atrás solo si el aviso la publica.
+com/glancenative/rules/FilterRulesScreen.kt	67	Plantilla propia con el texto autorizado.
+com/glancenative/rules/FilterRulesScreen.kt	68	Envía el aviso a Notificaciones aunque otro filtro general coincida.
+com/glancenative/rules/FilterRulesScreen.kt	69	Tarjeta con su icono y el texto autorizado.
+com/glancenative/rules/FilterRulesScreen.kt	72	Filtro eliminado
+com/glancenative/rules/FilterRulesScreen.kt	76	Contiene
+com/glancenative/rules/FilterRulesScreen.kt	76	Es exactamente
+com/glancenative/rules/FilterRulesScreen.kt	76	Contiene alguna de
+com/glancenative/rules/FilterRulesScreen.kt	76	Contiene todas
+com/glancenative/rules/FilterRulesScreen.kt	78	todas las apps permitidas
+com/glancenative/rules/FilterRulesScreen.kt	114	No se pudo guardar. Revisa los datos e inténtalo de nuevo.
+com/glancenative/rules/FilterRulesScreen.kt	124	Reglas de filtros
+com/glancenative/rules/FilterRulesScreen.kt	125	Corregir una clasificación
+com/glancenative/rules/FilterRulesScreen.kt	125	Nueva regla
+com/glancenative/rules/FilterRulesScreen.kt	125	Editar regla
+com/glancenative/rules/FilterRulesScreen.kt	126	Nuevo filtro
+com/glancenative/rules/FilterRulesScreen.kt	126	Editar filtro
+com/glancenative/rules/FilterRulesScreen.kt	127	Probar regla
+com/glancenative/rules/FilterRulesScreen.kt	130	Atrás
+com/glancenative/rules/FilterRulesScreen.kt	130	Cerrar
+com/glancenative/rules/FilterRulesScreen.kt	134	Cargando reglas…
+com/glancenative/rules/FilterRulesScreen.kt	135	No se pudieron leer las reglas guardadas. No se ha borrado nada; las reglas quedan 
+com/glancenative/rules/FilterRulesScreen.kt	136	desactivadas hasta resolverlo (por ejemplo, actualizando la aplicación).
+com/glancenative/rules/FilterRulesScreen.kt	160	Las reglas solo leen el texto de las aplicaciones con «Título y texto» o superior. Funcionan en el teléfono, sin 
+com/glancenative/rules/FilterRulesScreen.kt	161	Internet, y nunca añaden datos: eligen el filtro y la plantilla, y se muestra lo que el aviso ya dice.
+com/glancenative/rules/FilterRulesScreen.kt	164	Probar regla
+com/glancenative/rules/FilterRulesScreen.kt	165	Corregir clasificación
+com/glancenative/rules/FilterRulesScreen.kt	167	Filtros integrados
+com/glancenative/rules/FilterRulesScreen.kt	171	Mostrar menos filtros integrados
+com/glancenative/rules/FilterRulesScreen.kt	171	Más filtros integrados
+com/glancenative/rules/FilterRulesScreen.kt	172	Mis filtros
+com/glancenative/rules/FilterRulesScreen.kt	173	Aún no has creado filtros. Un filtro propio agrupa avisos con tu nombre e icono; 
+com/glancenative/rules/FilterRulesScreen.kt	174	en las G2 usa la plantilla Notificaciones (Original → General).
+com/glancenative/rules/FilterRulesScreen.kt	179	1 regla
+com/glancenative/rules/FilterRulesScreen.kt	180	sin reglas aún
+com/glancenative/rules/FilterRulesScreen.kt	180	todas las apps permitidas
+com/glancenative/rules/FilterRulesScreen.kt	182	 · desactivado
+com/glancenative/rules/FilterRulesScreen.kt	184	Filtro ${filter.name} activado
+com/glancenative/rules/FilterRulesScreen.kt	186	Filtro activado
+com/glancenative/rules/FilterRulesScreen.kt	186	Filtro desactivado
+com/glancenative/rules/FilterRulesScreen.kt	191	Crear filtro personalizado
+com/glancenative/rules/FilterRulesScreen.kt	194	Reglas pendientes de revisión
+com/glancenative/rules/FilterRulesScreen.kt	195	Su filtro ya no existe. Se conservan desactivadas: asígnalas a otro filtro o elimínalas.
+com/glancenative/rules/FilterRulesScreen.kt	198	Límites: ${FilterLibrary.MAX_RULES} reglas, ${FilterLibrary.MAX_FILTERS} filtros propios, ${FilterLibrary.MAX_TERMS} 
+com/glancenative/rules/FilterRulesScreen.kt	199	expresiones por regla y ${FilterLibrary.MAX_TERM} caracteres por expresión. Usadas: ${library.rules.size} reglas.
+com/glancenative/rules/FilterRulesScreen.kt	206	Reconocimiento integrado
+com/glancenative/rules/FilterRulesScreen.kt	207	Reconocimiento integrado + ${if (count == 1) "1 regla tuya" else "$count reglas tuyas"}
+com/glancenative/rules/FilterRulesScreen.kt	214	El reconocimiento integrado no se modifica. Tus reglas lo amplían para avisos que hoy no reconoce.
+com/glancenative/rules/FilterRulesScreen.kt	217	Tipos
+com/glancenative/rules/FilterRulesScreen.kt	218	Autobús, Tren, Metro y Tranvía ya se distinguen cuando el aviso lo dice. En una regla puedes indicar el tipo si el aviso no lo dice.
+com/glancenative/rules/FilterRulesScreen.kt	221	Mis reglas
+com/glancenative/rules/FilterRulesScreen.kt	223	Sin reglas propias.
+com/glancenative/rules/FilterRulesScreen.kt	226	Añadir regla
+com/glancenative/rules/FilterRulesScreen.kt	233	Editar la regla
+com/glancenative/rules/FilterRulesScreen.kt	244	1 coincidencia
+com/glancenative/rules/FilterRulesScreen.kt	255	¿Te ha funcionado esta regla?
+com/glancenative/rules/FilterRulesScreen.kt	259	Sí, funciona
+com/glancenative/rules/FilterRulesScreen.kt	260	Necesita ajustes
+com/glancenative/rules/FilterRulesScreen.kt	262	Más tarde
+com/glancenative/rules/FilterRulesScreen.kt	286	Esta regla ya no existe.
+com/glancenative/rules/FilterRulesScreen.kt	309	Escribe la palabra o expresión que debe aparecer en el aviso.
+com/glancenative/rules/FilterRulesScreen.kt	310	Una regla admite hasta ${FilterLibrary.MAX_TERMS} expresiones.
+com/glancenative/rules/FilterRulesScreen.kt	311	Cada expresión admite hasta ${FilterLibrary.MAX_TERM} caracteres.
+com/glancenative/rules/FilterRulesScreen.kt	312	Una expresión no puede estar vacía.
+com/glancenative/rules/FilterRulesScreen.kt	313	El nombre admite hasta 40 caracteres.
+com/glancenative/rules/FilterRulesScreen.kt	314	Elige el filtro de destino.
+com/glancenative/rules/FilterRulesScreen.kt	315	Elige al menos una aplicación o usa «Todas las permitidas».
+com/glancenative/rules/FilterRulesScreen.kt	318	Si un aviso aparece con un filtro equivocado, crea aquí la regla que lo corrige: 
+com/glancenative/rules/FilterRulesScreen.kt	319	elige la aplicación, el filtro correcto y escribe una expresión que aparezca en ese aviso. GlanceNative no copia avisos: 
+com/glancenative/rules/FilterRulesScreen.kt	320	la expresión la escribes tú y no se activa nada hasta que pulses Guardar.
+com/glancenative/rules/FilterRulesScreen.kt	326	Restablecer valoración
+com/glancenative/rules/FilterRulesScreen.kt	329	Filtro de destino
+com/glancenative/rules/FilterRulesScreen.kt	329	Elegir
+com/glancenative/rules/FilterRulesScreen.kt	331	Tipo de vehículo
+com/glancenative/rules/FilterRulesScreen.kt	332	Se usa cuando el aviso trae línea o parada pero no dice el vehículo. No se inventan línea, parada ni horarios.
+com/glancenative/rules/FilterRulesScreen.kt	335	Sin indicar
+com/glancenative/rules/FilterRulesScreen.kt	337	Cómo coincide
+com/glancenative/rules/FilterRulesScreen.kt	338	Contiene
+com/glancenative/rules/FilterRulesScreen.kt	338	Exacta
+com/glancenative/rules/FilterRulesScreen.kt	338	Alguna
+com/glancenative/rules/FilterRulesScreen.kt	338	Todas
+com/glancenative/rules/FilterRulesScreen.kt	340	El título o el texto contienen la expresión.
+com/glancenative/rules/FilterRulesScreen.kt	341	Una línea del aviso es exactamente la expresión.
+com/glancenative/rules/FilterRulesScreen.kt	342	Contiene al menos una de las expresiones (una por línea).
+com/glancenative/rules/FilterRulesScreen.kt	343	Contiene todas las expresiones (una por línea). Reduce falsos positivos.
+com/glancenative/rules/FilterRulesScreen.kt	344	 No distingue mayúsculas, tildes ni espacios repetidos.
+com/glancenative/rules/FilterRulesScreen.kt	345	Expresión
+com/glancenative/rules/FilterRulesScreen.kt	345	Expresiones, una por línea
+com/glancenative/rules/FilterRulesScreen.kt	347	Nombre (opcional)
+com/glancenative/rules/FilterRulesScreen.kt	348	Aplicaciones
+com/glancenative/rules/FilterRulesScreen.kt	349	Todas las permitidas
+com/glancenative/rules/FilterRulesScreen.kt	349	Solo seleccionadas
+com/glancenative/rules/FilterRulesScreen.kt	351	Aún no hay aplicaciones autorizadas. Añádelas en Aplicaciones.
+com/glancenative/rules/FilterRulesScreen.kt	360	 · su privacidad no deja leer el texto: la regla no actuará
+com/glancenative/rules/FilterRulesScreen.kt	366	Se aplica a cualquier app cuya privacidad permita leer el texto. Si la app tiene filtros elegidos, solo actúa con ellos.
+com/glancenative/rules/FilterRulesScreen.kt	368	Regla activada
+com/glancenative/rules/FilterRulesScreen.kt	378	Probar regla
+com/glancenative/rules/FilterRulesScreen.kt	380	Eliminar
+com/glancenative/rules/FilterRulesScreen.kt	384	Regla guardada y activa
+com/glancenative/rules/FilterRulesScreen.kt	384	Regla actualizada
+com/glancenative/rules/FilterRulesScreen.kt	387	Guardar
+com/glancenative/rules/FilterRulesScreen.kt	394	¿Eliminar la regla?
+com/glancenative/rules/FilterRulesScreen.kt	394	Se borran la regla y sus estadísticas. El filtro no cambia.
+com/glancenative/rules/FilterRulesScreen.kt	396	Regla eliminada
+com/glancenative/rules/FilterRulesScreen.kt	396	Eliminar
+com/glancenative/rules/FilterRulesScreen.kt	397	Cancelar
+com/glancenative/rules/FilterRulesScreen.kt	402	Cancelar
+com/glancenative/rules/FilterRulesScreen.kt	403	Filtro de destino
+com/glancenative/rules/FilterRulesScreen.kt	405	Filtros integrados
+com/glancenative/rules/FilterRulesScreen.kt	409	Mis filtros
+com/glancenative/rules/FilterRulesScreen.kt	430	Escribe un ejemplo. No se guarda ni sale del teléfono, y no se copian avisos reales.
+com/glancenative/rules/FilterRulesScreen.kt	432	Título de ejemplo
+com/glancenative/rules/FilterRulesScreen.kt	433	Texto de ejemplo
+com/glancenative/rules/FilterRulesScreen.kt	434	Aplicación de prueba
+com/glancenative/rules/FilterRulesScreen.kt	434	Ninguna
+com/glancenative/rules/FilterRulesScreen.kt	435	Sin aplicación se supone que su privacidad deja leer el texto. Elige una para comprobar su nivel y sus filtros.
+com/glancenative/rules/FilterRulesScreen.kt	444	Cancelar
+com/glancenative/rules/FilterRulesScreen.kt	445	Aplicación de prueba
+com/glancenative/rules/FilterRulesScreen.kt	447	Ninguna
+com/glancenative/rules/FilterRulesScreen.kt	463	No coincide ninguna regla.
+com/glancenative/rules/FilterRulesScreen.kt	464	Coincide: «${applied!!.rule.name.ifEmpty { applied.rule.terms.first() }}».
+com/glancenative/rules/FilterRulesScreen.kt	465	Tu regla coincide, pero no decide el filtro de este ejemplo.
+com/glancenative/rules/FilterRulesScreen.kt	466	Tu regla no coincide con este ejemplo.
+com/glancenative/rules/FilterRulesScreen.kt	467	Coinciden reglas, pero decide el reconocimiento integrado.
+com/glancenative/rules/FilterRulesScreen.kt	470	Filtro personalizado
+com/glancenative/rules/FilterRulesScreen.kt	473	Filtro aplicado: $filterName
+com/glancenative/rules/FilterRulesScreen.kt	473	 (por una regla)
+com/glancenative/rules/FilterRulesScreen.kt	473	 (reconocimiento integrado)
+com/glancenative/rules/FilterRulesScreen.kt	474	El reconocimiento integrado es más fiable aquí y tiene prioridad 
+com/glancenative/rules/FilterRulesScreen.kt	475	sobre las reglas para todas las apps. Limita la regla a una aplicación para que tenga prioridad.
+com/glancenative/rules/FilterRulesScreen.kt	478	Conflicto: también coinciden 
+com/glancenative/rules/FilterRulesScreen.kt	479	. Gana la regla limitada a la app, luego la más específica (exacta, todas, contiene) y la más antigua.
+com/glancenative/rules/FilterRulesScreen.kt	483	En las G2: 
+com/glancenative/rules/FilterRulesScreen.kt	483	tarjeta con icono, título y texto autorizados (Notificaciones → General)
+com/glancenative/rules/FilterRulesScreen.kt	485	Datos encontrados en el texto: 
+com/glancenative/rules/FilterRulesScreen.kt	487	Sin datos adicionales: no se inventa línea, parada, hora ni cifra.
+com/glancenative/rules/FilterRulesScreen.kt	498	Este filtro ya no existe.
+com/glancenative/rules/FilterRulesScreen.kt	506	Nombre
+com/glancenative/rules/FilterRulesScreen.kt	507	Por ejemplo, «Mis paquetes». Hasta 40 caracteres, sin repetir.
+com/glancenative/rules/FilterRulesScreen.kt	508	Icono
+com/glancenative/rules/FilterRulesScreen.kt	521	Editar el dibujo del icono (pixel-art)
+com/glancenative/rules/FilterRulesScreen.kt	522	El dibujo se edita en Personalización del HUD → Notificaciones y se aplica en las G2 a los avisos de Notificaciones con este icono. 
+com/glancenative/rules/FilterRulesScreen.kt	523	«Restaurar» allí vuelve al dibujo original.
+com/glancenative/rules/FilterRulesScreen.kt	524	Plantilla en las G2
+com/glancenative/rules/FilterRulesScreen.kt	525	Notificaciones · Original → hereda General. Si creas una plantilla propia de Notificaciones, este filtro la usa. 
+com/glancenative/rules/FilterRulesScreen.kt	526	Las G2 no admiten categorías nuevas: los filtros propios comparten la plantilla de Notificaciones.
+com/glancenative/rules/FilterRulesScreen.kt	528	Filtro activado
+com/glancenative/rules/FilterRulesScreen.kt	530	Reglas
+com/glancenative/rules/FilterRulesScreen.kt	532	Sin reglas, el filtro no reconoce ningún aviso. Añade una.
+com/glancenative/rules/FilterRulesScreen.kt	535	Añadir regla
+com/glancenative/rules/FilterRulesScreen.kt	538	Eliminar
+com/glancenative/rules/FilterRulesScreen.kt	543	Filtro creado. Añádele reglas.
+com/glancenative/rules/FilterRulesScreen.kt	543	Filtro guardado
+com/glancenative/rules/FilterRulesScreen.kt	546	Guardar
+com/glancenative/rules/FilterRulesScreen.kt	552	Copia de ${existing.name}
+com/glancenative/rules/FilterRulesScreen.kt	554	Filtro duplicado con sus reglas
+com/glancenative/rules/FilterRulesScreen.kt	556	Duplicar filtro
+com/glancenative/rules/FilterRulesScreen.kt	559	¿Eliminar «${existing.name}»?
+com/glancenative/rules/FilterRulesScreen.kt	560	Sus reglas no se borran: quedan pendientes de revisión para asignarlas a otro filtro o eliminarlas.
+com/glancenative/rules/FilterRulesScreen.kt	562	Filtro eliminado
+com/glancenative/rules/FilterRulesScreen.kt	562	Eliminar
+com/glancenative/rules/FilterRulesScreen.kt	563	Cancelar
+com/glancenative/rules/FilterRulesScreen.kt	568	Abrir $title
+com/glancenative/SettingsModel.kt	14	Seguir configuración del sistema
+com/glancenative/SettingsModel.kt	15	Claro
+com/glancenative/SettingsModel.kt	16	Oscuro
+com/glancenative/SettingsScreens.kt	74	Language
+com/glancenative/SettingsScreens.kt	75	M11.99,2C6.47,2 2,6.48 2,12s4.47,10 9.99,10C17.52,22 22,17.52 22,12S17.52,2 11.99,2zM18.92,8h-2.95c-0.32,-1.25 -0.78,-2.45 -1.38,-3.56 
+com/glancenative/SettingsScreens.kt	76	1.84,0.63 3.37,1.91 4.33,3.56zM12,4.04c0.83,1.2 1.48,2.53 1.91,3.96h-3.82c0.43,-1.43 1.08,-2.76 1.91,-3.96zM4.26,14C4.1,13.36 4,12.69 4,12
+com/glancenative/SettingsScreens.kt	77	s0.1,-1.36 0.26,-2h3.38c-0.08,0.66 -0.14,1.32 -0.14,2 0,0.68 0.06,1.34 0.14,2L4.26,14zM5.08,16h2.95c0.32,1.25 0.78,2.45 1.38,3.56 
+com/glancenative/SettingsScreens.kt	78	-1.84,-0.63 -3.37,-1.9 -4.33,-3.56zM8.03,8L5.08,8c0.96,-1.66 2.49,-2.93 4.33,-3.56C8.81,5.55 8.35,6.75 8.03,8zM12,19.96c-0.83,-1.2 
+com/glancenative/SettingsScreens.kt	79	-1.48,-2.53 -1.91,-3.96h3.82c-0.43,1.43 -1.08,2.76 -1.91,3.96zM14.34,14L9.66,14c-0.09,-0.66 -0.16,-1.32 -0.16,-2 0,-0.68 0.07,-1.35 
+com/glancenative/SettingsScreens.kt	80	0.16,-2h4.68c0.09,0.65 0.16,1.32 0.16,2 0,0.68 -0.07,1.34 -0.16,2zM14.59,19.56c0.6,-1.11 1.06,-2.31 1.38,-3.56h2.95c-0.96,1.65 -2.49,2.93 
+com/glancenative/SettingsScreens.kt	81	-4.33,3.56zM16.36,14c0.08,-0.66 0.14,-1.32 0.14,-2 0,-0.68 -0.06,-1.34 -0.14,-2h3.38c0.16,0.64 0.26,1.31 0.26,2s-0.1,1.36 -0.26,2h-3.38z
+com/glancenative/SettingsScreens.kt	141	Tema de la aplicación
+com/glancenative/SettingsScreens.kt	152	El verde de GlanceNative se mantiene en ambos temas.
+com/glancenative/SettingsScreens.kt	155	HUD y reglas de filtros
+com/glancenative/SettingsScreens.kt	156	Personalización del HUD (distribución, plantillas e iconos pixel-art) y Reglas de filtros (tus reglas y filtros propios). Es el mismo acceso del botón de lápiz de Sesión.
+com/glancenative/SettingsScreens.kt	159	  Abrir personalización
+com/glancenative/SettingsScreens.kt	163	Detalle y movimiento en las G2
+com/glancenative/SettingsScreens.kt	164	Detalle (Compacta, Ampliada o Automática) y «Reducir movimiento» los guarda el plugin de GlanceNative en 
+com/glancenative/SettingsScreens.kt	165	Even App. Cámbialos en la página del plugin: así se respetan tal como los elegiste.
+com/glancenative/SettingsScreens.kt	170	Indicadores de batería
+com/glancenative/SettingsScreens.kt	172	La batería de las G2 y la del anillo R1 la muestra el plugin cuando Even App la ofrece.
+com/glancenative/SettingsScreens.kt	181	Mostrar batería del móvil
+com/glancenative/SettingsScreens.kt	182	Se envía a las G2 junto con los avisos autorizados.
+com/glancenative/SettingsScreens.kt	191	Even G2
+com/glancenative/SettingsScreens.kt	192	Conexión habitual activa
+com/glancenative/SettingsScreens.kt	192	Esperando a Even App
+com/glancenative/SettingsScreens.kt	192	Conexión habitual apagada
+com/glancenative/SettingsScreens.kt	194	Vínculo guardado en este móvil
+com/glancenative/SettingsScreens.kt	194	Sin vínculo
+com/glancenative/SettingsScreens.kt	195	La conexión diaria se activa y se detiene desde Sesión.
+com/glancenative/SettingsScreens.kt	202	Niveles de cada aplicación
+com/glancenative/SettingsScreens.kt	203	Ninguna app está autorizada por defecto. Cada una tiene su nivel, que eliges en Aplicaciones:
+com/glancenative/SettingsScreens.kt	205	No se lee: el aviso se descarta antes de leer su contenido.
+com/glancenative/SettingsScreens.kt	206	Solo que hay un aviso y de qué app.
+com/glancenative/SettingsScreens.kt	207	Además, el título.
+com/glancenative/SettingsScreens.kt	208	Título y texto.
+com/glancenative/SettingsScreens.kt	209	Los campos estándar del aviso (texto ampliado, líneas, resumen) y, si activas «Lectura ampliada» para esa app, el texto público que muestra en pantalla.
+com/glancenative/SettingsScreens.kt	215	Gestionar aplicaciones
+com/glancenative/SettingsScreens.kt	218	Procesamiento local
+com/glancenative/SettingsScreens.kt	219	Los avisos se procesan en este teléfono y solo viven en memoria. La app no se conecta a Internet: entrega el 
+com/glancenative/SettingsScreens.kt	220	contenido autorizado al plugin de Even App por un canal local firmado. La política de privacidad se publicará 
+com/glancenative/SettingsScreens.kt	221	con la versión pública.
+com/glancenative/SettingsScreens.kt	222	Proteger contenido de pantalla
+com/glancenative/SettingsScreens.kt	223	Puede bloquear capturas, grabaciones y compartición de esta app.
+com/glancenative/SetupGuide.kt	24	Qué necesitas
+com/glancenative/SetupGuide.kt	24	Necesitas gafas Even G2 vinculadas en Even App, y el plugin «GlanceNative for Even G2» instalado en Even App 
+com/glancenative/SetupGuide.kt	25	(Even Hub). GlanceNative en el teléfono y el plugin en Even App trabajan juntos.
+com/glancenative/SetupGuide.kt	26	Permite leer notificaciones
+com/glancenative/SetupGuide.kt	26	Android solo deja leer avisos a una app que tú activas en sus ajustes. GlanceNative 
+com/glancenative/SetupGuide.kt	27	solo leerá las apps que elijas después, con el nivel de privacidad que decidas.
+com/glancenative/SetupGuide.kt	27	Abrir acceso de Android
+com/glancenative/SetupGuide.kt	28	Elige qué apps llegan a las gafas
+com/glancenative/SetupGuide.kt	28	Ninguna está autorizada por defecto. Añade una, elige su nivel (L1–L4) y 
+com/glancenative/SetupGuide.kt	29	activa «Mostrar en las G2».
+com/glancenative/SetupGuide.kt	29	Ir a Aplicaciones
+com/glancenative/SetupGuide.kt	30	Vincula el plugin
+com/glancenative/SetupGuide.kt	30	En Sesión crea el vínculo privado, cópialo y pégalo una vez en el plugin de Even App.
+com/glancenative/SetupGuide.kt	30	Ir a Sesión
+com/glancenative/SetupGuide.kt	31	Activa la conexión
+com/glancenative/SetupGuide.kt	31	En Sesión autoriza y activa la conexión habitual. Después abre el plugin en Even App.
+com/glancenative/SetupGuide.kt	31	Ir a Sesión
+com/glancenative/SetupGuide.kt	32	Recibe tu primer aviso
+com/glancenative/SetupGuide.kt	32	Cuando Inicio diga «Even App está recibiendo», un aviso de una app autorizada 
+com/glancenative/SetupGuide.kt	33	aparecerá en las G2. Si no llega, revisa «Solución de problemas» en Ajustes → Diagnóstico.
+com/glancenative/SetupGuide.kt	79	Primeros pasos
+com/glancenative/SetupGuide.kt	89	 · hecho
+com/glancenative/SetupGuide.kt	97	Ocultar guía
+com/glancenative/SetupGuide.kt	105	Solución de problemas
+com/glancenative/SetupGuide.kt	110	Mostrar la guía de primeros pasos en Inicio
+com/glancenative/SetupGuide.kt	115	Even App está cerrada
+com/glancenative/SetupGuide.kt	115	La conexión se queda «Esperando a Even App». Abre Even App y el plugin GlanceNative; se conecta solo.
+com/glancenative/SetupGuide.kt	116	El plugin no está instalado
+com/glancenative/SetupGuide.kt	116	Instala «GlanceNative for Even G2» en Even App y pega en él el código de vínculo de Sesión.
+com/glancenative/SetupGuide.kt	117	Las gafas están desconectadas
+com/glancenative/SetupGuide.kt	117	GlanceNative sigue preparado en el teléfono. Reconecta las G2 en Even App; los avisos nuevos volverán a mostrarse.
+com/glancenative/SetupGuide.kt	118	Android retiró el acceso a notificaciones
+com/glancenative/SetupGuide.kt	118	Inicio muestra «Acceso de Android desactivado». Pulsa «Abrir acceso de Android» y actívalo de nuevo; el contenido anterior ya se borró.
+com/glancenative/SetupGuide.kt	119	Even App cambió de puerto
+com/glancenative/SetupGuide.kt	119	Con «Reconectar si Even App cambia de puerto» (activada por defecto, en Ajustes → Dispositivos y conexión) se recupera sola. Si la desactivaste, el canal rechaza el puerto nuevo: actívala, o desvincula y vuelve a vincular.
+com/glancenative/SetupGuide.kt	120	El vínculo no es válido
+com/glancenative/SetupGuide.kt	120	El plugin lo indica al conectar. En Sesión puedes copiar de nuevo el código, o desvincular y crear uno nuevo; después pégalo en el plugin.
+com/glancenative/SetupGuide.kt	121	Reiniciaste el teléfono
+com/glancenative/SetupGuide.kt	121	Android vuelve a conectar el servicio de avisos al arrancar. Abre Even App y el plugin; si Sesión muestra la conexión apagada, actívala.
+com/glancenative/SetupGuide.kt	122	Un aviso aparece en el filtro equivocado
+com/glancenative/SetupGuide.kt	122	Personalización (lápiz) → Reglas de filtros → «Corregir clasificación» o «Probar regla».
+com/glancenative/VisualSystem.kt	308	Expandido
+com/glancenative/VisualSystem.kt	308	Contraído
+com/glancenative/VisualSystem.kt	373	Simulación · datos de prueba
+com/glancenative/VisualSystem.kt	373	Simulación · aviso real autorizado
+com/glancenative/VisualSystem.kt	375	Compacta
+com/glancenative/VisualSystem.kt	375	Ampliada
+com/glancenative/VisualSystem.kt	394	1 aviso / Detalle
+com/glancenative/VisualSystem.kt	394	1 aviso / Compacta
+com/glancenative/VisualSystem.kt	398	Composición orientativa. La tipografía y el paso de página se comprueban en las G2.

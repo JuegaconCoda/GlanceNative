@@ -4,6 +4,12 @@
 
 Versions up to 0.9.1 were development candidates and were never published. 0.9.2 is the first public Beta.
 
+## Unreleased · 0.9.4 (63) · the whole app in English (internal candidate)
+
+- **Every screen of the Android app is now translated.** With *Ajustes → Idioma → English* (or a phone in any language other than Spanish), the whole app is in English; with Spanish, nothing changes. The glasses plugin is still in Spanish and follows in a later version.
+- New templates and icon variants get their default name ("My design · …") in the app's language; names you already saved stay as they are.
+- No new permission, no new network access, no change to the plugin or to the local protocol.
+
 ## Unreleased · 0.9.3 (62) · plugin 0.1.19 · languages (internal candidate)
 
 - **Language setting.** *Ajustes → Idioma* offers System, Español and English. With System, a phone in any language other than Spanish or English uses English. Settings, its sections and About are translated; the other screens are still in Spanish, and the setting says so.

@@ -121,12 +121,16 @@ class PictureImportTest {
     }
 
     @Test fun everyErrorHasItsOwnTextAndTheNumbersMatchTheLimits() {
-        assertEquals(PictureError.entries.size, PictureError.entries.map { it.text }.toSet().size)
-        assertTrue(PictureError.entries.all { it.text.length > 30 && it.text.endsWith(".") })
-        assertTrue("${limits.sourceBytes / mega} MB" in PictureError.TOO_MANY_BYTES.text)
-        assertTrue("${limits.sourcePixels / 1_000_000} megapíxeles" in PictureError.TOO_MANY_PIXELS.text)
-        assertTrue("${limits.storedBytes / mega} MB" in PictureError.ANIMATION.text)
-        assertTrue("${limits.storedSide} × ${limits.storedSide}" in PictureError.ANIMATION.text)
+        // 19E.2: the texts are resources; both languages must state the real limits.
+        for (text in listOf(TestStrings::es, TestStrings::en)) {
+            val all = PictureError.entries.map { text(it.text, emptyArray()) }
+            assertEquals(PictureError.entries.size, all.toSet().size)
+            assertTrue(all.all { it.length > 30 && it.endsWith(".") })
+            assertTrue("${limits.sourceBytes / mega} MB" in text(PictureError.TOO_MANY_BYTES.text, emptyArray()))
+            assertTrue("${limits.sourcePixels / 1_000_000} meg" in text(PictureError.TOO_MANY_PIXELS.text, emptyArray()))
+            assertTrue("${limits.storedBytes / mega} MB" in text(PictureError.ANIMATION.text, emptyArray()))
+            assertTrue("${limits.storedSide} × ${limits.storedSide}" in text(PictureError.ANIMATION.text, emptyArray()))
+        }
     }
 
     /** Case M: the pictures belong to the phone. Only their own files and the two screens know them; the channel does not. */

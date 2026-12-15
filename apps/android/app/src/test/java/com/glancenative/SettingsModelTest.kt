@@ -32,7 +32,7 @@ class SettingsModelTest {
         assertEquals(ThemeMode.SYSTEM, ThemeMode.parse(null))
         assertEquals(ThemeMode.SYSTEM, ThemeMode.parse("purple"))
         for (mode in ThemeMode.entries) assertEquals(mode, ThemeMode.parse(mode.storage))
-        assertEquals(listOf("Seguir configuración del sistema", "Claro", "Oscuro"), ThemeMode.entries.map { it.label })
+        assertEquals(listOf(R.string.theme_system, R.string.theme_light, R.string.theme_dark), ThemeMode.entries.map { it.label })
     }
 
     @Test fun externalLinksAreExactAndNeverCrashWithoutABrowser() {

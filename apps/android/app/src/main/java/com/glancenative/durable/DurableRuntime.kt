@@ -1,5 +1,6 @@
 package com.glancenative.durable
 
+import com.glancenative.R
 import com.glancenative.rules.UserFilters
 import android.app.NotificationManager
 import android.content.ClipData
@@ -26,12 +27,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import java.lang.ref.WeakReference
 import com.glancenative.advanced.*
 import com.glancenative.BuildConfig
+import androidx.annotation.StringRes
 
 internal data class DurableUiState(
     val paired: Boolean = false, val observeWanted: Boolean = false, val transmitWanted: Boolean = false,
     val observing: Boolean = false, val transmitting: Boolean = false, val events: Long = 0,
     val acknowledged: Long = 0, val responses: Int = 0, val displaced: Long = 0,
-    val message: String = "Conexión habitual apagada", val storageError: Boolean = false,
+    @StringRes val message: Int = R.string.daily_off, val storageError: Boolean = false,
     val localPortChangeEligible: Boolean = false, val allowLocalPortChanges: Boolean = false,
     val mainMode: MainDisplayMode = MainDisplayMode.PINNED_ONLY, val showPhoneBattery: Boolean = false,
     val manualActivation: Boolean = false,
@@ -94,7 +96,7 @@ internal object DurableRuntime {
             UserFilters.onChange = { rulesChanged() }
             owned = ++generation
             loaded = try { saved() } catch (_: Exception) {
-                initializing = false; state.value = DurableUiState(message = "No se pudo verificar el almacenamiento. Desvincula para restablecerlo.", storageError = true); return
+                initializing = false; state.value = DurableUiState(message = R.string.runtime_storage_unverified, storageError = true); return
             }
         }
         // Never acquire the legacy content monitor while holding the runtime monitor.
@@ -120,7 +122,7 @@ internal object DurableRuntime {
         listener.clear()
         if (store == null) return
         if (!system || !access()) userStop()
-        else { stopRunning(); state.value = state.value.copy(message = "Listener desconectado; se restaurará el modo autorizado cuando Android lo conecte") }
+        else { stopRunning(); state.value = state.value.copy(message = R.string.runtime_listener_lost) }
     }
     private fun stopRunning() {
         generation++; binding?.cancel(); binding = null
@@ -138,7 +140,7 @@ internal object DurableRuntime {
     private fun failStorage() {
         stopRunning()
         state.value = state.value.copy(observeWanted = false, transmitWanted = false, storageError = true,
-            message = "No se pudo verificar/guardar la configuración. Conexión detenida.")
+            message = R.string.runtime_save_failed)
     }
     @Synchronized fun userStop() {
         stopRunning()
@@ -147,7 +149,7 @@ internal object DurableRuntime {
             // The user's Stop must survive even a transient read/decryption failure below.
             store!!.revokeContinuation()
             val current = saved(); store!!.write(current.copy(observe = false, transmit = false))
-            state.value = DurableUiState(paired = current.pair != null, message = "Conexión detenida; vínculo conservado")
+            state.value = DurableUiState(paired = current.pair != null, message = R.string.runtime_stopped_paired)
             state.value = current.portUi()
         } catch (_: Exception) { failStorage() }
     }
@@ -177,7 +179,7 @@ internal object DurableRuntime {
             }
             if (!observing && state.value.observing) {
                 stopRunning()
-                state.value = state.value.copy(observeWanted = false, message = "Conexión habitual apagada")
+                state.value = state.value.copy(observeWanted = false, message = R.string.daily_off)
             }
             apply()
             configured = policies
@@ -234,7 +236,7 @@ internal object DurableRuntime {
             if (allowed && !current.canChooseLocalPortChanges) return
             val next = current.withPortChoice(allowed).copy(observe = false, transmit = false)
             store!!.write(next)
-            state.value = next.portUi().copy(message = "Preferencia guardada; canal detenido. Autoriza y activa de nuevo cuando quieras usarlo.")
+            state.value = next.portUi().copy(message = R.string.runtime_pref_saved)
         } catch (_: Exception) { failStorage() }
     }
     @Synchronized fun createPair() {
@@ -247,12 +249,12 @@ internal object DurableRuntime {
             val official = (store ?: return).official
             val next = saved().copy(pair = DurablePair.create(official), origin = null, observe = false, transmit = false).withPortDefault()
             store!!.write(next)
-            state.value = next.portUi().copy(paired = true, message = "Vínculo creado. Copia su código una vez al plugin.")
+            state.value = next.portUi().copy(paired = true, message = R.string.runtime_paired)
         } catch (_: Exception) { failStorage() }
     }
     @Synchronized fun copyPair(context: Context): Boolean { return try {
         val code = saved().pair?.pairingCode() ?: return false
-        val clip = ClipData.newPlainText("GlanceNative · vínculo privado", code)
+        val clip = ClipData.newPlainText(context.getString(R.string.pairing_clip_label), code)
         clip.description.extras = PersistableBundle().apply { putBoolean(if (Build.VERSION.SDK_INT >= 33) ClipDescription.EXTRA_IS_SENSITIVE else "android.content.extra.IS_SENSITIVE", true) }
         (context.getSystemService(ClipboardManager::class.java) ?: return false).setPrimaryClip(clip)
         true
@@ -266,7 +268,7 @@ internal object DurableRuntime {
                 mainMode = state.value.mainMode, showPhoneBattery = state.value.showPhoneBattery)
             store?.write(next)
             state.value = DurableUiState(mainMode = next.mainMode, showPhoneBattery = next.showPhoneBattery,
-                message = "Vínculo revocado. Las claves anteriores ya no autorizan ninguna lectura.")
+                message = R.string.runtime_unpaired)
         } catch (_: Exception) { failStorage() }
     }
     fun enable(context: Context, transmit: Boolean) {
@@ -278,12 +280,12 @@ internal object DurableRuntime {
             val currentState = state.value
             val blocked = when {
                 currentState.storageError -> currentState.message
-                !access() -> "Falta conceder el acceso a notificaciones de Android a esta app."
-                !NotificationSession.store.state.value.connected -> "El servicio de notificaciones de Android todavía no está conectado."
-                !legacyIdle() -> "Detén el modo de prueba antes de activar la conexión habitual."
-                policies.values.none { it.level != ContentLevel.DISABLED } -> "Elige L1 o superior para una aplicación."
-                transmit && policies.values.none { it.level != ContentLevel.DISABLED && it.transmit } -> "Activa «Mostrar en las G2» en una aplicación."
-                transmit && !currentState.paired -> "Crea el vínculo privado de esta app."
+                !access() -> R.string.runtime_need_access
+                !NotificationSession.store.state.value.connected -> R.string.runtime_need_listener
+                !legacyIdle() -> R.string.runtime_stop_test
+                policies.values.none { it.level != ContentLevel.DISABLED } -> R.string.runtime_need_level
+                transmit && policies.values.none { it.level != ContentLevel.DISABLED && it.transmit } -> R.string.runtime_need_send
+                transmit && !currentState.paired -> R.string.runtime_need_pair
                 else -> null
             }
             if (blocked != null) {
@@ -296,7 +298,7 @@ internal object DurableRuntime {
                 store!!.write(next); activate(next, false)
             } catch (_: Exception) {
                 userStop()
-                if (!state.value.storageError) state.value = state.value.copy(message = "No se pudo guardar o iniciar la autorización. Vuelve a intentarlo desde Sesión.")
+                if (!state.value.storageError) state.value = state.value.copy(message = R.string.runtime_start_failed)
             }
         }
     }
@@ -305,11 +307,11 @@ internal object DurableRuntime {
         lastHttp = DurableHttpStats()
         if (!access() || !NotificationSession.store.state.value.connected || !legacyIdle() || configured != AppPolicies.snapshot()) {
             state.value = state.value.copy(paired = configuration.pair != null, observeWanted = configuration.observe,
-                transmitWanted = configuration.transmit, message = "Esperando listener y configuración autorizada"); return
+                transmitWanted = configuration.transmit, message = R.string.runtime_waiting); return
         }
         state.value = DurableUiState(paired = configuration.pair != null, observeWanted = configuration.observe, transmitWanted = configuration.transmit,
             observing = true, manualActivation = configuration.transmit && !restored,
-            message = if (configuration.transmit) "Preparando conexión habitual local…" else "Observación autorizada; envío apagado. No se extrae contenido hasta activar envío.")
+            message = if (configuration.transmit) R.string.runtime_preparing else R.string.runtime_observing)
         state.value = configuration.portUi()
         if (!configuration.transmit) return
         val admitted = configuration.policies.filterValues { it.transmit && it.level != ContentLevel.DISABLED }
@@ -365,19 +367,19 @@ internal object DurableRuntime {
                         }, allowLocalPortChanges = configuration.allowLocalPortChanges)
                         try {
                             server = DurableServer.openVersioned(auth, { eligibleSynchronized() }, ::snapshot)
-                            state.value = state.value.copy(transmitting = true, message = "Conexión habitual activa hasta que la detengas")
+                            state.value = state.value.copy(transmitting = true, message = R.string.runtime_active)
                             refreshActive(admitted.keys, owned)
                             true
                         } catch (_: Exception) {
                             auth.close()
-                            state.value = state.value.copy(message = "Puerto local ocupado o no disponible. Detén el otro entorno. Reintento limitado…")
+                            state.value = state.value.copy(message = R.string.runtime_port_busy)
                             false
                         }
                     }
                 }
                 if (done) return@launch
             }
-            synchronized(this@DurableRuntime) { if (generation == owned) state.value = state.value.copy(message = "No se pudo abrir el canal. Reintenta desde esta pantalla.") }
+            synchronized(this@DurableRuntime) { if (generation == owned) state.value = state.value.copy(message = R.string.runtime_open_failed) }
         }
     }
     private fun refreshActive(sources: Set<String>, owned: Int) {
@@ -457,13 +459,13 @@ internal object DurableRuntime {
         }
     }
     @Synchronized fun receivingRecently() = server?.receivingRecently() == true
-    @Synchronized fun visualOverview(includeNotice: Boolean): LiveOverview {
+    @Synchronized fun visualOverview(includeNotice: Boolean, noticeOnly: String, noText: String): LiveOverview {
         if (!state.value.transmitting || !eligibleSynchronized()) return LiveOverview(seconds = bubbleSeconds)
         val current = session ?: return LiveOverview(seconds = bubbleSeconds)
         val presentation = current.presentation()
         val preview = if (includeNotice) current.transmittable().firstOrNull {
             it.occurrence == (presentation.primary ?: presentation.bubble?.notice) && it.kind != "removed"
-        }?.content?.toLiveNotice() else null
+        }?.content?.toLiveNotice(noticeOnly, noText) else null
         return LiveOverview(presentation.pages.size, bubbleSeconds, preview)
     }
     @Synchronized fun setBubbleDuration(seconds: Int) {

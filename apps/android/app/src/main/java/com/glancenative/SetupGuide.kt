@@ -14,23 +14,21 @@ import androidx.core.content.edit
 import com.glancenative.content.AppContentPolicy
 import com.glancenative.content.ContentLevel
 import kotlinx.coroutines.flow.MutableStateFlow
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
 
 /**
  * 19C: first-run guide. A pure checklist computed from real state (Android access, apps, pairing, channel); it never
  * grants anything itself and never claims a permission Android has not reported. It disappears once setup is done or
  * when the user hides it, and can be reopened from Ajustes → Diagnóstico.
  */
-internal enum class SetupStep(val title: String, val why: String, val action: String?) {
-    REQUIREMENTS("Qué necesitas", "Necesitas gafas Even G2 vinculadas en Even App, y el plugin «GlanceNative for Even G2» instalado en Even App " +
-        "(Even Hub). GlanceNative en el teléfono y el plugin en Even App trabajan juntos.", null),
-    ACCESS("Permite leer notificaciones", "Android solo deja leer avisos a una app que tú activas en sus ajustes. GlanceNative " +
-        "solo leerá las apps que elijas después, con el nivel de privacidad que decidas.", "Abrir acceso de Android"),
-    APPS("Elige qué apps llegan a las gafas", "Ninguna está autorizada por defecto. Añade una, elige su nivel (L1–L4) y " +
-        "activa «Mostrar en las G2».", "Ir a Aplicaciones"),
-    PAIR("Vincula el plugin", "En Sesión crea el vínculo privado, cópialo y pégalo una vez en el plugin de Even App.", "Ir a Sesión"),
-    CONNECT("Activa la conexión", "En Sesión autoriza y activa la conexión habitual. Después abre el plugin en Even App.", "Ir a Sesión"),
-    FIRST_NOTICE("Recibe tu primer aviso", "Cuando Inicio diga «Even App está recibiendo», un aviso de una app autorizada " +
-        "aparecerá en las G2. Si no llega, revisa «Solución de problemas» en Ajustes → Diagnóstico.", null),
+internal enum class SetupStep(@StringRes val title: Int, @StringRes val why: Int, @StringRes val action: Int?) {
+    REQUIREMENTS(R.string.setup_requirements_title, R.string.setup_requirements_why, null),
+    ACCESS(R.string.setup_access_title, R.string.setup_access_why, R.string.setup_access_action),
+    APPS(R.string.setup_apps_title, R.string.setup_apps_why, R.string.setup_apps_action),
+    PAIR(R.string.setup_pair_title, R.string.setup_pair_why, R.string.setup_go_session),
+    CONNECT(R.string.setup_connect_title, R.string.setup_connect_why, R.string.setup_go_session),
+    FIRST_NOTICE(R.string.setup_first_title, R.string.setup_first_why, null),
 }
 
 internal data class SetupInput(
@@ -76,25 +74,25 @@ internal fun SetupGuideCard(progress: SetupProgress, forced: Boolean, onAccess: 
     onSession: () -> Unit, onHide: (() -> Unit)?) {
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Primeros pasos", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).semantics { heading() })
-            Text("${progress.done.size} de ${setupChecks.size}", color = Visual.muted, style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.setup_guide_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).semantics { heading() })
+            Text(stringResource(R.string.setup_progress, progress.done.size, setupChecks.size), color = Visual.muted, style = MaterialTheme.typography.labelMedium)
         }
-        Text(SetupStep.REQUIREMENTS.why, color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(SetupStep.REQUIREMENTS.why), color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
         setupChecks.forEach { step ->
             val done = step in progress.done
             val current = step == progress.current
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
                 ToneGlyph(if (done) Tone.Ok else if (current) Tone.Info else Tone.Neutral, Modifier.padding(top = 2.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(step.title + if (done) " · hecho" else "", style = MaterialTheme.typography.titleSmall)
-                    if (current || forced && !done) Text(step.why, color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(step.title) + if (done) stringResource(R.string.setup_done_suffix) else "", style = MaterialTheme.typography.titleSmall)
+                    if (current || forced && !done) Text(stringResource(step.why), color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
                     if (current && step.action != null) OutlinedButton(onClick = when (step) {
                         SetupStep.ACCESS -> onAccess; SetupStep.APPS -> onApplications; else -> onSession
-                    }, modifier = Modifier.heightIn(min = 48.dp)) { Text(step.action) }
+                    }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(step.action)) }
                 }
             }
         }
-        if (onHide != null) TextButton(onClick = onHide, modifier = Modifier.align(Alignment.End)) { Text("Ocultar guía") }
+        if (onHide != null) TextButton(onClick = onHide, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.setup_hide)) }
     }
 }
 
@@ -102,22 +100,22 @@ internal fun SetupGuideCard(progress: SetupProgress, forced: Boolean, onAccess: 
 @Composable
 internal fun TroubleshootingPanel(onShowGuide: () -> Unit) {
     Panel {
-        SectionTitle("Solución de problemas")
+        SectionTitle(stringResource(R.string.trouble_title))
         for ((title, text) in troubleshooting) {
-            Text(title, style = MaterialTheme.typography.titleSmall)
-            Text(text, color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(text), color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
         }
-        OutlinedButton(onClick = onShowGuide, modifier = Modifier.fillMaxWidth()) { Text("Mostrar la guía de primeros pasos en Inicio") }
+        OutlinedButton(onClick = onShowGuide, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.trouble_show_guide)) }
     }
 }
 
 internal val troubleshooting = listOf(
-    "Even App está cerrada" to "La conexión se queda «Esperando a Even App». Abre Even App y el plugin GlanceNative; se conecta solo.",
-    "El plugin no está instalado" to "Instala «GlanceNative for Even G2» en Even App y pega en él el código de vínculo de Sesión.",
-    "Las gafas están desconectadas" to "GlanceNative sigue preparado en el teléfono. Reconecta las G2 en Even App; los avisos nuevos volverán a mostrarse.",
-    "Android retiró el acceso a notificaciones" to "Inicio muestra «Acceso de Android desactivado». Pulsa «Abrir acceso de Android» y actívalo de nuevo; el contenido anterior ya se borró.",
-    "Even App cambió de puerto" to "Con «Reconectar si Even App cambia de puerto» (activada por defecto, en Ajustes → Dispositivos y conexión) se recupera sola. Si la desactivaste, el canal rechaza el puerto nuevo: actívala, o desvincula y vuelve a vincular.",
-    "El vínculo no es válido" to "El plugin lo indica al conectar. En Sesión puedes copiar de nuevo el código, o desvincular y crear uno nuevo; después pégalo en el plugin.",
-    "Reiniciaste el teléfono" to "Android vuelve a conectar el servicio de avisos al arrancar. Abre Even App y el plugin; si Sesión muestra la conexión apagada, actívala.",
-    "Un aviso aparece en el filtro equivocado" to "Personalización (lápiz) → Reglas de filtros → «Corregir clasificación» o «Probar regla».",
+    R.string.trouble_even_closed to R.string.trouble_even_closed_text,
+    R.string.trouble_no_plugin to R.string.trouble_no_plugin_text,
+    R.string.trouble_glasses_off to R.string.trouble_glasses_off_text,
+    R.string.trouble_access_removed to R.string.trouble_access_removed_text,
+    R.string.trouble_port to R.string.trouble_port_text,
+    R.string.trouble_pairing_invalid to R.string.trouble_pairing_invalid_text,
+    R.string.trouble_restart to R.string.trouble_restart_text,
+    R.string.trouble_wrong_filter to R.string.trouble_wrong_filter_text,
 )

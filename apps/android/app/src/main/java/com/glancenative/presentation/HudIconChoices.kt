@@ -2,6 +2,8 @@ package com.glancenative.presentation
 
 import android.content.Context
 import org.json.JSONObject
+import com.glancenative.R
+import androidx.annotation.StringRes
 
 /**
  * 19D.1.2: which original icons each category of the HUD editor offers. The relation is data (assets/presentation/hud-icon-groups.json,
@@ -18,7 +20,7 @@ internal class HudIconGroups private constructor(private val byCategory: Map<Hud
     fun belongs(icon: String, category: HudCategory) = icon in byCategory[category].orEmpty()
 
     /** The whole catalog, grouped: each icon under the first category that lists it; the ones no category lists go under General. */
-    fun grouped(catalog: Set<String>): List<Pair<String, List<String>>> {
+    fun grouped(catalog: Set<String>): List<Pair<Int, List<String>>> {
         val placed = mutableSetOf<String>()
         val groups = notificationCategories.mapNotNull { category ->
             offered(category, catalog).filter { placed.add(it) }.takeIf { it.isNotEmpty() }?.let { category.title to it }
@@ -28,7 +30,7 @@ internal class HudIconGroups private constructor(private val byCategory: Map<Hud
     }
 
     companion object {
-        const val GENERAL_GROUP = "General"
+        val GENERAL_GROUP = R.string.hud_cat_general
         val NONE = HudIconGroups(emptyMap())
 
         /** [lists]: category name (a [HudCategory] name) to the icons it offers. */
@@ -64,11 +66,11 @@ internal data class IconMenuState(val expanded: Boolean = false, val showAll: Bo
 
 /** One row of the "Icono original" menu. */
 internal sealed interface IconChoice {
-    data class Heading(val title: String) : IconChoice
+    data class Heading(@StringRes val title: Int) : IconChoice
     /** [foreign]: the icon is not one of the category's own; it is shown because it is selected or assigned there. */
     data class Icon(val key: String, val foreign: Boolean = false) : IconChoice
     data object ShowAll : IconChoice
-    data class OnlyCategory(val title: String) : IconChoice
+    data class OnlyCategory(@StringRes val title: Int) : IconChoice
 }
 
 /**

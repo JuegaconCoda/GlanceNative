@@ -6,6 +6,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.util.UUID
+import com.glancenative.R
+import androidx.annotation.StringRes
 
 /**
  * Categories of the HUD editor. [GENERAL] (19B.1A.1) is not a kind of notification: its Original template is the master
@@ -13,17 +15,17 @@ import java.util.UUID
  * classification for notices that match no contextual filter (it was called "General" up to 0.2.1; the stored name is
  * unchanged, so its templates and selection carry over).
  */
-internal enum class HudCategory(val title: String, val icon: String, val sample: String) {
-    GENERAL("General", "notice", "Notificación de prueba\nEl aviso permanece actualizado"),
-    GENERIC("Notificaciones", "notice", "Notificación de prueba\nEl aviso permanece actualizado"),
-    WORKOUT("Entrenamiento", "weight", "Press de banca\nSerie 2/4 · 12 repeticiones"),
-    REST("Descanso", "rest", "Quedan 0:45\nSiguiente serie preparada"),
-    NAVIGATION("Navegación", "right", "150 m\nGira a la derecha"),
-    TRANSIT("Transporte", "bus", "Autobús B12\nBaja en la próxima parada"),
-    TIMER("Temporizador", "timer", "Quedan 0:45"),
-    MESSAGE("Mensajes", "message", "Notificación de prueba\nNos vemos a las cinco"),
-    CALL("Llamadas", "call", "Llamada entrante\nContacto de ejemplo"),
-    MEDIA("Multimedia", "media", "Reproduciendo\nPista de prueba"),
+internal enum class HudCategory(@StringRes val title: Int, val icon: String, @StringRes val sample: Int) {
+    GENERAL(R.string.hud_cat_general, "notice", R.string.hud_sample_notice),
+    GENERIC(R.string.hud_cat_generic, "notice", R.string.hud_sample_notice),
+    WORKOUT(R.string.hud_cat_workout, "weight", R.string.hud_sample_workout),
+    REST(R.string.hud_cat_rest, "rest", R.string.hud_sample_rest),
+    NAVIGATION(R.string.hud_cat_navigation, "right", R.string.hud_sample_navigation),
+    TRANSIT(R.string.hud_cat_transit, "bus", R.string.hud_sample_transit),
+    TIMER(R.string.hud_cat_timer, "timer", R.string.hud_sample_timer),
+    MESSAGE(R.string.hud_cat_message, "message", R.string.hud_sample_message),
+    CALL(R.string.hud_cat_call, "call", R.string.hud_sample_call),
+    MEDIA(R.string.hud_cat_media, "media", R.string.hud_sample_media),
 }
 
 /**

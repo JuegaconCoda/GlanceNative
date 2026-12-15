@@ -4,16 +4,18 @@ import com.glancenative.content.ContentFrame
 import com.glancenative.content.ContentLevel
 import com.glancenative.content.ContentProjection.quote
 import com.glancenative.context.ContextField.*
+import com.glancenative.R
+import androidx.annotation.StringRes
 
-internal enum class HudTemplate(val label: String, vararg val fields: ContextField) {
-    WORKOUT("Entrenamiento", EXERCISE, SET, SET_TOTAL, REPETITIONS, WEIGHT, WEIGHT_UNIT),
-    REST("Descanso", REMAINING_SECONDS),
-    NAVIGATION("Navegación", MANEUVER, DIRECTION, DISTANCE, INSTRUCTION, NEXT_POINT, DESTINATION),
-    TRANSIT("Transporte", TRANSPORT_MODE, LINE, STOP, INSTRUCTION, DESTINATION),
-    TIMER("Temporizador", REMAINING_SECONDS, DURATION_SECONDS),
-    MESSAGE("Mensaje"),
-    CALL("Llamada"),
-    MEDIA("Multimedia"),
+internal enum class HudTemplate(@StringRes val label: Int, vararg val fields: ContextField) {
+    WORKOUT(R.string.template_workout, EXERCISE, SET, SET_TOTAL, REPETITIONS, WEIGHT, WEIGHT_UNIT),
+    REST(R.string.template_rest, REMAINING_SECONDS),
+    NAVIGATION(R.string.template_navigation, MANEUVER, DIRECTION, DISTANCE, INSTRUCTION, NEXT_POINT, DESTINATION),
+    TRANSIT(R.string.template_transit, TRANSPORT_MODE, LINE, STOP, INSTRUCTION, DESTINATION),
+    TIMER(R.string.template_timer, REMAINING_SECONDS, DURATION_SECONDS),
+    MESSAGE(R.string.template_message),
+    CALL(R.string.template_call),
+    MEDIA(R.string.template_media),
 }
 
 internal data class ContextHud(

@@ -80,9 +80,9 @@ class DailyReadinessTest {
         val history = dailyReadiness(stopped)
         assertEquals(DailyReadinessStep.CHANNEL, history.step)
         assertNotNull(history.responseHistory)
-        assertTrue(history.responseHistory!!.contains("no confirma la conexión actual"))
+        assertTrue(com.glancenative.TestStrings.es(history.responseHistory!!).contains("no confirma la conexión actual"))
         assertNull(dailyReadiness(ready).responseHistory)
         assertEquals(DailyReadinessStep.ANDROID_ACCESS, dailyReadiness(stopped.copy(accessGranted = false)).step)
-        assertEquals("Listo para Even App", dailyReadiness(ready.copy(signedResponses = 12)).step.title)
+        assertEquals("Listo para Even App", com.glancenative.TestStrings.es(dailyReadiness(ready.copy(signedResponses = 12)).step.title))
     }
 }

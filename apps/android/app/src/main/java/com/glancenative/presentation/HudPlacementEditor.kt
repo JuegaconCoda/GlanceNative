@@ -43,6 +43,8 @@ import com.glancenative.SettingToggle
 import com.glancenative.Tone
 import com.glancenative.Visual
 import kotlin.math.roundToInt
+import androidx.compose.ui.res.stringResource
+import com.glancenative.R
 
 /**
  * Entry shared by the pencil button of Sesión and Ajustes → Personalización (19B.1A): HUD customisation, and the filter
@@ -57,13 +59,13 @@ internal fun HudCustomizationHome(close: () -> Unit, openEditor: () -> Unit, ope
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Personalización", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
-                    TextButton(onClick = close) { Text("Cerrar") }
+                    Text(stringResource(R.string.hud_personalization), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
+                    TextButton(onClick = close) { Text(stringResource(R.string.action_close)) }
                 }
-                HomeEntry(Icons.Outlined.Edit, "Personalización del HUD",
-                    "Distribución de los elementos, plantillas por categoría e iconos pixel-art.", openEditor)
-                HomeEntry(Icons.AutoMirrored.Outlined.List, "Reglas de filtros",
-                    "Amplía los filtros integrados con tus reglas, crea filtros propios y pruébalos antes de guardarlos.", openFilters)
+                HomeEntry(Icons.Outlined.Edit, stringResource(R.string.hud_home_editor),
+                    stringResource(R.string.hud_home_editor_text), openEditor)
+                HomeEntry(Icons.AutoMirrored.Outlined.List, stringResource(R.string.rules_title),
+                    stringResource(R.string.hud_home_rules_text), openFilters)
             }
         }
     }
@@ -71,7 +73,7 @@ internal fun HudCustomizationHome(close: () -> Unit, openEditor: () -> Unit, ope
 
 @Composable
 private fun HomeEntry(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, description: String, open: () -> Unit) {
-    Surface(Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = "Abrir $title", onClick = open),
+    Surface(Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = stringResource(R.string.entry_open, title), onClick = open),
         shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
         Row(Modifier.padding(16.dp).heightIn(min = 48.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
@@ -84,16 +86,18 @@ private fun HomeEntry(icon: androidx.compose.ui.graphics.vector.ImageVector, tit
 }
 
 /** Readable name of an element key used by [HudPlacement.issues]. */
-internal fun elementName(key: String) = when (key) {
-    "text" -> "el texto"; "icon" -> "el icono"; "title" -> "el título"; "clock" -> "el reloj"
-    "battery" -> "las baterías"; "footer" -> "el pie de página"; "caption" -> "el rótulo"; else -> key
-}
+@Composable
+internal fun elementName(key: String): String = when (key) {
+    "text" -> R.string.hud_name_text; "icon" -> R.string.hud_name_icon; "title" -> R.string.hud_name_title; "clock" -> R.string.hud_name_clock
+    "battery" -> R.string.hud_name_battery; "footer" -> R.string.hud_name_footer; "caption" -> R.string.hud_name_caption; else -> null
+}?.let { stringResource(it) } ?: key
 
 /** Plain-language report of the problems of a layout. Covered images are a warning; text over text blocks saving. */
-internal fun issueText(issue: Issue) = when (issue.kind) {
-    IssueKind.BOUNDS -> "${elementName(issue.elements[0]).replaceFirstChar(Char::uppercase)} sale del área de las G2."
-    IssueKind.CONFLICT -> "${elementName(issue.elements[0]).replaceFirstChar(Char::uppercase)} y ${elementName(issue.elements[1])} se superponen: el texto no se podría leer."
-    IssueKind.COVERED -> "${elementName(issue.elements[0]).replaceFirstChar(Char::uppercase)} queda sobre ${elementName(issue.elements[1])}. Es válido, pero revisa que se lea bien."
+@Composable
+internal fun issueText(issue: Issue): String = when (issue.kind) {
+    IssueKind.BOUNDS -> stringResource(R.string.hud_issue_bounds, elementName(issue.elements[0]).replaceFirstChar(Char::uppercase))
+    IssueKind.CONFLICT -> stringResource(R.string.hud_issue_conflict, elementName(issue.elements[0]).replaceFirstChar(Char::uppercase), elementName(issue.elements[1]))
+    IssueKind.COVERED -> stringResource(R.string.hud_issue_covered, elementName(issue.elements[0]).replaceFirstChar(Char::uppercase), elementName(issue.elements[1]))
 }
 
 /**
@@ -132,14 +136,15 @@ internal fun PlacementEditor(category: HudCategory, layout: HudLayout, pixels: S
         return element.move(value, x, y)
     }
 
-    Text("Distribución del HUD", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-    Text(if (readOnly) "Vista previa de la distribución General que usa esta categoría." else
-        "Toca un elemento y arrástralo, o usa las flechas. Las guías y los límites solo se ven aquí, no en las gafas.",
+    Text(stringResource(R.string.hud_layout_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+    Text(if (readOnly) stringResource(R.string.hud_layout_readonly) else
+        stringResource(R.string.hud_layout_help),
         color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+    val previewLabel = stringResource(R.string.hud_preview_label, stringResource(selected.title))
     // Capped width: in landscape a full-width 2:1 preview would be taller than the visible area and hard to drag in.
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
     BoxWithConstraints(Modifier.widthIn(max = 440.dp).fillMaxWidth().aspectRatio(2f).background(Visual.display.lens, rounded).border(1.dp, Visual.display.grid, rounded)
-        .semantics { contentDescription = "Vista previa de las G2 con datos de ejemplo. Elemento seleccionado: ${selected.title}." }) {
+        .semantics { contentDescription = previewLabel }) {
         val scale = maxWidth.value / HudPlacement.W
         // Read-only (a category on Original, 19B.1A.1): no gestures, the preview only shows the inherited General layout.
         Canvas(Modifier.matchParentSize().pointerInput(readOnly) { if (readOnly) return@pointerInput
@@ -188,66 +193,67 @@ internal fun PlacementEditor(category: HudCategory, layout: HudLayout, pixels: S
             }
         }
         val ink = Visual.display.ink
-        Text(if (pinned) "Fijada · Ejemplo" else "Ejemplo", Modifier.offset((placed.title.x * scale).dp, ((placed.title.y + 6) * scale).dp),
+        Text(if (pinned) stringResource(R.string.hud_sample_pinned) else stringResource(R.string.hud_sample), Modifier.offset((placed.title.x * scale).dp, ((placed.title.y + 6) * scale).dp),
             color = ink, fontSize = (17 * scale).sp, maxLines = 1)
         Text("12:45", Modifier.offset(((placed.clock.x + 4) * scale).dp, ((placed.clock.y + 6) * scale).dp), color = ink, fontSize = (17 * scale).sp)
-        if (preview.caption && captioned) Text(if (category == HudCategory.GENERAL) "Rótulo" else category.title, Modifier.offset((placed.caption.x * scale).dp, ((placed.caption.y + 6) * scale).dp),
+        if (preview.caption && captioned) Text(if (category == HudCategory.GENERAL) stringResource(R.string.hud_caption) else stringResource(category.title), Modifier.offset((placed.caption.x * scale).dp, ((placed.caption.y + 6) * scale).dp),
             color = ink, fontSize = (16 * scale).sp, maxLines = 1)
         Box(Modifier.offset((placed.body.x * scale).dp, (placed.body.y * scale).dp)
             .size((placed.body.w * scale).dp, (placed.body.h * scale).dp).border(1.dp, ink.copy(alpha = .6f), RoundedCornerShape(4.dp))
             .padding((10 * scale).dp)) {
             val lines = ((preview.height - 16) / 28).coerceIn(2, if (expanded) 4 else 3)
-            Text(category.sample, color = ink.copy(alpha = preview.brightness / 4f), fontSize = (22 * scale).sp,
+            Text(stringResource(category.sample), color = ink.copy(alpha = preview.brightness / 4f), fontSize = (22 * scale).sp,
                 lineHeight = (28 * scale).sp, fontFamily = FontFamily.Monospace, maxLines = lines, overflow = TextOverflow.Ellipsis)
         }
         val foot = HudPlacement.foot(expanded)
-        Text("1/2 · Toca", Modifier.offset((foot.x * scale).dp, ((foot.y + 8) * scale).dp), color = ink.copy(alpha = .7f), fontSize = (16 * scale).sp)
+        Text(stringResource(R.string.hud_sample_footer), Modifier.offset((foot.x * scale).dp, ((foot.y + 8) * scale).dp), color = ink.copy(alpha = .7f), fontSize = (16 * scale).sp)
     }
     }
     if (readOnly) return
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         HudElement.entries.forEach { element ->
-            FilterChip(element == selected, { selectedKey = element.key }, { Text(element.title) },
-                modifier = Modifier.semantics { contentDescription = "Seleccionar ${element.title}" })
+            val selectLabel = stringResource(R.string.hud_select_element, stringResource(element.title))
+            FilterChip(element == selected, { selectedKey = element.key }, { Text(stringResource(element.title)) },
+                modifier = Modifier.semantics { contentDescription = selectLabel })
         }
     }
     val box = selected.box(layout)
     val step = HudPlacement.STEP
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("${selected.title} · X ${box.x} · Y ${box.y}", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-        Nudge(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, "Mover ${selected.title} a la izquierda") { change(selected.move(layout, box.x - step, box.y)) }
-        Nudge(Icons.Outlined.KeyboardArrowUp, "Subir ${selected.title}") { change(selected.move(layout, box.x, box.y - step)) }
-        Nudge(Icons.Outlined.KeyboardArrowDown, "Bajar ${selected.title}") { change(selected.move(layout, box.x, box.y + step)) }
-        Nudge(Icons.AutoMirrored.Outlined.KeyboardArrowRight, "Mover ${selected.title} a la derecha") { change(selected.move(layout, box.x + step, box.y)) }
+        Text(stringResource(R.string.hud_position, stringResource(selected.title), box.x, box.y), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        Nudge(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(R.string.hud_move_left, stringResource(selected.title))) { change(selected.move(layout, box.x - step, box.y)) }
+        Nudge(Icons.Outlined.KeyboardArrowUp, stringResource(R.string.hud_move_up, stringResource(selected.title))) { change(selected.move(layout, box.x, box.y - step)) }
+        Nudge(Icons.Outlined.KeyboardArrowDown, stringResource(R.string.hud_move_down, stringResource(selected.title))) { change(selected.move(layout, box.x, box.y + step)) }
+        Nudge(Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(R.string.hud_move_right, stringResource(selected.title))) { change(selected.move(layout, box.x + step, box.y)) }
     }
-    Text("Cada toque de flecha mueve $step píxeles de las G2 (el HUD mide ${HudPlacement.W} × ${HudPlacement.H}).",
+    Text(stringResource(R.string.hud_step_note, step, HudPlacement.W, HudPlacement.H),
         color = Visual.muted, style = MaterialTheme.typography.bodySmall)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(guides, { guides = !guides }, { Text("Guías") })
-        FilterChip(snap, { snap = !snap }, { Text("Ajustar a guías") })
-        FilterChip(expanded, { expanded = !expanded }, { Text(if (expanded) "Vista Ampliada" else "Vista Compacta") })
-        FilterChip(pinned, { pinned = !pinned }, { Text("Tarjeta fijada") })
+        FilterChip(guides, { guides = !guides }, { Text(stringResource(R.string.hud_guides)) })
+        FilterChip(snap, { snap = !snap }, { Text(stringResource(R.string.hud_snap)) })
+        FilterChip(expanded, { expanded = !expanded }, { Text(if (expanded) stringResource(R.string.hud_view_expanded) else stringResource(R.string.hud_view_compact)) })
+        FilterChip(pinned, { pinned = !pinned }, { Text(stringResource(R.string.hud_pinned_card)) })
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        TextButton(onClick = { change(moveTo(selected, layout, (HudPlacement.W - box.w) / 2, box.y, false)) }) { Text("Centrar en horizontal") }
-        TextButton(onClick = { change(selected.reset(layout)) }) { Text("Restablecer posición") }
+        TextButton(onClick = { change(moveTo(selected, layout, (HudPlacement.W - box.w) / 2, box.y, false)) }) { Text(stringResource(R.string.hud_center)) }
+        TextButton(onClick = { change(selected.reset(layout)) }) { Text(stringResource(R.string.hud_reset_position)) }
     }
     when (selected) {
         HudElement.TEXT -> {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PlacementNumber("Ancho", layout.width, Modifier.weight(1f)) { change(layout.resize(it, layout.height)) }
-                PlacementNumber("Alto", layout.height, Modifier.weight(1f)) { change(layout.resize(layout.width, it)) }
+                PlacementNumber(stringResource(R.string.hud_width), layout.width, Modifier.weight(1f)) { change(layout.resize(it, layout.height)) }
+                PlacementNumber(stringResource(R.string.hud_height), layout.height, Modifier.weight(1f)) { change(layout.resize(layout.width, it)) }
             }
-            PlacementChoice("Brillo del texto", layout.brightness.toString(), listOf(2, 3, 4), { it.toString() }) { change(layout.copy(brightness = it)) }
-            if (captioned) SettingToggle("Mostrar rótulo contextual", layout.caption) { change(layout.copy(caption = it).let { next ->
+            PlacementChoice(stringResource(R.string.hud_text_brightness), layout.brightness.toString(), listOf(2, 3, 4), { it.toString() }) { change(layout.copy(brightness = it)) }
+            if (captioned) SettingToggle(stringResource(R.string.hud_show_caption), layout.caption) { change(layout.copy(caption = it).let { next ->
                 if (next.anchors != null && it && next.y < HudPlacement.CAPTION_H) next.moveBody(next.x, HudPlacement.CAPTION_H) else next }) }
         }
-        HudElement.ICON -> PlacementChoice("Tamaño", "${layout.iconSize} px", HudLayout.sizes, { "$it px" }) { change(layout.resizeIcon(it)) }
-        HudElement.BATTERY -> Text("Gafas, anillo y móvil se mueven juntos. Solo se muestran las lecturas disponibles; si una no existe, no se inventa.",
+        HudElement.ICON -> PlacementChoice(stringResource(R.string.hud_size), "${layout.iconSize} px", HudLayout.sizes, { "$it px" }) { change(layout.resizeIcon(it)) }
+        HudElement.BATTERY -> Text(stringResource(R.string.hud_battery_note),
             color = Visual.muted, style = MaterialTheme.typography.bodySmall)
-        HudElement.TITLE -> Text("El título muestra el nombre de la aplicación o el encabezado del aviso, y los avisos prioritarios. Si lo estrechas, se abrevia.",
+        HudElement.TITLE -> Text(stringResource(R.string.hud_title_note),
             color = Visual.muted, style = MaterialTheme.typography.bodySmall)
-        HudElement.CLOCK -> Text("El reloj sigue actualizándose una vez por minuto, esté donde esté.", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+        HudElement.CLOCK -> Text(stringResource(R.string.hud_clock_note), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
     }
     issues.forEach { issue -> InlineNote(issueText(issue), if (issue.kind == IssueKind.COVERED) Tone.Warning else Tone.Error) }
     if (issues.any { it.kind != IssueKind.COVERED }) {
@@ -255,13 +261,13 @@ internal fun PlacementEditor(category: HudCategory, layout: HudLayout, pixels: S
             ?: issues.first { it.kind != IssueKind.COVERED }.elements.firstOrNull { key -> HudElement.entries.any { it.key == key } }
         val fix = culprit?.let { HudElement.of(it).nearestReadable(layout, captioned) }
         if (fix != null) OutlinedButton(onClick = { change(fix) }, modifier = Modifier.fillMaxWidth()) {
-            Text("Mover ${elementName(culprit)} a la posición legible más cercana")
+            Text(stringResource(R.string.hud_move_readable, elementName(culprit)))
         }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        TextButton(onClick = { replace(history.undo()) }, enabled = history.canUndo) { Text("Deshacer") }
-        TextButton(onClick = { replace(history.redo()) }, enabled = history.canRedo) { Text("Rehacer") }
-        TextButton(onClick = { change(HudLayout()) }) { Text("Restablecer distribución predeterminada") }
+        TextButton(onClick = { replace(history.undo()) }, enabled = history.canUndo) { Text(stringResource(R.string.hud_undo)) }
+        TextButton(onClick = { replace(history.redo()) }, enabled = history.canRedo) { Text(stringResource(R.string.hud_redo)) }
+        TextButton(onClick = { change(HudLayout()) }) { Text(stringResource(R.string.hud_reset_layout)) }
     }
 }
 
@@ -276,7 +282,7 @@ private fun PlacementNumber(label: String, value: Int, modifier: Modifier, chang
     Column(modifier) {
         OutlinedTextField(input, { input = it.filter(Char::isDigit).take(3) }, label = { Text(label) }, singleLine = true,
             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number))
-        if (input != value.toString()) TextButton(onClick = { input.toIntOrNull()?.let(change); input = value.toString() }, enabled = input.isNotEmpty()) { Text("Ajustar") }
+        if (input != value.toString()) TextButton(onClick = { input.toIntOrNull()?.let(change); input = value.toString() }, enabled = input.isNotEmpty()) { Text(stringResource(R.string.hud_adjust)) }
     }
 }
 

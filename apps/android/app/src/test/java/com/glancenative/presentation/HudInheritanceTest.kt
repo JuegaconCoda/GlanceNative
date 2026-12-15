@@ -23,7 +23,7 @@ class HudInheritanceTest {
 
     @Test fun `the category list starts with General then Notificaciones, and hud json lists the notification categories`() {
         assertEquals(listOf("General", "Notificaciones", "Entrenamiento", "Descanso", "Navegación", "Transporte", "Temporizador",
-            "Mensajes", "Llamadas", "Multimedia"), HudCategory.entries.map { it.title })
+            "Mensajes", "Llamadas", "Multimedia"), HudCategory.entries.map { com.glancenative.TestStrings.es(it.title) })
         val json = File(root, "apps/android/app/src/main/assets/presentation/hud.json").readText()
         assertTrue(json.contains("\"categories\":[${notificationCategories.joinToString(",") { "\"${it.name}\"" }}]"))
         assertFalse(HudCategory.GENERAL in notificationCategories)

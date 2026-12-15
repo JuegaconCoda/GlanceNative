@@ -13,8 +13,8 @@ android {
         applicationId = "com.glancenative"
         minSdk = 26
         targetSdk = 37
-        versionCode = 62
-        versionName = "0.9.3"
+        versionCode = 63
+        versionName = "0.9.4"
     }
     buildFeatures { compose = true; buildConfig = true }
     // Per-app language (Android 13+ system settings), generated from res/values-*; res/values is English, see res/resources.properties.
@@ -35,6 +35,8 @@ android {
     testOptions.unitTests.all {
         val repoRoot = rootProject.projectDir.parentFile.parentFile
         it.systemProperty("ei.repoRoot", repoRoot.absolutePath)
+        // 19E.2: AppStringsTest, PluralsTest and TestStrings read the resource files, manifests and sources themselves.
+        it.inputs.files(fileTree("src") { include("*/res/values*/*.xml", "*/AndroidManifest.xml", "*/java/**/*.kt") }).withPropertyName("appStrings")
         // Shared wire fixtures must invalidate JVM test results when changed outside this module.
         it.inputs.dir(repoRoot.resolve("apps/even-hub/test/fixtures")).withPropertyName("wireFixtures")
         it.inputs.file(repoRoot.resolve("apps/android/app/src/main/assets/presentation/hud.json")).withPropertyName("hudDesignCatalog")

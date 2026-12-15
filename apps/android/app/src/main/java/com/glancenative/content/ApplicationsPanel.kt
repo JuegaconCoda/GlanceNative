@@ -69,25 +69,28 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.Collator
 import java.util.Locale
+import com.glancenative.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.annotation.StringRes
 
-private val levelNames = listOf("Desactivada", "Solo aviso", "Solo título", "Título y texto", "Campos estándar")
-private val levelDescriptions = listOf(
-    "La aplicación queda excluida.",
-    "Muestra el origen y un aviso genérico.",
-    "Añade el título de la notificación.",
-    "Añade el título y el texto principal.",
-    "Incluye campos como texto ampliado y líneas adicionales.",
+private val levelNames = listOf(R.string.level_0, R.string.level_1, R.string.level_2, R.string.level_3, R.string.level_4)
+private val levelDescriptions = listOf<Int>(
+    R.string.level_0_help,
+    R.string.level_1_help,
+    R.string.level_2_help,
+    R.string.level_3_help,
+    R.string.level_4_help,
 )
 
-private val NoticePriority.label get() = when (this) {
-    NoticePriority.NORMAL -> "Normal"
-    NoticePriority.HIGH -> "Prioritaria"
-    NoticePriority.SILENT -> "Silenciosa"
+@get:StringRes private val NoticePriority.label get() = when (this) {
+    NoticePriority.NORMAL -> R.string.priority_normal
+    NoticePriority.HIGH -> R.string.priority_high
+    NoticePriority.SILENT -> R.string.priority_silent
 }
-private val NoticePriority.description get() = when (this) {
-    NoticePriority.NORMAL -> "Muestra sus avisos temporales en el turno habitual."
-    NoticePriority.HIGH -> "Adelanta sus avisos pendientes en las G2."
-    NoticePriority.SILENT -> "Omite las burbujas. Sus avisos pueden fijarse."
+@get:StringRes private val NoticePriority.description get() = when (this) {
+    NoticePriority.NORMAL -> R.string.priority_normal_help
+    NoticePriority.HIGH -> R.string.priority_high_help
+    NoticePriority.SILENT -> R.string.priority_silent_help
 }
 
 private data class VisibleSource(val id: String, val name: String)
@@ -135,17 +138,17 @@ internal fun ApplicationsPanel(policies: Map<String, AppContentPolicy>) {
     val limitReached = policies.size >= LocalContentSession.MAX_APPS
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Visual.gap)) {
-        OutlinedTextField(query, { query = it.take(120) }, label = { Text("Buscar por nombre") },
+        OutlinedTextField(query, { query = it.take(120) }, label = { Text(stringResource(R.string.apps_search)) },
             singleLine = true, modifier = Modifier.fillMaxWidth())
-        Segmented(listOf("Configuradas ($configuredCount)", "Disponibles"), if (configuredOnly) 0 else 1) { configuredOnly = it == 0 }
+        Segmented(listOf(stringResource(R.string.apps_configured_tab, configuredCount), stringResource(R.string.apps_available_tab)), if (configuredOnly) 0 else 1) { configuredOnly = it == 0 }
         run {
             if (sources.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if (sources.failed && !configuredOnly) InlineNote("Android no pudo consultar las apps visibles. Usa Diagnóstico para añadir un paquete.", Tone.Warning)
-            if (limitReached && !configuredOnly) InlineNote("Has alcanzado el máximo de aplicaciones configuradas.", Tone.Warning)
+            if (sources.failed && !configuredOnly) InlineNote(stringResource(R.string.apps_query_failed), Tone.Warning)
+            if (limitReached && !configuredOnly) InlineNote(stringResource(R.string.apps_limit), Tone.Warning)
             if (!sources.loading && matches.isEmpty()) {
-                if (query.isNotBlank()) EmptyState("Sin coincidencias", "Prueba con otro nombre.")
-                else if (configuredOnly) EmptyState("Aún no tienes aplicaciones configuradas", "Elige una en Disponibles.")
-                else EmptyState("No hay más aplicaciones", "Android no muestra más aplicaciones disponibles.")
+                if (query.isNotBlank()) EmptyState(stringResource(R.string.apps_no_match), stringResource(R.string.apps_no_match_text))
+                else if (configuredOnly) EmptyState(stringResource(R.string.apps_none_configured), stringResource(R.string.apps_none_configured_text))
+                else EmptyState(stringResource(R.string.apps_no_more), stringResource(R.string.apps_no_more_text))
             }
             if (matches.isNotEmpty()) Panel {
                 LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
@@ -156,17 +159,17 @@ internal fun ApplicationsPanel(policies: Map<String, AppContentPolicy>) {
                             headlineContent = { Text(label, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                             supportingContent = {
                                 val (tone, text) = when {
-                                    policy == null -> Tone.Neutral to "Sin configurar"
-                                    policy.level == ContentLevel.DISABLED -> Tone.Neutral to "L0 · Desactivada"
-                                    policy.transmit -> Tone.Ok to "Envío a las G2"
-                                    else -> Tone.Info to "Envío apagado"
+                                    policy == null -> Tone.Neutral to stringResource(R.string.apps_not_configured)
+                                    policy.level == ContentLevel.DISABLED -> Tone.Neutral to stringResource(R.string.apps_level_off)
+                                    policy.transmit -> Tone.Ok to stringResource(R.string.apps_sending_g2)
+                                    else -> Tone.Info to stringResource(R.string.apps_sending_off)
                                 }
                                 Column {
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         ToneGlyph(tone, size = 14.dp)
                                         Text(text, style = MaterialTheme.typography.bodySmall)
                                     }
-                                    if (policy != null && policy.level != ContentLevel.DISABLED) Text("L${policy.level.ordinal} · ${levelNames[policy.level.ordinal]}", style = MaterialTheme.typography.bodySmall)
+                                    if (policy != null && policy.level != ContentLevel.DISABLED) Text("L${policy.level.ordinal} · ${stringResource(levelNames[policy.level.ordinal])}", style = MaterialTheme.typography.bodySmall)
                                 }
                             },
                             leadingContent = { ApplicationIcon(manager, app.id, icons) },
@@ -183,7 +186,7 @@ internal fun ApplicationsPanel(policies: Map<String, AppContentPolicy>) {
         }
     }
     selected?.let { source ->
-        val name = duplicateNames[source] ?: sources.apps.firstOrNull { it.id == source }?.name ?: "Aplicación"
+        val name = duplicateNames[source] ?: sources.apps.firstOrNull { it.id == source }?.name ?: stringResource(R.string.apps_fallback_name)
         SourceOptions(source, name, policies[source], manager, icons,
             onDismiss = { selected = null }, onAdded = { configuredOnly = true; query = "" })
     }
@@ -198,13 +201,13 @@ internal fun ExactPackageTool() {
     val policies by AppPolicies.state.collectAsStateWithLifecycle()
     var input by rememberSaveable { mutableStateOf("") }
     var selected by remember { mutableStateOf<String?>(null) }
-    Disclosure("Añadir por paquete") {
-        OutlinedTextField(input, { input = it.take(MAX_CONTENT_PACKAGE_LENGTH) }, label = { Text("Paquete exacto") },
+    Disclosure(stringResource(R.string.apps_add_package)) {
+        OutlinedTextField(input, { input = it.take(MAX_CONTENT_PACKAGE_LENGTH) }, label = { Text(stringResource(R.string.apps_exact_package)) },
             singleLine = true, modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None,
                 autoCorrectEnabled = false, keyboardType = KeyboardType.Uri))
         Button(enabled = validContentPackage(input) && (input in policies || policies.size < LocalContentSession.MAX_APPS),
-            onClick = { selected = input; input = "" }) { Text("Abrir opciones") }
+            onClick = { selected = input; input = "" }) { Text(stringResource(R.string.apps_open_options)) }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { selected = null }
     selected?.let { source ->
@@ -217,7 +220,7 @@ internal fun ExactPackageTool() {
 
 @Composable
 private fun SourcePinButton(label: String, pinned: Boolean, onClick: () -> Unit) {
-    val description = if (pinned) "Desfijar $label en las G2" else "Fijar $label en las G2"
+    val description = if (pinned) stringResource(R.string.apps_unpin, label) else stringResource(R.string.apps_pin, label)
     Box(
         Modifier.size(Visual.touch).clip(CircleShape)
             .clickable(role = Role.Button, onClick = onClick)
@@ -260,20 +263,20 @@ private fun SourceOptions(source: String, label: String, policy: AppContentPolic
             ApplicationIcon(manager, source, icons)
             Column(Modifier.weight(1f)) {
                 Text(label, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (policy != null) Text("L${policy.level.ordinal} · " + if (policy.transmit) "Envío activo" else "Envío apagado",
+                if (policy != null) Text("L${policy.level.ordinal} · " + if (policy.transmit) stringResource(R.string.apps_sending_on) else stringResource(R.string.apps_sending_off),
                     color = Visual.muted, style = MaterialTheme.typography.labelMedium)
             }
         } }, text = {
         Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (policy == null) {
-                Text("Después de añadirla, elige su nivel de privacidad y activa «Mostrar en las G2» si quieres enviarlas.")
-                Button(onClick = { AppPolicies.configure(source, AppContentPolicy()); onAdded() }) { Text("Añadir aplicación") }
+                Text(stringResource(R.string.apps_add_intro))
+                Button(onClick = { AppPolicies.configure(source, AppContentPolicy()); onAdded() }) { Text(stringResource(R.string.apps_add)) }
             } else {
-                SettingToggle("Mostrar en las G2", policy.transmit, policy.level != ContentLevel.DISABLED,
-                    supporting = if (policy.level == ContentLevel.DISABLED) "Elige un nivel de privacidad para activarlo." else null) {
+                SettingToggle(stringResource(R.string.apps_show_g2), policy.transmit, policy.level != ContentLevel.DISABLED,
+                    supporting = if (policy.level == ContentLevel.DISABLED) stringResource(R.string.apps_show_g2_note) else null) {
                     AppPolicies.configure(source, policy.copy(transmit = it))
                 }
-                SectionTitle("Privacidad")
+                SectionTitle(stringResource(R.string.apps_privacy))
                 Column(Modifier.selectableGroup()) {
                     ContentLevel.entries.forEach { level ->
                         Row(Modifier.fillMaxWidth().heightIn(min = Visual.touch)
@@ -281,41 +284,41 @@ private fun SourceOptions(source: String, label: String, policy: AppContentPolic
                             .padding(vertical = 6.dp), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             RadioButton(policy.level == level, onClick = null, modifier = Modifier.padding(top = 2.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("L${level.ordinal} · ${levelNames[level.ordinal]}", style = MaterialTheme.typography.bodyLarge)
-                                Text(levelDescriptions[level.ordinal], color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+                                Text("L${level.ordinal} · ${stringResource(levelNames[level.ordinal])}", style = MaterialTheme.typography.bodyLarge)
+                                Text(stringResource(levelDescriptions[level.ordinal]), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
                             }
                         }
                     }
                 }
                 HorizontalDivider(color = Visual.line)
-                SectionTitle("Contexto e iconos")
+                SectionTitle(stringResource(R.string.apps_context_icons))
                 val selected = policy.contextFilters.sorted()
                 OutlinedButton(onClick = { choosingContext = true }, enabled = policy.level != ContentLevel.DISABLED) {
                     val icon = (selected.singleOrNull() ?: ContextFilter.GENERAL).ui.icon
                     Icon(painterResource(icon), null, Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text(if (selected.isEmpty()) "Automático" else "Editar filtros (${selected.size})")
+                    Text(if (selected.isEmpty()) stringResource(R.string.context_automatic) else stringResource(R.string.apps_edit_filters, selected.size))
                 }
                 if (selected.isNotEmpty()) Text(selected.map { stringResource(it.ui.label) }.joinToString(" · "))
                 HorizontalDivider(color = Visual.line)
-                SectionTitle("Prioridad de avisos")
+                SectionTitle(stringResource(R.string.apps_priority))
                 val priorities = NoticePriority.entries
-                Segmented(priorities.map { it.label }, priorities.indexOf(policy.priority)) { AppPolicies.configurePriority(source, priorities[it]) }
-                Text(policy.priority.description, color = Visual.muted, style = MaterialTheme.typography.bodySmall)
-                Disclosure("Opciones avanzadas") {
+                Segmented(priorities.map { stringResource(it.label) }, priorities.indexOf(policy.priority)) { AppPolicies.configurePriority(source, priorities[it]) }
+                Text(stringResource(policy.priority.description), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+                Disclosure(stringResource(R.string.apps_advanced)) {
                     if (BuildConfig.ADVANCED_EXTRACTION) {
-                        SettingToggle("Lectura ampliada · nivel 4", policy.advanced, policy.level == ContentLevel.ALL_STANDARD_CONTENT,
-                            supporting = "Lee el último mensaje estructurado y texto de vistas públicas con el permiso L4.") {
+                        SettingToggle(stringResource(R.string.apps_extended_reading), policy.advanced, policy.level == ContentLevel.ALL_STANDARD_CONTENT,
+                            supporting = stringResource(R.string.apps_extended_reading_note)) {
                             AppPolicies.configureAdvanced(source, it)
                         }
                     }
                     Text(source, color = Visual.muted, style = MaterialTheme.typography.bodySmall)
                     TextButton(onClick = { AppPolicies.remove(source); onDismiss() },
-                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Quitar de GlanceNative") }
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(stringResource(R.string.apps_remove)) }
                 }
             }
         }
-    }, confirmButton = { TextButton(onClick = onDismiss) { Text("Cerrar") } })
+    }, confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) } })
     if (choosingContext && policy != null) ContextFiltersDialog(policy.contextFilters,
         onDismiss = { choosingContext = false },
         onApply = { applied ->
@@ -329,10 +332,10 @@ private fun ContextFiltersDialog(configured: Set<ContextFilter>, onDismiss: () -
     var draft by remember { mutableStateOf(configured) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Contexto e iconos") },
+        title = { Text(stringResource(R.string.apps_context_icons)) },
         text = {
             Column {
-                Text(if (draft.isEmpty()) "Automático" else "${draft.size} filtros seleccionados", color = Visual.light)
+                Text(if (draft.isEmpty()) stringResource(R.string.context_automatic) else pluralStringResource(R.plurals.context_selected, draft.size, draft.size), color = Visual.light)
                 Column(Modifier.heightIn(max = 310.dp).verticalScroll(rememberScrollState())) {
                     ContextFilter.entries.forEach { filter ->
                         val checked = filter in draft
@@ -347,10 +350,10 @@ private fun ContextFiltersDialog(configured: Set<ContextFilter>, onDismiss: () -
                         }
                     }
                 }
-                TextButton(onClick = { draft = emptySet() }, enabled = draft.isNotEmpty()) { Text("Restaurar Automático") }
+                TextButton(onClick = { draft = emptySet() }, enabled = draft.isNotEmpty()) { Text(stringResource(R.string.context_restore_auto)) }
             }
         },
-        confirmButton = { TextButton(onClick = { onApply(draft) }) { Text("Aplicar filtros") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+        confirmButton = { TextButton(onClick = { onApply(draft) }) { Text(stringResource(R.string.context_apply)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

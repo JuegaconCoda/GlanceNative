@@ -1,5 +1,7 @@
 package com.glancenative.durable
 
+import androidx.compose.ui.res.stringResource
+import com.glancenative.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -22,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.pluralStringResource
 
 internal data class LiveNotice(val source: String, val title: String, val body: String?, val expandedBody: String? = body) {
     override fun toString() = "LiveNotice(content withheld)"
@@ -32,8 +35,9 @@ internal data class LiveOverview(
     val preview: LiveNotice? = null,
 )
 
-internal fun ExtractedContent.toLiveNotice(): LiveNotice {
-    if (level == ContentLevel.NOTICE_ONLY) return LiveNotice(source, "Nuevo aviso autorizado", null)
+/** [noticeOnly] and [noText] are the app's texts for a notice without readable title (19E.2: chosen by the caller's language). */
+internal fun ExtractedContent.toLiveNotice(noticeOnly: String, noText: String): LiveNotice {
+    if (level == ContentLevel.NOTICE_ONLY) return LiveNotice(source, noticeOnly, null)
     fun read(field: ContentField) = fields[field]?.takeIf { level.permits(field) && it.access == FieldAccess.ACCESSIBLE }
         ?.values?.joinToString(" ")?.takeIf(String::isNotBlank)
     val extended = advanced.texts.take(4).takeIf { level == ContentLevel.ALL_STANDARD_CONTENT }.orEmpty()
@@ -43,7 +47,7 @@ internal fun ExtractedContent.toLiveNotice(): LiveNotice {
     val long = read(ContentField.BIG_TEXT) ?: read(ContentField.TEXT_LINES)
     val fallback = extended.filter { it.role != TextRole.TITLE }.joinToString(" ") { it.text }.takeIf(String::isNotBlank)
     val body = standard ?: long ?: fallback
-    return LiveNotice(source, title?.take(128) ?: if (body == null) "Notificación sin texto" else "",
+    return LiveNotice(source, title?.take(128) ?: if (body == null) noText else "",
         body?.take(768), (long ?: standard ?: fallback)?.take(768))
 }
 
@@ -57,6 +61,8 @@ internal fun HabitualOverview(home: Boolean, livePreview: Boolean, onPreview: (B
     val owner = LocalLifecycleOwner.current
     var picture by remember { mutableStateOf(ConnectionPicture.CLOSED) }
     var overview by remember(channel.transmitting, livePreview, policies) { mutableStateOf(LiveOverview()) }
+    val noticeOnly = stringResource(R.string.live_notice_only)
+    val noText = stringResource(R.string.live_no_text)
     LaunchedEffect(owner, home, channel.transmitting, channel.manualActivation, livePreview, policies) {
         if (!channel.transmitting) {
             picture = ConnectionPicture.CLOSED
@@ -68,7 +74,7 @@ internal fun HabitualOverview(home: Boolean, livePreview: Boolean, onPreview: (B
                 while (true) {
                     if (home) picture = transition.observe(
                         withContext(Dispatchers.IO) { DurableRuntime.receivingRecently() }, channel.manualActivation)
-                    else overview = withContext(Dispatchers.IO) { DurableRuntime.visualOverview(livePreview) }
+                    else overview = withContext(Dispatchers.IO) { DurableRuntime.visualOverview(livePreview, noticeOnly, noText) }
                     delay(if (home) 1_000 else 700)
                 }
             } finally {
@@ -83,67 +89,67 @@ internal fun HabitualOverview(home: Boolean, livePreview: Boolean, onPreview: (B
         Panel {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 SectionTitle("Even G2", Modifier.weight(1f))
-                StatusChip(if (channel.paired) "Vínculo guardado" else "Sin vincular", if (channel.paired) Tone.Ok else Tone.Neutral)
+                StatusChip(if (channel.paired) stringResource(R.string.pairing_saved_short) else stringResource(R.string.pairing_unpaired), if (channel.paired) Tone.Ok else Tone.Neutral)
             }
             GlassesPicture(if (receiving) picture else ConnectionPicture.CLOSED, Modifier.fillMaxWidth().height(120.dp))
             Text(when {
-                receiving -> "Even App está recibiendo"
-                channel.transmitWanted -> "Esperando a Even App"
-                else -> "Conexión habitual apagada"
+                receiving -> stringResource(R.string.home_receiving)
+                channel.transmitWanted -> stringResource(R.string.daily_waiting_even)
+                else -> stringResource(R.string.daily_off)
             }, style = MaterialTheme.typography.bodyLarge, color = if (receiving) Visual.light else Visual.muted)
-            Button(onClick = onSession, modifier = Modifier.fillMaxWidth()) { Text("Gestionar conexión") }
+            Button(onClick = onSession, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_manage_connection)) }
         }
         Spacer(Modifier.height(Visual.gap))
         Panel {
-            SectionTitle("Estado")
+            SectionTitle(stringResource(R.string.home_status_title))
             // When access is missing the banner above already carries the warning and the action.
             if (accessGranted) {
-                StatusRow("Acceso de Android", "Concedido", Tone.Ok)
+                StatusRow(stringResource(R.string.home_access), stringResource(R.string.home_access_granted), Tone.Ok)
                 HorizontalDivider(color = Visual.line)
             }
-            StatusRow("Vínculo con Even App", if (channel.paired) "Guardado en este móvil" else "Aún no creado", if (channel.paired) Tone.Ok else Tone.Neutral,
+            StatusRow(stringResource(R.string.home_pairing), if (channel.paired) stringResource(R.string.home_pairing_saved) else stringResource(R.string.home_pairing_none), if (channel.paired) Tone.Ok else Tone.Neutral,
                 onSession)
             HorizontalDivider(color = Visual.line)
-            StatusRow("Aplicaciones", if (configured == 0) "Ninguna configurada" else (if (configured == 1) "1 configurada" else "$configured configuradas") + " · " + (if (pinned == 1) "1 fijada" else "$pinned fijadas"),
+            StatusRow(stringResource(R.string.home_apps), if (configured == 0) stringResource(R.string.home_apps_none) else pluralStringResource(R.plurals.home_apps_configured, configured, configured) + " · " + pluralStringResource(R.plurals.home_apps_pinned, pinned, pinned),
                 if (configured == 0) Tone.Neutral else Tone.Ok, onApplications)
         }
     } else if (notificationSettings) {
         // Ajustes → Notificaciones (19A.1): the same runtime settings that used to sit in Sesión.
         Panel {
-            SectionTitle("Pantalla principal de las G2")
+            SectionTitle(stringResource(R.string.notif_main_title))
             val modes = MainDisplayMode.entries
-            Segmented(modes.map { if (it == MainDisplayMode.PINNED_ONLY) "Solo fijadas" else "Principal automática" },
+            Segmented(modes.map { if (it == MainDisplayMode.PINNED_ONLY) stringResource(R.string.notif_pinned_only) else stringResource(R.string.notif_main_auto) },
                 modes.indexOf(channel.mainMode), enabled = !channel.storageError) { index ->
                 scope.launch(Dispatchers.IO) { DurableRuntime.setMainMode(modes[index]) }
             }
-            Text("Los avisos de apps sin fijar desaparecen al terminar su plazo.", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.notif_unpinned_expire), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
             HorizontalDivider(color = Visual.line)
-            Text("Duración de los avisos", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.notif_duration_title), style = MaterialTheme.typography.titleSmall)
             if (channel.transmitting) {
                 val durations = PinnedPresentation.durations
                 Segmented(durations.map { "$it s" }, durations.indexOf(overview.seconds)) { index ->
                     scope.launch { withContext(Dispatchers.IO) { DurableRuntime.setBubbleDuration(durations[index]) } }
                 }
-            } else Text("Disponible mientras la conexión habitual está activa.", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+            } else Text(stringResource(R.string.notif_duration_when), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
             HorizontalDivider(color = Visual.line)
-            Text("La prioridad, la fijación y el nivel de cada app se eligen en Aplicaciones.", color = Visual.muted,
+            Text(stringResource(R.string.notif_choose_in_apps), color = Visual.muted,
                 style = MaterialTheme.typography.bodySmall)
-            OutlinedButton(onClick = onApplications, modifier = Modifier.fillMaxWidth()) { Text("Abrir Aplicaciones") }
+            OutlinedButton(onClick = onApplications, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.notif_open_apps)) }
         }
     } else {
         // Sesión (19A.1): only what the session shows now; the settings live in Ajustes.
         Panel {
-            SectionTitle("Presentación en las G2")
-            Text(if (channel.mainMode == MainDisplayMode.PINNED_ONLY) "Pantalla principal: solo fijadas" else "Pantalla principal: automática",
+            SectionTitle(stringResource(R.string.session_presentation_title))
+            Text(if (channel.mainMode == MainDisplayMode.PINNED_ONLY) stringResource(R.string.session_main_pinned) else stringResource(R.string.session_main_auto),
                 style = MaterialTheme.typography.bodyMedium)
-            Text(if (overview.pages == 0) "Ninguna página fijada activa. Elige qué fijar desde Aplicaciones."
-                else "${overview.pages} páginas fijadas activas", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
-            if (channel.transmitting) Text("Duración de los avisos: ${overview.seconds} s", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
-            Text(if (channel.showPhoneBattery) "Batería del móvil: visible en las G2" else "Batería del móvil: oculta",
+            Text(if (overview.pages == 0) stringResource(R.string.session_no_pages)
+                else pluralStringResource(R.plurals.session_pages, overview.pages, overview.pages), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+            if (channel.transmitting) Text(stringResource(R.string.session_duration, overview.seconds), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+            Text(if (channel.showPhoneBattery) stringResource(R.string.session_battery_shown) else stringResource(R.string.session_battery_hidden),
                 color = Visual.muted, style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (channel.transmitting) TextButton(onClick = { onPreview(true) }) { Text("Ver aviso actual") }
-                TextButton(onClick = onSettings) { Text("Cambiar en Ajustes") }
+                if (channel.transmitting) TextButton(onClick = { onPreview(true) }) { Text(stringResource(R.string.session_view_current)) }
+                TextButton(onClick = onSettings) { Text(stringResource(R.string.session_change_in_settings)) }
             }
         }
         if (livePreview && channel.transmitting) {
@@ -151,10 +157,10 @@ internal fun HabitualOverview(home: Boolean, livePreview: Boolean, onPreview: (B
                 val preview = overview.preview
                 Panel(Modifier.verticalScroll(rememberScrollState())) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        SectionTitle("Vista previa de las G2", Modifier.weight(1f))
-                        TextButton(onClick = { onPreview(false) }) { Text("Cerrar") }
+                        SectionTitle(stringResource(R.string.session_preview_title), Modifier.weight(1f))
+                        TextButton(onClick = { onPreview(false) }) { Text(stringResource(R.string.action_close)) }
                     }
-                    if (preview == null) EmptyState("No hay avisos activos", "Cuando llegue un aviso autorizado lo verás aquí.")
+                    if (preview == null) EmptyState(stringResource(R.string.session_no_notices), stringResource(R.string.session_no_notices_text))
                     preview?.let { GlassesPreview(it.source, it.title, it.body, simulated = false, expandedBody = it.expandedBody) }
                 }
             }

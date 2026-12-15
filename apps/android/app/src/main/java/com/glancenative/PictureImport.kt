@@ -28,21 +28,22 @@ import java.io.RandomAccessFile
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
+import androidx.annotation.StringRes
 
 internal enum class PictureFormat(val label: String) { PNG("PNG"), JPEG("JPEG"), GIF("GIF"), WEBP("WebP") }
 
 /** Why a picture was not imported. The text says what happened and what the user can do. */
-internal enum class PictureError(val text: String) {
-    UNREADABLE("No se pudo leer la imagen. Comprueba que sigue en el teléfono y vuelve a elegirla."),
-    TIMEOUT("La imagen tarda demasiado en llegar. Si está en la nube, descárgala primero en el teléfono y vuelve a elegirla."),
-    FORMAT("Formato no admitido. Usa una imagen PNG, JPEG, WebP o GIF."),
-    DAMAGED("La imagen está dañada o incompleta. Elige otra o vuelve a exportarla."),
-    TOO_MANY_BYTES("La imagen supera 32 MB. Elige una más pequeña o redúcela antes."),
-    TOO_MANY_PIXELS("La imagen tiene demasiados píxeles (máximo 52 megapíxeles). Redúcela antes de elegirla."),
-    TOO_LARGE("No hay memoria suficiente para abrir esta imagen. Redúcela antes de elegirla."),
-    ANIMATION("La animación (o el GIF) supera 4 MB o 2048 × 2048 píxeles y no se puede reducir sin perder el movimiento. Elige una más pequeña."),
-    STORAGE("No se pudo guardar la imagen. Comprueba que queda espacio libre en el teléfono."),
-    NO_PICKER("Este teléfono no ofrece ningún selector de imágenes."),
+internal enum class PictureError(@StringRes val text: Int) {
+    UNREADABLE(R.string.picture_error_unreadable),
+    TIMEOUT(R.string.picture_error_timeout),
+    FORMAT(R.string.picture_error_format),
+    DAMAGED(R.string.picture_error_damaged),
+    TOO_MANY_BYTES(R.string.picture_error_bytes),
+    TOO_MANY_PIXELS(R.string.picture_error_pixels),
+    TOO_LARGE(R.string.picture_error_memory),
+    ANIMATION(R.string.picture_error_animation),
+    STORAGE(R.string.picture_error_storage),
+    NO_PICKER(R.string.picture_error_no_picker),
 }
 
 /**

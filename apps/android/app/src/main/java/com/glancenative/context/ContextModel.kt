@@ -6,6 +6,8 @@ import com.glancenative.content.NoticePriority
 import com.glancenative.content.ContentLevel
 import com.glancenative.content.FieldAccess
 import com.glancenative.advanced.TextOrigin
+import com.glancenative.R
+import androidx.annotation.StringRes
 
 internal const val CONTEXT_CLASSIFIER_VERSION = 4
 
@@ -23,15 +25,15 @@ internal enum class ContextFilter(val label: String, val icon: String) {
 internal fun Set<ContextFilter>.contextFilterLabel(): String = ContextFilter.entries
     .filter { it in this }.joinToString(", ") { it.label }.ifEmpty { "Automático" }
 
-internal enum class ContextCategory(val label: String) {
-    GENERIC("Genérica"), MESSAGE("Mensaje"), CALL("Llamada"), NAVIGATION("Navegación"),
-    PUBLIC_TRANSPORT("Transporte público"), WORKOUT("Entrenamiento"), WORKOUT_REST("Descanso entre series"),
-    TIMER("Temporizador"), MEDIA("Multimedia"),
-    CALENDAR("Calendario"), REMINDER("Recordatorio"), RIDE("Transporte bajo demanda"), HOME("Domótica"),
-    PARCEL("Paquetería y pedidos"), WEATHER("Meteorología"), DOWNLOAD("Descarga"), TRANSFER("Transferencia o copia"),
-    SECURITY("Seguridad y sistema"), EMAIL("Correo"), SPORTS("Deportes"), BANKING("Banca"),
+internal enum class ContextCategory(@StringRes val label: Int) {
+    GENERIC(R.string.category_generic), MESSAGE(R.string.category_message), CALL(R.string.category_call), NAVIGATION(R.string.category_navigation),
+    PUBLIC_TRANSPORT(R.string.category_public_transport), WORKOUT(R.string.category_workout), WORKOUT_REST(R.string.category_workout_rest),
+    TIMER(R.string.category_timer), MEDIA(R.string.category_media),
+    CALENDAR(R.string.category_calendar), REMINDER(R.string.category_reminder), RIDE(R.string.category_ride), HOME(R.string.category_home),
+    PARCEL(R.string.category_parcel), WEATHER(R.string.category_weather), DOWNLOAD(R.string.category_download), TRANSFER(R.string.category_transfer),
+    SECURITY(R.string.category_security), EMAIL(R.string.category_email), SPORTS(R.string.category_sports), BANKING(R.string.category_banking),
     /** 19B.1B: a user filter chosen by a user rule; the finding names the rule (and so the filter). */
-    CUSTOM("Filtro personalizado");
+    CUSTOM(R.string.category_custom);
 
     fun filter(): ContextFilter? = when (this) {
         NAVIGATION -> ContextFilter.NAVIGATION
@@ -100,12 +102,12 @@ internal enum class ContextReason(val label: String) {
     USER_RULE("Una regla del usuario eligió el filtro"),
 }
 
-internal enum class ContextField(val label: String) {
-    EXERCISE("Ejercicio"), SET("Serie"), SET_TOTAL("Total de series"), REPETITIONS("Repeticiones"),
-    WEIGHT("Peso"), WEIGHT_UNIT("Unidad de peso"), REMAINING_SECONDS("Segundos restantes publicados"),
-    DURATION_SECONDS("Duración publicada en segundos"), MANEUVER("Maniobra"), DIRECTION("Dirección"),
-    DISTANCE("Distancia"), INSTRUCTION("Instrucción"), NEXT_POINT("Siguiente punto"), DESTINATION("Destino"),
-    TRANSPORT_MODE("Medio de transporte"), LINE("Línea"), STOP("Parada"),
+internal enum class ContextField(@StringRes val label: Int) {
+    EXERCISE(R.string.field_exercise), SET(R.string.field_set), SET_TOTAL(R.string.field_set_total), REPETITIONS(R.string.field_repetitions),
+    WEIGHT(R.string.field_weight), WEIGHT_UNIT(R.string.field_weight_unit), REMAINING_SECONDS(R.string.field_remaining_seconds),
+    DURATION_SECONDS(R.string.field_duration_seconds), MANEUVER(R.string.field_maneuver), DIRECTION(R.string.field_direction),
+    DISTANCE(R.string.field_distance), INSTRUCTION(R.string.field_instruction), NEXT_POINT(R.string.field_next_point), DESTINATION(R.string.field_destination),
+    TRANSPORT_MODE(R.string.field_transport_mode), LINE(R.string.field_line), STOP(R.string.field_stop),
 }
 
 internal enum class ContextOrigin(val label: String) {
