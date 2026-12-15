@@ -1,8 +1,10 @@
 <resources>
-    <style name="Theme.GlanceNative" parent="android:style/Theme.Material.NoActionBar">
+    <!-- 19E.1: AppCompat parent; see values/themes.xml. -->
+    <style name="Theme.GlanceNative" parent="Theme.AppCompat.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowBackground">#0E1310</item>
         <item name="android:colorAccent">#7FDBA6</item>
+        <item name="colorAccent">#7FDBA6</item>
     </style>
 </resources>

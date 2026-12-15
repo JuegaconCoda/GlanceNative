@@ -20,7 +20,8 @@ internal fun optedInPhoneBattery(protocol: Int, enabled: Boolean, read: () -> In
 /** Called under the runtime monitor, after rechecking the current notification policy. */
 internal fun projectDurableSnapshot(session: LocalContentSession, epoch: String, ack: Long, gap: Boolean, protocol: Int,
     phoneBattery: Int? = null, trace: ((SnapshotTrace) -> Unit)? = null,
-    appLabel: (ContentFrame) -> String? = { null }, design: String? = null): DurableSnapshot? {
+    appLabel: (ContentFrame) -> String? = { null }, design: String? = null,
+    environment: com.glancenative.PresentationEnvironment? = null): DurableSnapshot? {
     val presentation = session.presentation()
     val revision = session.wireRevision()
     if (ack > revision) return null
@@ -65,7 +66,9 @@ internal fun projectDurableSnapshot(session: LocalContentSession, epoch: String,
     val display = if (protocol >= 4) {
         val mode = if (presentation.mode == MainDisplayMode.PINNED_ONLY) "pinned" else "automatic"
         val aliases = pages.joinToString(",") { """"${it.alias}"""" }
-        ""","mode":"$mode","pages":[$aliases],"phoneBattery":${phoneBattery?.takeIf { it in 0..100 }}"""
+        // 19E.1: protocol 13 adds the app language and Android's 12/24 h setting; 12 and older never carry them.
+        val language = if (protocol >= 13) (environment ?: com.glancenative.PresentationEnvironment.FALLBACK).json() else ""
+        ""","mode":"$mode","pages":[$aliases],"phoneBattery":${phoneBattery?.takeIf { it in 0..100 }}$language"""
     } else ""
     val suffix = ""","presentation":{"pin":$pinJson,"bubble":$bubbleJson,"queued":$queued,"arrival":${presentation.arrival}$primaryField$display}"""
     if (protocol < 5) { record(); return DurableSnapshot("$prefix$suffix}", omitted) }

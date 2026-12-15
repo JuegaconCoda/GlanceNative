@@ -6,6 +6,7 @@ import { contextualView, secondaryLines, type ContextIcon, type ContextView, typ
 import type { ContentCard } from './content-sync-model';
 import { baseLayout, layoutCapacity, layoutFor, type HudDesign, type HudLayout } from './hud-design';
 import { hasPlacement, placeHud, titleWidth } from './hud-placement';
+import { currentEnvironment, formatClock } from './i18n';
 
 export type HudMode = 'compact' | 'expanded';
 export type HudDetail = HudMode | 'auto';
@@ -55,8 +56,9 @@ ${downloadHint}` : text;
   return { mode, header: 'GLANCENATIVE', body, footer, hasContent: false };
 }
 
+/** 19E.1: follows the app language and Android's 12/24 h setting from protocol 13; without them, the 0.9.x WebView format. */
 export function localClock(date: Date): string {
-  return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  return formatClock(date, currentEnvironment());
 }
 
 export function untilNextMinute(now: number): number {
@@ -281,7 +283,7 @@ export class DailyHudReceiver extends ContentReceiver {
     return before?.pin !== next?.pin || before?.primary !== next?.primary ||
       previousBubble !== this.bubble?.ticket || before?.bubble?.id !== next?.bubble?.id ||
       before?.pages?.join(',') !== next?.pages?.join(',') || before?.mode !== next?.mode ||
-      before?.phoneBattery !== next?.phoneBattery || values(before) !== values(next) || fresh(oldClock) !== fresh(this.clockUntil) ||
+      before?.phoneBattery !== next?.phoneBattery || before?.locale !== next?.locale || before?.clock !== next?.clock || values(before) !== values(next) || fresh(oldClock) !== fresh(this.clockUntil) ||
       JSON.stringify(before?.icons) !== JSON.stringify(next?.icons) ||
       JSON.stringify(before?.labels) !== JSON.stringify(next?.labels) || before?.design?.fingerprint !== next?.design?.fingerprint;
   }

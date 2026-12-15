@@ -1,0 +1,42 @@
+<resources>
+    <!-- 19E.1: Spanish. Every text here must be identical to the 0.9.2 literal it replaces (AppLanguageResourcesTest). -->
+    <string name="listener_name">GlanceNative · notificaciones</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_subtitle">Personalización, notificaciones, dispositivos, privacidad y diagnóstico.</string>
+    <string name="settings_external">Externo</string>
+    <string name="settings_personalization_title">Personalización</string>
+    <string name="settings_personalization_description">Tema, editor del HUD, imagen de tus gafas y batería</string>
+    <string name="settings_personalization_summary">Tema: %1$s · editor del HUD · imagen de tus gafas</string>
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_description">Sistema, Español o English</string>
+    <string name="settings_notifications_title">Notificaciones</string>
+    <string name="settings_notifications_description">Pantalla principal de las G2 y duración de los avisos</string>
+    <string name="settings_devices_title">Dispositivos y conexión</string>
+    <string name="settings_devices_description">Even G2, vínculo y opciones avanzadas del canal</string>
+    <string name="settings_privacy_title">Privacidad</string>
+    <string name="settings_privacy_description">Niveles L0–L4, permisos y protección de pantalla</string>
+    <string name="settings_diagnostics_title">Diagnóstico</string>
+    <string name="settings_diagnostics_description">Estado técnico del canal y del acceso de Android</string>
+    <string name="settings_report_title">Reportar un problema</string>
+    <string name="settings_report_description">Formulario externo y voluntario</string>
+    <string name="settings_about_title">Acerca de</string>
+    <string name="settings_about_description">Versión, proyecto y apoyo voluntario</string>
+    <string name="settings_report_unavailable">No hay ninguna app para abrir el formulario. Dirección: %1$s</string>
+
+    <string name="language_section">Idioma de la aplicación</string>
+    <string name="language_system_current">Idioma del sistema (ahora %1$s)</string>
+    <string name="language_glasses">La hora de tus G2 sigue este idioma y el formato de 12/24 horas de Android.</string>
+    <string name="language_partial">Algunas pantallas aún no están traducidas al inglés.</string>
+    <string name="language_other_fallback">Si tu teléfono usa otro idioma, GlanceNative usa el inglés.</string>
+
+    <string name="about_version">Versión %1$s (%2$d)</string>
+    <string name="about_summary">Lleva tus notificaciones de Android, filtradas por ti, a las gafas Even G2. Proyecto independiente, sin afiliación con Even Realities, en desarrollo previo a su primera versión pública.</string>
+    <string name="about_open_source">Código abierto</string>
+    <string name="about_open_source_body">Se publicará como software libre. La licencia y el enlace al código fuente se añadirán cuando estén formalizados.</string>
+    <string name="about_third_party">Componentes de terceros: AndroidX, Jetpack Compose, Material 3 y Kotlin (Apache 2.0).</string>
+    <string name="about_support_title">Apoyar el proyecto</string>
+    <string name="about_support_body">GlanceNative es y seguirá siendo gratuita, sin funciones de pago ni publicidad. Si quieres, puedes apoyar su desarrollo con una aportación voluntaria.</string>
+    <string name="about_support_button">Apoyar el proyecto</string>
+    <string name="about_support_unavailable">No hay ninguna app para abrir el enlace. Dirección: %1$s</string>
+</resources>

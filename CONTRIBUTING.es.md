@@ -25,7 +25,7 @@ El proyecto tiene licencia `GPL-3.0-only` ([LICENSE](LICENSE)). Al enviar una co
 
 **Privacidad:** pruebas, capturas y commits con datos sintéticos. Nada puede leer más de lo que permite el nivel de la app, guardar texto de notificaciones, registrarlo ni abrir conexiones. Sin telemetría ni anuncios.
 
-**Requiere hablarlo antes:** el canal local y su autenticación, las versiones 1–12 del protocolo, los formatos guardados (deben seguir leyéndose todos los anteriores), los permisos del manifiesto y la política de red, la prioridad de clasificación y los identificadores de la app o del plugin.
+**Requiere hablarlo antes:** el canal local y su autenticación, las versiones 1–13 del protocolo, los formatos guardados (deben seguir leyéndose todos los anteriores), los permisos del manifiesto y la política de red, la prioridad de clasificación y los identificadores de la app o del plugin.
 
 **Dependencias:** evítalas. Si una es necesaria, explica por qué, fija su versión y añade su licencia a [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

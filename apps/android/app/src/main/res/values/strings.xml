@@ -1,4 +1,48 @@
 <resources>
+    <!-- 19E.1: the unqualified folder is the English fallback (D18 Q2); Spanish is in values-es. Conventions: docs/i18n-guide.md. -->
     <string name="app_name" translatable="false">GlanceNative</string>
-    <string name="listener_name">GlanceNative · notificaciones</string>
+    <string name="listener_name">GlanceNative · notifications</string>
+
+    <!-- Settings (pilot, 19E.1) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Personalization, notifications, devices, privacy and diagnostics.</string>
+    <string name="settings_external">External</string>
+    <string name="settings_personalization_title">Personalization</string>
+    <string name="settings_personalization_description">Theme, HUD editor, your glasses picture and battery</string>
+    <string name="settings_personalization_summary">Theme: %1$s · HUD editor · your glasses picture</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_description">System, Español or English</string>
+    <string name="settings_notifications_title">Notifications</string>
+    <string name="settings_notifications_description">G2 main screen and how long notices stay</string>
+    <string name="settings_devices_title">Devices and connection</string>
+    <string name="settings_devices_description">Even G2, link and advanced channel options</string>
+    <string name="settings_privacy_title">Privacy</string>
+    <string name="settings_privacy_description">L0–L4 levels, permissions and screen protection</string>
+    <string name="settings_diagnostics_title">Diagnostics</string>
+    <string name="settings_diagnostics_description">Technical status of the channel and of Android access</string>
+    <string name="settings_report_title">Report a problem</string>
+    <string name="settings_report_description">External, voluntary form</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_description">Version, project and voluntary support</string>
+    <string name="settings_report_unavailable">No app can open the form. Address: %1$s</string>
+
+    <!-- Settings -> Language (pilot, 19E.1). Language names are endonyms and are not translated. -->
+    <string name="language_section">App language</string>
+    <string name="language_system_current">System language (now %1$s)</string>
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_glasses">The clock on your G2 follows this language and Android\'s 12/24-hour setting.</string>
+    <string name="language_partial">Most screens are still in Spanish. They will be translated in an upcoming version.</string>
+    <string name="language_other_fallback">If your phone uses another language, GlanceNative uses English.</string>
+
+    <!-- Settings -> About (pilot screen, 19E.1) -->
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_summary">Brings your Android notifications, filtered by you, to the Even G2 glasses. An independent project, not affiliated with Even Realities, in development before its first public version.</string>
+    <string name="about_open_source">Open source</string>
+    <string name="about_open_source_body">It will be published as free software. The license and the link to the source code will be added once they are formalized.</string>
+    <string name="about_third_party">Third-party components: AndroidX, Jetpack Compose, Material 3 and Kotlin (Apache 2.0).</string>
+    <string name="about_support_title">Support the project</string>
+    <string name="about_support_body">GlanceNative is and will remain free, with no paid features or ads. If you like, you can support its development with a voluntary contribution.</string>
+    <string name="about_support_button">Support the project</string>
+    <string name="about_support_unavailable">No app can open the link. Address: %1$s</string>
 </resources>

@@ -22,7 +22,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Build
 import android.provider.Settings
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
@@ -84,7 +85,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-class MainActivity : ComponentActivity() {
+// 19E.1: AppCompatActivity (was ComponentActivity) so the per-app language also applies below Android 13.
+class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         NotificationSyncHooks.initialize(this)
@@ -113,6 +115,11 @@ class MainActivity : ComponentActivity() {
             ThemeMode.LIGHT -> UiModeManager.MODE_NIGHT_NO
             ThemeMode.DARK -> UiModeManager.MODE_NIGHT_YES
         })
+    }
+
+    /** 19E.1: AppCompat (below 13) or Android (13+) recreates this activity; the plugin reads the new language on its next poll. */
+    private fun chooseLanguage(language: AppLanguage) {
+        if (LanguagePreference.choice(this) != language) LanguagePreference.set(this, language)
     }
 
     private fun openListenerSettings(store: com.glancenative.notifications.NotificationStore, onError: (String) -> Unit) {
@@ -180,7 +187,7 @@ class MainActivity : ComponentActivity() {
             while (channel.transmitting && screen == 0) { receiving = withContext(Dispatchers.IO) { DurableRuntime.receivingRecently() }; delay(2_000) }
         }
         val setup = setupProgress(SetupInput(granted, policies.values, channel.paired, channel.transmitting, receiving))
-        val tabs = listOf("Inicio", "Aplicaciones", "Sesión", "Ajustes")
+        val tabs = listOf("Inicio", "Aplicaciones", "Sesión", stringResource(R.string.settings_title))
         Scaffold(containerColor = Visual.background, floatingActionButton = {
             // Pencil button of Sesion (owner decision, 19A.1): opens the existing HUD editor directly.
             if (screen == 2) FloatingActionButton(onClick = { hudScreen = "home" }, containerColor = MaterialTheme.colorScheme.primaryContainer) {
@@ -215,7 +222,7 @@ class MainActivity : ComponentActivity() {
                         else PageHeading(tabs[screen], when (screen) {
                             1 -> "Elige qué avisos puede mostrar GlanceNative."
                             2 -> "Conexión y presentación en las G2."
-                            else -> "Personalización, notificaciones, dispositivos, privacidad y diagnóstico."
+                            else -> stringResource(R.string.settings_subtitle)
                         })
                     }
                 }
@@ -245,6 +252,12 @@ class MainActivity : ComponentActivity() {
                     Column(verticalArrangement = Arrangement.spacedBy(Visual.gap)) {
                         PersonalizationSettings(theme, ::chooseTheme) { hudScreen = "home" }
                     }
+                }
+                if (screen == 3 && section == SettingsSection.LANGUAGE) item {
+                    // Kept as state: «System» may resolve to the language already shown, and then nothing is recreated.
+                    var language by remember { mutableStateOf(LanguagePreference.choice(this@MainActivity)) }
+                    val system = remember { effectiveLocale(AppLanguage.SYSTEM, LanguagePreference.systemTags(this@MainActivity)) }
+                    LanguageSettings(language, effectiveLocale(language, listOf(system)), system) { chooseLanguage(it); language = it }
                 }
                 if (screen == 3 && section == SettingsSection.NOTIFICATIONS) item {
                     HabitualOverview(false, false, {}, { navigate(1) }, { navigate(2) }, notificationSettings = true)

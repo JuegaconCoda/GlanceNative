@@ -155,6 +155,8 @@ internal class DurableServer private constructor(
         repeat(2) {
             val revision = snapshotPolicyRevision
             val protocol = when (h["accept"]) {
+                // 13 (19E.1) = 12 + presentation.locale and presentation.clock.
+                "application/json; ei-presentation=13" -> 13
                 "application/json; ei-presentation=12" -> 12
                 "application/json; ei-presentation=11" -> 11
                 "application/json; ei-presentation=10" -> 10

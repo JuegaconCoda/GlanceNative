@@ -2,6 +2,7 @@ import { DurablePair, DURABLE_API, durableMessage, randomNonce, digest } from '.
 import { parseContentSnapshot, HABITUAL_LIMITS, EXTENDED_HABITUAL_LIMITS, type ContentSnapshot } from './content-sync-model';
 import { configuredIcons, legacyConfiguredIcons, parseHudContexts, type ConfiguredIcon, type HudContext } from './context-hud';
 import { parseHudDesign, type HudDesign } from './hud-design';
+import type { ClockFormat, Locale } from './i18n';
 
 interface NoticeIcon { id: string; version: number; icon: ConfiguredIcon }
 interface NoticeLabel { id: string; version: number; name: string }
@@ -23,12 +24,17 @@ export interface DailyPresentation {
   labels?: NoticeLabel[];
   design?: HudDesign;
   designInvalid?: boolean;
+  /** Protocol 13 only (19E.1): the app language and Android's 12/24 h setting. */
+  locale?: Locale;
+  clock?: ClockFormat;
 }
 interface DailySnapshot { omitted: number; gap: boolean; content: ContentSnapshot }
-export type DailyEnvelope = DailySnapshot & ({ protocol: 1 } | { protocol: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12; presentation: DailyPresentation });
+export type DailyEnvelope = DailySnapshot & ({ protocol: 1 } | { protocol: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13; presentation: DailyPresentation });
 // 11 (19B.1A) = 10 + design v2 with the free-placement anchors. Older Android releases answer 1 and the client steps down.
 // 12 (19B.1A.1) = 11 + design v3 with the General master layout that every category without its own template inherits.
-const CURRENT_PRESENTATION = 12;
+// 13 (19E.1) = 12 + presentation.locale ("es" | "en") and presentation.clock ("12" | "24"). Android 0.9.x answers 1 and the
+// client steps down to 12, which never carries them.
+const CURRENT_PRESENTATION = 13;
 
 function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new DurableFailure('protocol');
@@ -42,7 +48,7 @@ function integer(value: unknown, min: number, max: number): number {
 export function parseDailyEnvelope(raw: string): DailyEnvelope {
   if (new TextEncoder().encode(raw).length > 16000) throw new DurableFailure('protocol');
   const v = object(JSON.parse(raw));
-  const hasDesign = v.protocol === 10 || v.protocol === 11 || v.protocol === 12;
+  const hasDesign = v.protocol === 10 || v.protocol === 11 || v.protocol === 12 || v.protocol === 13;
   const hasLabels = v.protocol === 8 || v.protocol === 9 || hasDesign;
   const hasIcons = v.protocol === 6 || v.protocol === 7 || hasLabels;
   const keys = v.protocol === 1 ? 'content,gap,omitted,protocol' : hasDesign ?
@@ -54,10 +60,11 @@ export function parseDailyEnvelope(raw: string): DailyEnvelope {
   const snapshot = { gap: v.gap, omitted: integer(v.omitted, 0, 2_000_000_000),
     content: parseContentSnapshot(JSON.stringify(v.content), v.protocol === 9 || hasDesign ? EXTENDED_HABITUAL_LIMITS : HABITUAL_LIMITS) };
   if (v.protocol === 1) return { protocol: 1, ...snapshot };
-  if (v.protocol !== 2 && v.protocol !== 3 && v.protocol !== 4 && v.protocol !== 5 && v.protocol !== 6 && v.protocol !== 7 && v.protocol !== 8 && v.protocol !== 9 && v.protocol !== 10 && v.protocol !== 11 && v.protocol !== 12)
+  if (v.protocol !== 2 && v.protocol !== 3 && v.protocol !== 4 && v.protocol !== 5 && v.protocol !== 6 && v.protocol !== 7 && v.protocol !== 8 && v.protocol !== 9 && v.protocol !== 10 && v.protocol !== 11 && v.protocol !== 12 && v.protocol !== 13)
     throw new DurableFailure('protocol');
   const p = object(v.presentation);
-  const fields = v.protocol >= 4 ? 'arrival,bubble,mode,pages,phoneBattery,pin,primary,queued'
+  const fields = v.protocol >= 13 ? 'arrival,bubble,clock,locale,mode,pages,phoneBattery,pin,primary,queued'
+    : v.protocol >= 4 ? 'arrival,bubble,mode,pages,phoneBattery,pin,primary,queued'
     : v.protocol === 3 ? 'arrival,bubble,pin,primary,queued' : 'arrival,bubble,pin,queued';
   if (Object.keys(p).sort().join(',') !== fields) throw new DurableFailure('protocol');
   const active = new Map(snapshot.content.cards.filter(card => card.kind !== 'removed').map(card => [card.id, card.source]));
@@ -74,6 +81,11 @@ export function parseDailyEnvelope(raw: string): DailyEnvelope {
         new Set(p.pages.map(id => active.get(id))).size !== p.pages.length ||
         (p.pages[0] ?? null) !== pin || p.mode === 'pinned' && primary !== pin) throw new DurableFailure('protocol');
     display = { mode: p.mode, pages: p.pages, phoneBattery: p.phoneBattery === null ? null : integer(p.phoneBattery, 0, 100) };
+  }
+  let environment: Pick<DailyPresentation, 'locale' | 'clock'> = {};
+  if (v.protocol >= 13) {
+    if ((p.locale !== 'es' && p.locale !== 'en') || (p.clock !== '12' && p.clock !== '24')) throw new DurableFailure('protocol');
+    environment = { locale: p.locale, clock: p.clock };
   }
   let bubble: DailyPresentation['bubble'] = null;
   if (p.bubble !== null) {
@@ -112,8 +124,8 @@ export function parseDailyEnvelope(raw: string): DailyEnvelope {
       return { id, version, name };
     });
   }
-  const design = hasDesign ? parseHudDesign(v.design, v.protocol >= 11, v.protocol === 12) : undefined;
-  return { protocol: v.protocol, ...snapshot, presentation: { pin, primary, bubble, arrival, queued, ...display,
+  const design = hasDesign ? parseHudDesign(v.design, v.protocol >= 11, v.protocol >= 12) : undefined;
+  return { protocol: v.protocol, ...snapshot, presentation: { pin, primary, bubble, arrival, queued, ...display, ...environment,
     ...(contexts && { contexts }), ...(icons && { icons }), ...(labels && { labels }),
     ...(design ? { design } : hasDesign && v.design !== null ? { designInvalid: true } : {}) } };
 }

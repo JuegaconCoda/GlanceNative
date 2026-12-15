@@ -13,6 +13,7 @@ import { parseContentSnapshot } from './content-sync-model';
 import { HudCadence, timeSensitiveHud } from './hud-cadence';
 import { parseDailyPreferences, serializeDailyPreferences } from './daily-preferences';
 import { drawingTraceText, snapshotTraceText } from './daily-trace';
+import { currentEnvironment, detectLocale, parseStoredEnvironment, serializeEnvironment, setEnvironment, type PresentationEnvironment } from './i18n';
 import './daily.css';
 
 const automaticDetail = true;
@@ -20,6 +21,38 @@ const densityKey = 'com.evenintelligence.official.hub.durable-density.v1';
 // 18.8: own key, like the density, so the strict reception preferences format is untouched and older plugins ignore it.
 // Derived from the preferences key.
 const motionKey = PREFERENCES_STORAGE_KEY.replace(/\.durable-preferences\.v1$/u, '.durable-motion.v1');
+// 19E.1: last language and 12/24 h setting received from Android (protocol 13), own key per variant like the motion.
+const environmentKey = PREFERENCES_STORAGE_KEY.replace(/\.durable-preferences\.v1$/u, '.durable-locale.v1');
+const webViewLanguage = () => typeof navigator === 'undefined' ? undefined : navigator.language;
+// Until Android says otherwise: §D.4 (no stored value yet at this point) and the 0.9.x clock.
+setEnvironment({ locale: detectLocale(undefined, undefined, webViewLanguage()) });
+let environmentSource: 'detected' | 'stored' | 'android' = 'detected';
+let environmentWritten = '';
+let environmentWrites = Promise.resolve();
+/** Applies the environment of a verified response; returns true when the HUD must be redrawn. */
+function adoptEnvironment(presentation?: { locale?: PresentationEnvironment['locale']; clock?: PresentationEnvironment['clock'] }): boolean {
+  if (!presentation?.locale || !presentation.clock) {
+    // Android 0.9.x (protocol 12 or older, including the protocol 1 answer while stepping down): keep the language,
+    // the clock goes back to the WebView format at once (§D.5), even if a stored 0.9.3 clock was restored at start.
+    return setEnvironment({ locale: currentEnvironment().locale });
+  }
+  const next = { locale: presentation.locale, clock: presentation.clock };
+  environmentSource = 'android';
+  const changed = setEnvironment(next), raw = serializeEnvironment(next);
+  if (raw !== environmentWritten && bridge && !simulator && !disposed) {
+    environmentWritten = raw;
+    environmentWrites = environmentWrites.then(async () => { if (environmentWritten === raw) await bounded(bridge.setLocalStorage(environmentKey, raw)); }).catch(() => {});
+  }
+  return changed;
+}
+function restoreEnvironment(): void {
+  void bounded(bridge.getLocalStorage(environmentKey)).then(value => {
+    const stored = parseStoredEnvironment(value);
+    if (disposed || !stored || environmentSource === 'android') return;
+    environmentSource = 'stored'; environmentWritten = value;
+    setEnvironment(stored);
+  }).catch(() => {});
+}
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const status = element('daily-status'), preview = element('daily-preview'), device = element('daily-device');
@@ -432,7 +465,8 @@ async function poll(owned: number): Promise<void> {
     if (candidate.changedInstance || candidate.changedProjection) receiver.clear();
     traceSnapshot(response.envelope, candidate.changedInstance, transitMs);
     const presentation = response.envelope.protocol === 1 ? undefined : response.envelope.presentation;
-    const presentationChanged = receiver.syncPresentation(presentation, transitMs);
+    const environmentChanged = adoptEnvironment(presentation);
+    const presentationChanged = receiver.syncPresentation(presentation, transitMs) || environmentChanged;
     const batteryChanged = batterySignature(painted?.battery) !==
       batterySignature(batteries.bars(performance.now(), presentation?.phoneBattery));
     if (redrawPending || presentationChanged || batteryChanged) receiver.redrawNext();
@@ -721,7 +755,11 @@ async function start(): Promise<void> {
     if (disposed || identifyingDevice || performance.now() - lastBatteryRead < 4 * 60_000) return;
     identifyingDevice = true; lastBatteryRead = performance.now();
     void bounded(bridge.getDeviceInfo()).then(info => {
-      if (disposed || !info || typeof info.sn !== 'string' || !info.sn || info.sn.length > 128) return;
+      if (disposed || !info) return;
+      // §D.4 step 2: the FAQ promises getDeviceInfo().locale; SDK 0.0.16 does not declare it, so it is read as optional data.
+      if (environmentSource === 'detected')
+        setEnvironment({ locale: detectLocale(undefined, (info as { locale?: unknown }).locale, webViewLanguage()), clock: currentEnvironment().clock });
+      if (typeof info.sn !== 'string' || !info.sn || info.sn.length > 128) return;
       const label = info.model === DeviceModel.G2 ? 'G' : info.model === DeviceModel.Ring1 ? 'R' : undefined;
       if (!label) return;
       // A status event delivered during the read is newer than its snapshot.
@@ -761,6 +799,7 @@ async function start(): Promise<void> {
     pair = saved;
     restoreDetail();
     restoreMotion();
+    restoreEnvironment();
     if (pair) {
       client = makeClient(pair); pairing.open = false; settings.open = false;
       status.textContent = preferencesAvailable ? 'Vínculo recuperado de Even App.'

@@ -1,8 +1,12 @@
 <resources>
-    <style name="Theme.GlanceNative" parent="android:style/Theme.Material.Light.NoActionBar">
+    <!-- 19E.1: AppCompat parent (required by AppCompatActivity for the per-app language). Theme.AppCompat.Light.NoActionBar
+         derives from the same platform Theme.Material.Light; the window attributes below are unchanged from 0.9.2 and
+         colorAccent is repeated for AppCompat. Compose draws every screen with its own colors. -->
+    <style name="Theme.GlanceNative" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">#F3F6F2</item>
         <item name="android:colorAccent">#16643F</item>
+        <item name="colorAccent">#16643F</item>
     </style>
 </resources>

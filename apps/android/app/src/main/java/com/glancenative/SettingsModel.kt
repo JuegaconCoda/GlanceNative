@@ -1,6 +1,7 @@
 package com.glancenative
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -48,15 +49,20 @@ internal object ExternalLinks {
     } catch (_: RuntimeException) { false }
 }
 
-/** Settings sections in their mandatory order. [page] is false for the direct external link. */
-internal enum class SettingsSection(val title: String, val description: String, val page: Boolean = true) {
-    PERSONALIZATION("Personalización", "Tema, editor del HUD, imagen de tus gafas y batería"),
-    NOTIFICATIONS("Notificaciones", "Pantalla principal de las G2 y duración de los avisos"),
-    DEVICES("Dispositivos y conexión", "Even G2, vínculo y opciones avanzadas del canal"),
-    PRIVACY("Privacidad", "Niveles L0–L4, permisos y protección de pantalla"),
-    DIAGNOSTICS("Diagnóstico", "Estado técnico del canal y del acceso de Android"),
-    REPORT("Reportar un problema", "Formulario externo y voluntario", page = false),
-    ABOUT("Acerca de", "Versión, proyecto y apoyo voluntario");
+/**
+ * Settings sections in their mandatory order. [page] is false for the direct external link. 19E.1: titles and
+ * descriptions are string resources (pilot of the translation; Spanish in values-es is the 0.9.2 text) and LANGUAGE is
+ * new, right after Personalización.
+ */
+internal enum class SettingsSection(@StringRes val title: Int, @StringRes val description: Int, val page: Boolean = true) {
+    PERSONALIZATION(R.string.settings_personalization_title, R.string.settings_personalization_description),
+    LANGUAGE(R.string.settings_language_title, R.string.settings_language_description),
+    NOTIFICATIONS(R.string.settings_notifications_title, R.string.settings_notifications_description),
+    DEVICES(R.string.settings_devices_title, R.string.settings_devices_description),
+    PRIVACY(R.string.settings_privacy_title, R.string.settings_privacy_description),
+    DIAGNOSTICS(R.string.settings_diagnostics_title, R.string.settings_diagnostics_description),
+    REPORT(R.string.settings_report_title, R.string.settings_report_description, page = false),
+    ABOUT(R.string.settings_about_title, R.string.settings_about_description);
 
     companion object {
         fun parse(raw: String?): SettingsSection? = entries.firstOrNull { it.name == raw && it.page }

@@ -13,10 +13,12 @@ android {
         applicationId = "com.glancenative"
         minSdk = 26
         targetSdk = 37
-        versionCode = 61
-        versionName = "0.9.2"
+        versionCode = 62
+        versionName = "0.9.3"
     }
     buildFeatures { compose = true; buildConfig = true }
+    // Per-app language (Android 13+ system settings), generated from res/values-*; res/values is English, see res/resources.properties.
+    androidResources { generateLocaleConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -47,6 +49,7 @@ androidComponents.beforeVariants(androidComponents.selector().withBuildType("deb
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.08.01"))
     implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.2")
     implementation("androidx.compose.material3:material3")

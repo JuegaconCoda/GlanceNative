@@ -37,7 +37,7 @@ test('signed HTTP validates host and body before acceptance; no credential leave
   assert.equal(h.requests[1].headers.get('X-EI-Ack'), '0');
   await client.poll({ epoch: received.epoch, sequence: 0 }, new AbortController().signal);
   assert.deepEqual([h.requests[1], h.requests[3]].map(r => r.headers.get('Accept')),
-    ['application/json; ei-presentation=12', 'application/json; ei-presentation=11']);
+    ['application/json; ei-presentation=13', 'application/json; ei-presentation=12']);
 });
 
 test('presentation references only active authorized cards and has bounded data', () => {

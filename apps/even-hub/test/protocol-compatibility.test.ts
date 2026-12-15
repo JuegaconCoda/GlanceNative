@@ -6,7 +6,8 @@ import { DurableClient, parseDailyEnvelope } from '../src/durable-client';
 import { authVector } from './support/fixtures';
 
 /**
- * Characterization of the signed-snapshot compatibility window (protocol 1-12; 11 = 10 + design v2, 19B.1A; 12 = 11 + design v3, 19B.1A.1).
+ * Characterization of the signed-snapshot compatibility window (protocol 1-13; 11 = 10 + design v2, 19B.1A; 12 = 11 + design v3, 19B.1A.1;
+ * 13 = 12 + presentation.locale and presentation.clock, 19E.1).
  * It documents what the receiver accepts today; it does not decide which versions may be retired.
  * See docs/protocol-compatibility.md. All data is synthetic.
  */
@@ -28,9 +29,11 @@ const TOP_LEVEL: Record<number, string[]> = {
   10: ['content', 'contexts', 'design', 'gap', 'icons', 'labels', 'omitted', 'presentation', 'protocol'],
   11: ['content', 'contexts', 'design', 'gap', 'icons', 'labels', 'omitted', 'presentation', 'protocol'],
   12: ['content', 'contexts', 'design', 'gap', 'icons', 'labels', 'omitted', 'presentation', 'protocol'],
+  13: ['content', 'contexts', 'design', 'gap', 'icons', 'labels', 'omitted', 'presentation', 'protocol'],
 };
 /** Fields of the `presentation` object per version. */
-const PRESENTATION = (protocol: number) => protocol >= 4 ? ['arrival', 'bubble', 'mode', 'pages', 'phoneBattery', 'pin', 'primary', 'queued']
+const PRESENTATION = (protocol: number) => protocol >= 13 ? ['arrival', 'bubble', 'clock', 'locale', 'mode', 'pages', 'phoneBattery', 'pin', 'primary', 'queued']
+  : protocol >= 4 ? ['arrival', 'bubble', 'mode', 'pages', 'phoneBattery', 'pin', 'primary', 'queued']
   : protocol === 3 ? ['arrival', 'bubble', 'pin', 'primary', 'queued'] : ['arrival', 'bubble', 'pin', 'queued'];
 
 function envelope(protocol: number): Record<string, unknown> {
@@ -38,7 +41,8 @@ function envelope(protocol: number): Record<string, unknown> {
   if (protocol >= 2) {
     value.presentation = { pin: null, bubble: null, queued: 0, arrival: 0,
       ...(protocol >= 3 && { primary: null }),
-      ...(protocol >= 4 && { mode: 'pinned', pages: [], phoneBattery: null }) };
+      ...(protocol >= 4 && { mode: 'pinned', pages: [], phoneBattery: null }),
+      ...(protocol >= 13 && { locale: 'en', clock: '12' }) };
   }
   if (protocol >= 5) value.contexts = [];
   if (protocol >= 6) value.icons = [];
@@ -48,8 +52,8 @@ function envelope(protocol: number): Record<string, unknown> {
 }
 const parse = (value: unknown) => parseDailyEnvelope(JSON.stringify(value));
 
-test('every protocol version 1-12 has the documented minimal envelope and parses to the same version', () => {
-  for (let protocol = 1; protocol <= 12; protocol++) {
+test('every protocol version 1-13 has the documented minimal envelope and parses to the same version', () => {
+  for (let protocol = 1; protocol <= 13; protocol++) {
     const sample = envelope(protocol);
     assert.deepEqual(Object.keys(sample).sort(), TOP_LEVEL[protocol], `fixture shape of v${protocol}`);
     assert.equal(parse(sample).protocol, protocol);
@@ -58,7 +62,7 @@ test('every protocol version 1-12 has the documented minimal envelope and parses
 });
 
 test('each version rejects a missing required field and any field that belongs to another version', () => {
-  for (let protocol = 1; protocol <= 12; protocol++) {
+  for (let protocol = 1; protocol <= 13; protocol++) {
     for (const required of TOP_LEVEL[protocol]) {
       const incomplete = envelope(protocol); delete incomplete[required];
       assert.throws(() => parse(incomplete), `v${protocol} without ${required}`);
@@ -71,7 +75,7 @@ test('each version rejects a missing required field and any field that belongs t
 });
 
 test('presentation fields are exact for every version that carries them', () => {
-  for (let protocol = 2; protocol <= 12; protocol++) {
+  for (let protocol = 2; protocol <= 13; protocol++) {
     for (const required of PRESENTATION(protocol)) {
       const sample = envelope(protocol); const p = { ...(sample.presentation as Record<string, unknown>) }; delete p[required];
       assert.throws(() => parse({ ...sample, presentation: p }), `v${protocol} presentation without ${required}`);
@@ -82,7 +86,7 @@ test('presentation fields are exact for every version that carries them', () => 
 });
 
 test('unknown or malformed protocol numbers are refused instead of treated as a newer version', () => {
-  for (const protocol of [0, 13, 14, -1, 1.5, '4', null, undefined, Number.MAX_SAFE_INTEGER])
+  for (const protocol of [0, 14, 15, -1, 1.5, '4', '13', null, undefined, Number.MAX_SAFE_INTEGER])
     assert.throws(() => parse({ ...envelope(10), protocol }), `protocol ${String(protocol)}`);
   assert.throws(() => parseDailyEnvelope('{"protocol":'), 'truncated JSON');
   assert.throws(() => parseDailyEnvelope('[]'), 'array instead of an object');
@@ -120,16 +124,16 @@ const polls = async (count: number, answer: (requested: number) => number) => {
 };
 
 test('a new plugin against an Android that only speaks protocol 1 steps down one version per poll and stops at 3', async () => {
-  assert.deepEqual(await polls(10, () => 1), [12, 11, 10, 9, 8, 7, 6, 5, 4, 3]);
+  assert.deepEqual(await polls(11, () => 1), [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3]);
 });
 
 test('a new plugin keeps the version an older Android actually answers once it is 4 or higher', async () => {
-  assert.deepEqual(await polls(4, requested => Math.min(requested, 7)), [12, 7, 7, 7]);
-  assert.deepEqual(await polls(3, requested => Math.min(requested, 4)), [12, 4, 4]);
+  assert.deepEqual(await polls(4, requested => Math.min(requested, 7)), [13, 7, 7, 7]);
+  assert.deepEqual(await polls(3, requested => Math.min(requested, 4)), [13, 4, 4]);
 });
 
 test('a current Android keeps the plugin at the newest version', async () => {
-  assert.deepEqual(await polls(3, requested => requested), [12, 12, 12]);
+  assert.deepEqual(await polls(3, requested => requested), [13, 13, 13]);
 });
 
 test('design v2 (free placement) is accepted only inside protocol 11; protocol 10 keeps the v1 contract', () => {
@@ -143,4 +147,42 @@ test('design v2 (free placement) is accepted only inside protocol 11; protocol 1
   for (const protocol of [10, 11]) assert.ok((parse({ ...envelope(protocol), design: v1 }) as { presentation: { design?: unknown } }).presentation.design);
   const unreadable = { v: 2, layouts: { GENERIC: [84, 96, 464, 118, 26, 68, 48, 1, 4, 60, 120, 434, 8, 430, 237] }, icons: {} };
   assert.equal((parse({ ...envelope(11), design: unreadable }) as { presentation: { designInvalid?: boolean } }).presentation.designInvalid, true);
+});
+
+// 19E.1: protocol 13 adds exactly two presentation fields, with closed values.
+test('protocol 13 carries the language and clock; protocol 12 and older refuse them (what plugins up to 0.1.18 do)', () => {
+  const v13 = parse(envelope(13)) as { presentation: { locale?: string; clock?: string } };
+  assert.equal(v13.presentation.locale, 'en'); assert.equal(v13.presentation.clock, '12');
+  for (const [locale, clock] of [['es', '24'], ['en', '24'], ['es', '12']]) {
+    const sample = envelope(13);
+    const parsed = parse({ ...sample, presentation: { ...(sample.presentation as object), locale, clock } }) as { presentation: { locale?: string; clock?: string } };
+    assert.deepEqual([parsed.presentation.locale, parsed.presentation.clock], [locale, clock]);
+  }
+  for (const [locale, clock] of [['fr', '24'], ['ES', '24'], ['es-ES', '24'], ['', '24'], [null, '24'], ['es', '12h'], ['es', 24], ['es', null], ['es', '']]) {
+    const sample = envelope(13);
+    assert.throws(() => parse({ ...sample, presentation: { ...(sample.presentation as object), locale, clock } }), `v13 locale=${String(locale)} clock=${String(clock)}`);
+  }
+  for (let protocol = 4; protocol <= 12; protocol++) {
+    const sample = envelope(protocol), p = sample.presentation as object;
+    assert.throws(() => parse({ ...sample, presentation: { ...p, locale: 'es', clock: '24' } }), `v${protocol} with locale and clock`);
+    assert.throws(() => parse({ ...sample, presentation: { ...p, locale: 'es' } }), `v${protocol} with locale`);
+    const plain = parse(sample) as { presentation: { locale?: string; clock?: string } };
+    assert.equal(plain.presentation.locale, undefined); assert.equal(plain.presentation.clock, undefined);
+  }
+  // A top-level locale is not the v13 contract either.
+  assert.throws(() => parse({ ...envelope(13), locale: 'es' }));
+});
+
+test('case F: a new plugin against Android 0.9.x (speaks up to 12) settles on 12 and never receives a language', async () => {
+  const host = fixedAndroid(requested => requested > 12 ? 1 : requested);
+  const client = new DurableClient(await DurablePair.parse(`EI1.${v.id}.${v.request}.${v.response}`), 'null', host.send);
+  let previous: { epoch: string; sequence: number } | undefined;
+  const seen: Array<{ protocol: number; locale?: string }> = [];
+  for (let n = 0; n < 4; n++) {
+    const result = await client.poll(previous, new AbortController().signal);
+    previous = { epoch: result.epoch, sequence: 0 };
+    seen.push({ protocol: result.envelope.protocol, locale: result.envelope.protocol === 1 ? undefined : result.envelope.presentation.locale });
+  }
+  assert.deepEqual(host.requested, [13, 12, 12, 12]);
+  assert.deepEqual(seen, [{ protocol: 1, locale: undefined }, { protocol: 12, locale: undefined }, { protocol: 12, locale: undefined }, { protocol: 12, locale: undefined }]);
 });

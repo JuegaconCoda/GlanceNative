@@ -9,11 +9,12 @@ import org.junit.Test
 /** Phase 19A.1: Settings order, theme defaults and the exact external links. */
 class SettingsModelTest {
     @Test fun settingsSectionsKeepTheMandatoryOrder() {
-        assertEquals(listOf("PERSONALIZATION", "NOTIFICATIONS", "DEVICES", "PRIVACY", "DIAGNOSTICS", "REPORT", "ABOUT"),
+        // 19E.1: LANGUAGE is new, right after PERSONALIZATION; the rest keeps the 19A.1 order. Titles are resources
+        // now (AppLanguageResourcesTest checks that their Spanish text is the 0.9.2 one).
+        assertEquals(listOf("PERSONALIZATION", "LANGUAGE", "NOTIFICATIONS", "DEVICES", "PRIVACY", "DIAGNOSTICS", "REPORT", "ABOUT"),
             SettingsSection.entries.map { it.name })
-        val titles = SettingsSection.entries.map { it.title }
-        assertEquals(titles.indexOf("Diagnóstico") + 1, titles.indexOf("Reportar un problema"))
-        assertEquals(titles.indexOf("Reportar un problema") + 1, titles.indexOf("Acerca de"))
+        assertEquals(SettingsSection.entries.size, SettingsSection.entries.map { it.title }.toSet().size)
+        assertEquals(SettingsSection.entries.size, SettingsSection.entries.map { it.description }.toSet().size)
         assertFalse("the report is a direct link, not a page", SettingsSection.REPORT.page)
         assertTrue(SettingsSection.entries.filter { it != SettingsSection.REPORT }.all { it.page })
     }

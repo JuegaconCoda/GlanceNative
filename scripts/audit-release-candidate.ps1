@@ -51,6 +51,8 @@ $expectedComponents = @{
     'com.glancenative.MainActivity' = $true
     'com.glancenative.notifications.IntelligenceNotificationListener' = $false
     'com.glancenative.advanced.PublicViewService' = $false
+    # 19E.1: AppCompat keeps the app language below Android 13 through this disabled, private service.
+    'androidx.appcompat.app.AppLocalesMetadataHolderService' = $false
     'androidx.startup.InitializationProvider' = $false
     'androidx.profileinstaller.ProfileInstallReceiver' = $true
 }
@@ -62,6 +64,9 @@ foreach ($component in $components) {
     Require ($component.Value -match "android:exported\(0x\w+\)=\(type 0x12\)0x$export(?:\s|$)") "Exportación inesperada $name"
     if ($name.EndsWith('IntelligenceNotificationListener')) {
         Require ($component.Value -match 'android.permission.BIND_NOTIFICATION_LISTENER_SERVICE') 'El listener requiere la protección del sistema.'
+    }
+    if ($name.EndsWith('AppLocalesMetadataHolderService')) {
+        Require ($component.Value -match 'android:enabled\(0x\w+\)=\(type 0x12\)0x0(?:\s|$)') 'AppLocalesMetadataHolderService debe estar deshabilitado.'
     }
     if ($name.EndsWith('ProfileInstallReceiver')) {
         Require ($component.Value -match 'android.permission.DUMP') 'El receiver AndroidX requiere la protección DUMP.'

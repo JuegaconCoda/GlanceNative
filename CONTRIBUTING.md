@@ -25,7 +25,7 @@ The project is licensed under `GPL-3.0-only` ([LICENSE](LICENSE)). By sending a 
 
 **Privacy:** tests, screenshots and commits use synthetic data. Nothing may read more than the app's level allows, store notification text, log it, or open connections. No telemetry or ads.
 
-**Needs prior discussion:** the local channel and its authentication, protocol versions 1–12, stored formats (all older ones must keep being read), manifest permissions and network policy, classification priority, and identifiers of the app or plugin.
+**Needs prior discussion:** the local channel and its authentication, protocol versions 1–13, stored formats (all older ones must keep being read), manifest permissions and network policy, classification priority, and identifiers of the app or plugin.
 
 **Dependencies:** avoid them. If one is necessary, explain why, pin its version, and add its license to [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

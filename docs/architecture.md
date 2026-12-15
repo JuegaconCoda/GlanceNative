@@ -58,7 +58,7 @@ sequenceDiagram
 
 - IPv4 loopback only, exclusive port, bounded sizes, times and threads.
 - Two random keys per link. The first valid origin is pinned. With the reconnection option (on by default), another port of the **same** local host is accepted, always with the link's proof.
-- Protocol versions 1–12, negotiated with `Accept: application/json; ei-presentation=N`.
+- Protocol versions 1–13, negotiated with `Accept: application/json; ei-presentation=N`.
 
 ## Persistence
 

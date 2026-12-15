@@ -4,6 +4,12 @@
 
 Versions up to 0.9.1 were development candidates and were never published. 0.9.2 is the first public Beta.
 
+## Unreleased · 0.9.3 (62) · plugin 0.1.19 · languages (internal candidate)
+
+- **Language setting.** *Ajustes → Idioma* offers System, Español and English. With System, a phone in any language other than Spanish or English uses English. Settings, its sections and About are translated; the other screens are still in Spanish, and the setting says so.
+- **Glasses clock.** It follows the app's language and Android's 12/24-hour setting. The app sends both in a new version (13) of the local protocol; versions 1–12 keep working, so plugin 0.1.18 with app 0.9.3, and plugin 0.1.19 with app 0.9.2, still work together (without the new clock setting).
+- Android now uses AppCompat 1.7.1 for per-app language support on Android 8–12. No new permission and no new network access. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) is updated.
+
 ## Unreleased · plugin 0.1.18 · presentation
 
 - **Plugin 0.1.18 (Official).** When the plugin has no paired app, or has not detected it, it now shows where to download the Android app, **as plain text** (`https://github.com/JuegaconCoda/GlanceNative/releases/latest`) on the phone page, in *Vincular este móvil* and *Cómo conectar*, and as a short line (`github.com/JuegaconCoda/GlanceNative`) on the glasses' unpaired screen. It is not a link: the Even Hub SDK offers no way to open one. Nothing else changes: same permission (`network`, only `http://127.0.0.1:4179`), same link protocol and privacy levels.

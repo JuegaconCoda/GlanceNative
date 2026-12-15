@@ -483,9 +483,11 @@ internal object DurableRuntime {
         }
         // Design v1 for protocol 10, v2 with the free-placement anchors for 11 (19B.1A).
         val design = if (protocol >= 10) app.get()?.let { com.glancenative.presentation.HudDesignStore.wire(it, protocol) } else null
+        // 19E.1: read on every protocol 13 response, so a language or 12/24 h change reaches the plugin on its next poll.
+        val environment = if (protocol >= 13) app.get()?.let { runCatching { com.glancenative.LanguagePreference.environment(it) }.getOrNull() } else null
         val snapshot = projectDurableSnapshot(current, epoch, ack, gap, protocol,
             optedInPhoneBattery(protocol, state.value.showPhoneBattery, ::readPhoneBattery), AppHooks.navigationTraceSink(), ::appLabel,
-            design) ?: return null
+            design, environment) ?: return null
         // Only a design that really fitted in the signed body counts as delivered to the plugin.
         if (design != null && snapshot.body.contains(""""design":$design""")) com.glancenative.presentation.HudDesignStore.markServed(design, protocol)
         state.value = state.value.copy(acknowledged = maxOf(state.value.acknowledged, ack),

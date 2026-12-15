@@ -4,6 +4,12 @@
 
 Las versiones hasta la 0.9.1 fueron candidatas de desarrollo y nunca se publicaron. La 0.9.2 es la primera Beta pública.
 
+## Sin publicar · 0.9.3 (62) · plugin 0.1.19 · idiomas (candidato interno)
+
+- **Ajuste de idioma.** *Ajustes → Idioma* ofrece Sistema, Español y English. Con Sistema, un teléfono en un idioma distinto del español o del inglés usa el inglés. Ajustes, sus secciones y Acerca de están traducidos; las demás pantallas siguen en español, y el propio ajuste lo indica.
+- **Hora de las gafas.** Sigue el idioma de la app y el formato de 12/24 horas de Android. La app envía ambos en una versión nueva (13) del protocolo local; las versiones 1–12 siguen funcionando, así que el plugin 0.1.18 con la app 0.9.3, y el plugin 0.1.19 con la app 0.9.2, siguen entendiéndose (sin el formato de hora nuevo).
+- Android usa ahora AppCompat 1.7.1 para el idioma por app en Android 8–12. Ningún permiso ni acceso a la red nuevos. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) está actualizado.
+
 ## Sin publicar · plugin 0.1.18 · presentación
 
 - **Plugin 0.1.18 (Oficial).** Cuando el plugin no tiene una app vinculada, o no la detecta, muestra ahora dónde descargar la app Android, **como texto** (`https://github.com/JuegaconCoda/GlanceNative/releases/latest`) en la página del teléfono, en *Vincular este móvil* y *Cómo conectar*, y como una línea corta (`github.com/JuegaconCoda/GlanceNative`) en la pantalla «sin vincular» de las gafas. No es un enlace: el SDK de Even Hub no ofrece forma de abrirlo. No cambia nada más: mismo permiso (`network`, solo `http://127.0.0.1:4179`), mismo protocolo de vínculo y mismos niveles de privacidad.

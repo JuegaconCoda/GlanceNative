@@ -12,7 +12,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 
 /**
- * Characterizes the protocol 1-10 window as the Android side implements it today (see docs/protocol-compatibility.md).
+ * Characterizes the protocol 1-13 window (13 = 12 + presentation.locale/clock, 19E.1) as the Android side implements it today (see docs/protocol-compatibility.md).
  * It does not retire or add versions. All data is synthetic.
  */
 class DurableProtocolMatrixTest {
@@ -37,18 +37,18 @@ class DurableProtocolMatrixTest {
         return get(server, "/daily/v1/snapshot", if (accept == null) headers else headers + ("Accept" to accept))
     }
 
-    @Test fun `Accept negotiates exactly versions 1 to 12 and every other value falls back to protocol 1`() {
+    @Test fun `Accept negotiates exactly versions 1 to 13 and every other value falls back to protocol 1`() {
         val pair = DurablePair.create()
         val reads = CopyOnWriteArrayList<Int>()
         DurableServer.openVersioned(DurableAuthenticator(pair, { 0 }, { "null" }, { true }), { true }, { _, _, requested ->
             reads.add(requested); """{"protocol":$requested}"""
         }, 0).use { server ->
-            for (version in 2..12) assertEquals("""{"protocol":$version}""", snapshot(server, pair, "application/json; ei-presentation=$version").body)
+            for (version in 2..13) assertEquals("""{"protocol":$version}""", snapshot(server, pair, "application/json; ei-presentation=$version").body)
             // Unknown, malformed or differently spelled values are not interpreted as a newer or older version.
             val fallbacks = listOf(null, "application/json", "application/json; ei-presentation=1", "application/json; ei-presentation=0",
-                "application/json; ei-presentation=13", "application/json; ei-presentation=04", "Application/JSON; ei-presentation=10", "application/json;ei-presentation=10", "text/plain", "*/*")
+                "application/json; ei-presentation=14", "application/json; ei-presentation=013", "application/json; ei-presentation=04", "Application/JSON; ei-presentation=10", "application/json;ei-presentation=10", "text/plain", "*/*")
             for (accept in fallbacks) assertEquals("Accept=$accept", """{"protocol":1}""", snapshot(server, pair, accept).body)
-            assertEquals((2..12).toList() + List(fallbacks.size) { 1 }, reads.toList())
+            assertEquals((2..13).toList() + List(fallbacks.size) { 1 }, reads.toList())
         }
     }
 
@@ -69,9 +69,10 @@ class DurableProtocolMatrixTest {
         }
         emit(workout, "w1", "Ejercicio: Sentadilla de prueba"); emit(chat, "c1", "Mensaje sintético")
         val epoch = "a".repeat(32)
-        val rows = (1..12).map { protocol ->
+        val rows = (1..13).map { protocol ->
             val projected = projectDurableSnapshot(session, epoch, 0, false, protocol, 61,
-                appLabel = { frame -> "App ${frame.alias}" }, design = null)
+                appLabel = { frame -> "App ${frame.alias}" }, design = null,
+                environment = com.glancenative.PresentationEnvironment.of("en", false))
             assertTrue("v$protocol must project while a session is live", projected != null)
             val body = checkNotNull(projected).body
             assertTrue("v$protocol stays below the 16000-byte wire limit", body.toByteArray(Charsets.UTF_8).size <= 16000)
@@ -85,7 +86,12 @@ class DurableProtocolMatrixTest {
             assertEquals("v$protocol icons", protocol >= 6, body.contains("\"icons\":"))
             assertEquals("v$protocol labels", protocol >= 8, body.contains("\"labels\":"))
             assertEquals("v$protocol design", protocol >= 10, body.contains("\"design\":"))
+            // Case E: a plugin up to 0.1.18 asks for 12 at most and must never see the 19E.1 fields.
+            assertEquals("v$protocol locale", protocol >= 13, body.contains("\"locale\":"))
+            assertEquals("v$protocol clock", protocol >= 13, body.contains("\"clock\":"))
         }
+        val v13 = rows.last().second
+        assertTrue(v13.substringAfter("\"presentation\":").take(400), v13.contains(",\"locale\":\"en\",\"clock\":\"12\"}"))
         val root = File(checkNotNull(System.getProperty("ei.repoRoot")))
         val file = File.createTempFile("ei-protocol-matrix", ".json").apply { deleteOnExit() }
         file.writeText(rows.joinToString(",", "[", "]") { (protocol, body) ->
@@ -95,7 +101,7 @@ class DurableProtocolMatrixTest {
         if (!process.waitFor(30, TimeUnit.SECONDS)) { process.destroyForcibly(); fail("Receiver parser check exceeded its deadline") }
         val output = process.inputStream.bufferedReader().readText().take(4000)
         assertEquals(output, 0, process.exitValue())
-        for (protocol in 1..12) assertTrue("missing PASS for v$protocol in: $output", output.contains("PASS: v$protocol "))
+        for (protocol in 1..13) assertTrue("missing PASS for v$protocol in: $output", output.contains("PASS: v$protocol "))
         assertFalse(output.contains("Sentadilla"))
         session.close()
     }

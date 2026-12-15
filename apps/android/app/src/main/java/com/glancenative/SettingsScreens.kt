@@ -40,8 +40,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -56,12 +60,26 @@ import kotlinx.coroutines.launch
 /** Phase 19A.1: Ajustes. Each section reuses the existing components; nothing here stores notification content. */
 internal fun SettingsSection.icon(): ImageVector = when (this) {
     SettingsSection.PERSONALIZATION -> Icons.Outlined.Face
+    SettingsSection.LANGUAGE -> LanguageIcon
     SettingsSection.NOTIFICATIONS -> Icons.Outlined.Notifications
     SettingsSection.DEVICES -> Icons.Outlined.Phone
     SettingsSection.PRIVACY -> Icons.Outlined.Lock
     SettingsSection.DIAGNOSTICS -> Icons.Outlined.Build
     SettingsSection.REPORT -> Icons.Outlined.Warning
     SettingsSection.ABOUT -> Icons.Outlined.Info
+}
+
+/** 19E.1: globe glyph of the Material «language» icon (Apache 2.0), built here because the core icon set lacks it. */
+private val LanguageIcon: ImageVector by lazy {
+    ImageVector.Builder("Language", 24.dp, 24.dp, 24f, 24f).addPath(PathParser().parsePathString(
+        "M11.99,2C6.47,2 2,6.48 2,12s4.47,10 9.99,10C17.52,22 22,17.52 22,12S17.52,2 11.99,2zM18.92,8h-2.95c-0.32,-1.25 -0.78,-2.45 -1.38,-3.56 " +
+        "1.84,0.63 3.37,1.91 4.33,3.56zM12,4.04c0.83,1.2 1.48,2.53 1.91,3.96h-3.82c0.43,-1.43 1.08,-2.76 1.91,-3.96zM4.26,14C4.1,13.36 4,12.69 4,12" +
+        "s0.1,-1.36 0.26,-2h3.38c-0.08,0.66 -0.14,1.32 -0.14,2 0,0.68 0.06,1.34 0.14,2L4.26,14zM5.08,16h2.95c0.32,1.25 0.78,2.45 1.38,3.56 " +
+        "-1.84,-0.63 -3.37,-1.9 -4.33,-3.56zM8.03,8L5.08,8c0.96,-1.66 2.49,-2.93 4.33,-3.56C8.81,5.55 8.35,6.75 8.03,8zM12,19.96c-0.83,-1.2 " +
+        "-1.48,-2.53 -1.91,-3.96h3.82c-0.43,1.43 -1.08,2.76 -1.91,3.96zM14.34,14L9.66,14c-0.09,-0.66 -0.16,-1.32 -0.16,-2 0,-0.68 0.07,-1.35 " +
+        "0.16,-2h4.68c0.09,0.65 0.16,1.32 0.16,2 0,0.68 -0.07,1.34 -0.16,2zM14.59,19.56c0.6,-1.11 1.06,-2.31 1.38,-3.56h2.95c-0.96,1.65 -2.49,2.93 " +
+        "-4.33,3.56zM16.36,14c0.08,-0.66 0.14,-1.32 0.14,-2 0,-0.68 -0.06,-1.34 -0.14,-2h3.38c0.16,0.64 0.26,1.31 0.26,2s-0.1,1.36 -0.26,2h-3.38z"
+    ).toNodes(), fill = SolidColor(Color.Black)).build()
 }
 
 /** Opens a fixed external address in the browser; returns false (instead of crashing) when nothing can open it. */
@@ -84,7 +102,7 @@ private fun NavigationRow(icon: ImageVector, title: String, subtitle: String, ex
             Text(title, style = MaterialTheme.typography.bodyLarge)
             Text(subtitle, color = Visual.muted, style = MaterialTheme.typography.bodySmall)
         }
-        if (external) Text("Externo", color = Visual.muted, style = MaterialTheme.typography.labelMedium)
+        if (external) Text(stringResource(R.string.settings_external), color = Visual.muted, style = MaterialTheme.typography.labelMedium)
         else Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = Visual.muted)
     }
 }
@@ -96,13 +114,13 @@ internal fun SettingsRoot(theme: ThemeMode, onOpen: (SettingsSection) -> Unit) {
     Panel {
         SettingsSection.entries.forEachIndexed { index, section ->
             if (index > 0) HorizontalDivider(color = Visual.line)
-            val subtitle = if (section == SettingsSection.PERSONALIZATION) "Tema: ${theme.label} · editor del HUD · imagen de tus gafas"
-                else section.description
-            NavigationRow(section.icon(), section.title, subtitle, external = !section.page) {
+            val subtitle = if (section == SettingsSection.PERSONALIZATION) stringResource(R.string.settings_personalization_summary, theme.label)
+                else stringResource(section.description)
+            NavigationRow(section.icon(), stringResource(section.title), subtitle, external = !section.page) {
                 if (section.page) onOpen(section) else failed = !open(ExternalLinks.REPORT_PROBLEM)
             }
         }
-        if (failed) InlineNote("No hay ninguna app para abrir el formulario. Dirección: ${ExternalLinks.REPORT_PROBLEM}", Tone.Warning)
+        if (failed) InlineNote(stringResource(R.string.settings_report_unavailable, ExternalLinks.REPORT_PROBLEM), Tone.Warning)
     }
 }
 
@@ -111,9 +129,9 @@ internal fun SettingsBack(section: SettingsSection, onBack: () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         TextButton(onClick = onBack) {
             Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text("  Ajustes")
+            Text("  " + stringResource(R.string.settings_title))
         }
-        Text(section.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(section.title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
     }
 }
 
@@ -221,26 +239,52 @@ internal fun AboutSettings() {
             } }, modifier = Modifier.size(56.dp))
             Column {
                 Text(label, style = MaterialTheme.typography.titleLarge)
-                Text("Versión ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
             }
         }
-        Text("Lleva tus notificaciones de Android, filtradas por ti, a las gafas Even G2. Proyecto independiente, sin " +
-            "afiliación con Even Realities, en desarrollo previo a su primera versión pública.",
+        Text(stringResource(R.string.about_summary),
             style = MaterialTheme.typography.bodyMedium)
         HorizontalDivider(color = Visual.line)
-        Text("Código abierto", style = MaterialTheme.typography.titleSmall)
-        Text("Se publicará como software libre. La licencia y el enlace al código fuente se añadirán cuando estén formalizados.",
+        Text(stringResource(R.string.about_open_source), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.about_open_source_body),
             color = Visual.muted, style = MaterialTheme.typography.bodySmall)
-        Text("Componentes de terceros: AndroidX, Jetpack Compose, Material 3 y Kotlin (Apache 2.0).",
+        Text(stringResource(R.string.about_third_party),
             color = Visual.muted, style = MaterialTheme.typography.bodySmall)
     }
     Panel {
-        SectionTitle("Apoyar el proyecto")
-        Text("GlanceNative es y seguirá siendo gratuita, sin funciones de pago ni publicidad. Si quieres, puedes apoyar " +
-            "su desarrollo con una aportación voluntaria.", color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
+        SectionTitle(stringResource(R.string.about_support_title))
+        Text(stringResource(R.string.about_support_body), color = Visual.muted, style = MaterialTheme.typography.bodyMedium)
         OutlinedButton(onClick = { failed = !open(ExternalLinks.SUPPORT_PROJECT) }, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Outlined.FavoriteBorder, contentDescription = null, modifier = Modifier.size(18.dp)); Text("  Apoyar el proyecto")
+            Icon(Icons.Outlined.FavoriteBorder, contentDescription = null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(R.string.about_support_button))
         }
-        if (failed) InlineNote("No hay ninguna app para abrir el enlace. Dirección: ${ExternalLinks.SUPPORT_PROJECT}", Tone.Warning)
+        if (failed) InlineNote(stringResource(R.string.about_support_unavailable, ExternalLinks.SUPPORT_PROJECT), Tone.Warning)
+    }
+}
+
+/** 19E.1: Ajustes -> Idioma. Choosing recreates the activity; saveable state (tab and this page) is kept. */
+@Composable
+internal fun LanguageSettings(current: AppLanguage, effective: String, system: String, onChoose: (AppLanguage) -> Unit) {
+    Panel {
+        SectionTitle(stringResource(R.string.language_section))
+        // What «System» resolves to on this phone, whatever is chosen now (Q2: other languages fall back to English).
+        val systemName = stringResource(if (system == "es") R.string.language_spanish else R.string.language_english)
+        Column(Modifier.selectableGroup()) {
+            for (language in AppLanguage.entries) {
+                val label = when (language) {
+                    AppLanguage.SYSTEM -> stringResource(R.string.language_system_current, systemName)
+                    AppLanguage.SPANISH -> stringResource(R.string.language_spanish)
+                    AppLanguage.ENGLISH -> stringResource(R.string.language_english)
+                }
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    .selectable(selected = current == language, role = Role.RadioButton, onClick = { if (current != language) onChoose(language) }),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(selected = current == language, onClick = null, modifier = Modifier.padding(end = 12.dp))
+                    Text(label)
+                }
+            }
+        }
+        Text(stringResource(R.string.language_glasses), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.language_other_fallback), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
+        if (effective == "en") InlineNote(stringResource(R.string.language_partial), Tone.Info)
     }
 }
