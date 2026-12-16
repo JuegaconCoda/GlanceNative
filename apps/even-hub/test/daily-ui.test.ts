@@ -113,8 +113,8 @@ async function page(options: Options = {}) {
   const clock = new Clock(), storage = options.storage ?? new Map<string, string>();
   const origin = options.origin ?? 'https://hub.example.invalid';
   const ids = ['daily-status','daily-next','daily-preview','daily-device','daily-connect','daily-pause','daily-exit','daily-save','daily-forget','daily-code','daily-hidden','daily-form','daily-pairing','daily-settings','daily-density','daily-generic','daily-render-status','daily-performance','daily-diagnostics','daily-test-turn','daily-test-turn-result','daily-nav-trace','daily-nav-trace-result','daily-motion','daily-download'];
-  const nodes = new Map(ids.map(id => [id, id === 'daily-density'
-    ? new DensityGroup(options.validation || options.qrOnly ? ['compact', 'expanded'] : ['compact', 'expanded', 'auto']) : new Element()]));
+  const densityChoices = ['compact', 'expanded', 'auto'];
+  const nodes = new Map(ids.map(id => [id, id === 'daily-density' ? new DensityGroup(densityChoices) : new Element()]));
   const element = (id: string) => { const node = nodes.get(id); assert.ok(node); return node; };
   element('daily-pairing').open = true;
   // 19E.3: a few marked static texts (data-i18n) and the document language, as the real page has them.
@@ -1152,7 +1152,8 @@ for (const official of [false, true]) test(`${official ? 'Official' : 'Other'} s
   const text = 'Contenido sintético largo. '.repeat(8), sample = contentFixture().cards[0];
   const content = () => ({ sequence: 1, cards: [{ ...sample, version: 1,
     fields: { ...sample.fields, TEXT: { access: 'ACCESSIBLE', values: [text], truncated: false } } }] });
-  const keys = official ? { pair: 'com.evenintelligence.official.hub.durable-pair.v1', preferences: 'com.evenintelligence.official.hub.durable-preferences.v1' } : pairingStorageKeys();
+  const keys = official ? { pair: 'com.evenintelligence.official.hub.durable-pair.v1', preferences: 'com.evenintelligence.official.hub.durable-preferences.v1' }
+    : { pair: PAIR_STORAGE_KEY, preferences: PREFERENCES_STORAGE_KEY };
   const key = densityKey(official);
   const base = () => new Map([[keys.pair, official ? officialCode : code], [keys.preferences, '{"auto":true,"hidden":false}']]);
   for (const [stored, shown, picture] of [[undefined, 'auto', /Desliza/], ['compact', 'compact', /Abre Ampliada/],
@@ -1206,7 +1207,8 @@ for (const official of [false, true]) test(`${official ? 'Official' : 'Other'} d
   const text = 'Contenido sintético largo. '.repeat(8), sample = contentFixture().cards[0];
   const content = () => ({ sequence: 1, cards: [{ ...sample, version: 1,
     fields: { ...sample.fields, TEXT: { access: 'ACCESSIBLE', values: [text], truncated: false } } }] });
-  const keys = official ? { pair: 'com.evenintelligence.official.hub.durable-pair.v1', preferences: 'com.evenintelligence.official.hub.durable-preferences.v1' } : pairingStorageKeys();
+  const keys = official ? { pair: 'com.evenintelligence.official.hub.durable-pair.v1', preferences: 'com.evenintelligence.official.hub.durable-preferences.v1' }
+    : { pair: PAIR_STORAGE_KEY, preferences: PREFERENCES_STORAGE_KEY };
   const key = densityKey(official);
   const storage = new Map([[keys.pair, official ? officialCode : code], [keys.preferences, '{"auto":true,"hidden":false}'], [key, 'compact']]);
   const p = await connectedPage({ official, content, storage });
