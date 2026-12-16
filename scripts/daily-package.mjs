@@ -21,11 +21,12 @@ export async function finalizeDaily(directory = resolve(app, 'dist-official'), o
   assert.ok(target.toLowerCase().startsWith((base + sep).toLowerCase()));
   const manifest = await dailyManifest(official);
   const buildLabel = 'Build oficial local';
+  const buildKey = 'page.buildOfficial';
   // LF always: the package must not depend on the line endings of the checkout (19D.0.1).
   let html = (await readFile(resolve(target, 'daily.html'), 'utf8')).replace(/\r+\n/g, '\n');
   assert.ok(html.includes('EI-F10-DAILY-01') && !html.includes('ei-package-version'));
   html = html.replace('<head>', `<head><meta name="ei-package-version" content="${manifest.version}">`)
-    .replace('<summary data-i18n="page.diagnostics">Diagnóstico</summary>', `<summary data-i18n="page.diagnostics">Diagnóstico</summary><p id="package-build" class="details-body">${buildLabel} ${manifest.version} · conexión habitual</p>`);
+    .replace('<summary data-i18n="page.diagnostics">Diagnóstico</summary>', `<summary data-i18n="page.diagnostics">Diagnóstico</summary><p id="package-build" class="details-body"><span data-i18n="${buildKey}">${buildLabel}</span> ${manifest.version} · <span data-i18n="page.dailyConnection">conexión habitual</span></p>`);
   const notices = await thirdPartyNotices();
   assert.equal(html.split('</main>').length, 2); html = html.replace('</main>', () => noticesSection(notices));
   await writeFile(resolve(target, NOTICES_FILE), notices);
@@ -49,7 +50,7 @@ export async function inspectDaily(directory = resolve(app, 'dist-official'), of
   const html = main.toString('utf8'), manifest = await dailyManifest(official), notices = await thirdPartyNotices();
   assert.equal(files.get(NOTICES_FILE)?.bytes.toString('utf8'), notices, 'Third-party notices missing or altered');
   assert.ok(html.includes(escapeHtml(notices)), 'Third-party notices missing from the page');
-  assert.ok(html.includes(`content="${manifest.version}"`) && html.includes(`Build oficial local ${manifest.version}`));
+  assert.ok(html.includes(`content="${manifest.version}"`) && html.includes(`Build oficial local</span> ${manifest.version}`));
   assert.ok(html.includes('EI-F10-DAILY-01') && !html.includes('pairing-only'));
   if (official) {
     assert.doesNotMatch(html, /Probar giro sintético/);

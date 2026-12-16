@@ -120,6 +120,8 @@ export const es = {
   'page.howTo2': 'Cuando veas «Listo para Even App», abre el plugin con las G2 conectadas. Si el vínculo ya está guardado, el plugin intenta conectar automáticamente.',
   'page.downloadState': '¿No tienes la app GlanceNative para Android? Descárgala en:',
   'page.downloadHelp': 'App GlanceNative para Android:',
+  'page.buildOfficial': 'Build oficial local',
+  'page.dailyConnection': 'conexión habitual',
   'page.licenses': 'Licencias de terceros',
 
   // ---- Phone page: next step (daily.ts, controls) ----
@@ -150,7 +152,6 @@ export const es = {
   'status.bridgeReady': 'Puente listo; creando pantalla G2…',
   'status.created': 'SDK: pantalla creada (0). Vínculo pendiente.',
   'status.noCrypto': 'El vínculo requiere un contexto seguro de Even App con WebCrypto.',
-  'status.qrDraw': 'SDK sin dibujo confirmado en la prueba QR.',
   'status.recovered': 'Vínculo recuperado de Even App.',
   'status.recoveredNoPrefs': 'Vínculo recuperado. Preferencias no disponibles; pulsa Conectar para continuar.',
   'status.glassesUnavailableNow': 'Pantalla de las G2 no disponible temporalmente.',
@@ -343,6 +344,8 @@ export const en: Record<StringKey, string> = {
   'page.howTo2': 'When you see “Ready for Even App”, open the plugin with G2 connected. If the pairing is already saved, the plugin tries to connect automatically.',
   'page.downloadState': 'Don’t have the GlanceNative app for Android? Get it at:',
   'page.downloadHelp': 'GlanceNative app for Android:',
+  'page.buildOfficial': 'Official local build',
+  'page.dailyConnection': 'daily connection',
   'page.licenses': 'Third-party licenses',
   'next.closed': 'Plugin closed',
   'next.reopen': 'Reopen the plugin to restore the display.',
@@ -369,7 +372,6 @@ export const en: Record<StringKey, string> = {
   'status.bridgeReady': 'Bridge ready; creating the G2 display…',
   'status.created': 'SDK: display created (0). Pairing pending.',
   'status.noCrypto': 'Pairing needs a secure Even App context with WebCrypto.',
-  'status.qrDraw': 'The SDK did not confirm rendering in the QR test.',
   'status.recovered': 'Pairing restored from Even App.',
   'status.recoveredNoPrefs': 'Pairing restored. Preferences unavailable; tap Connect to continue.',
   'status.glassesUnavailableNow': 'G2 display temporarily unavailable.',
