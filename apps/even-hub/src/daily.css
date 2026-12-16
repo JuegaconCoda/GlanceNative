@@ -32,7 +32,14 @@ p, li { color: var(--muted); font-size: .88rem; line-height: 1.5; }
 .display-panel { background: linear-gradient(150deg, #1a2d21, var(--panel-low) 80%); }
 .panel-heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 .panel-heading p { margin-top: 4px; }
-.density { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; }
+/* 19E.3 (P2): the detail is a group of in-page radio buttons, never a <select> with a native popup. */
+.density { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--muted); font-size: .82rem; }
+.density legend { float: left; padding: 0; margin-right: 2px; }
+.choice { position: relative; display: inline-flex; }
+.choice input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.choice span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid #55735e; border-radius: 12px; background: #203529; color: var(--ink); font-size: .85rem; cursor: pointer; }
+.choice input:checked + span { border-color: var(--green); background: var(--green); color: #062011; font-weight: 700; }
+.choice input:focus-visible + span { outline: 2px solid var(--light); outline-offset: 3px; }
 .display-frame { padding: 8px; border: 1px solid #3d5946; border-radius: 18px; background: #132018; }
 pre { margin: 0; height: clamp(180px, 43vw, 264px); overflow: auto; padding: 16px; border-radius: 12px; background: #090f0b; color: var(--light); font: .93rem/1.58 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 #daily-preview[data-pin="true"]::before {

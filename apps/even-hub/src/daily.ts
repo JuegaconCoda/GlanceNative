@@ -13,7 +13,9 @@ import { parseContentSnapshot } from './content-sync-model';
 import { HudCadence, timeSensitiveHud } from './hud-cadence';
 import { parseDailyPreferences, serializeDailyPreferences } from './daily-preferences';
 import { drawingTraceText, snapshotTraceText } from './daily-trace';
-import { currentEnvironment, detectLocale, parseStoredEnvironment, serializeEnvironment, setEnvironment, type PresentationEnvironment } from './i18n';
+import { currentEnvironment, detectLocale, parseStoredEnvironment, serializeEnvironment, setEnvironment, t, type PresentationEnvironment } from './i18n';
+import { localizePage } from './page-text';
+import type { StringKey } from './strings';
 import './daily.css';
 
 const automaticDetail = true;
@@ -27,6 +29,22 @@ const webViewLanguage = () => typeof navigator === 'undefined' ? undefined : nav
 // Until Android says otherwise: §D.4 (no stored value yet at this point) and the 0.9.x clock.
 setEnvironment({ locale: detectLocale(undefined, undefined, webViewLanguage()) });
 let environmentSource: 'detected' | 'stored' | 'android' = 'detected';
+// 19E.3: every language change after start-up (stored value, device locale, Android) re-renders the page texts. The
+// glasses follow on their next drawing (refreshHud or the poll).
+function relocalize(): void {
+  const { locale } = currentEnvironment();
+  document.documentElement.lang = locale;
+  document.title = t('page.title');
+  localizePage(document, t);
+  for (const [target, message] of spoken) setText(target, message());
+  status.title = launchSource === 'glassesMenu' ? t('launch.glasses') : launchSource === 'appMenu' ? t('launch.app') : '';
+  controls();
+}
+function environment(next: Parameters<typeof setEnvironment>[0]): boolean {
+  const before = currentEnvironment().locale, changed = setEnvironment(next);
+  if (currentEnvironment().locale !== before) relocalize();
+  return changed;
+}
 let environmentWritten = '';
 let environmentWrites = Promise.resolve();
 /** Applies the environment of a verified response; returns true when the HUD must be redrawn. */
@@ -34,11 +52,11 @@ function adoptEnvironment(presentation?: { locale?: PresentationEnvironment['loc
   if (!presentation?.locale || !presentation.clock) {
     // Android 0.9.x (protocol 12 or older, including the protocol 1 answer while stepping down): keep the language,
     // the clock goes back to the WebView format at once (§D.5), even if a stored 0.9.3 clock was restored at start.
-    return setEnvironment({ locale: currentEnvironment().locale });
+    return environment({ locale: currentEnvironment().locale });
   }
   const next = { locale: presentation.locale, clock: presentation.clock };
   environmentSource = 'android';
-  const changed = setEnvironment(next), raw = serializeEnvironment(next);
+  const changed = environment(next), raw = serializeEnvironment(next);
   if (raw !== environmentWritten && bridge && !simulator && !disposed) {
     environmentWritten = raw;
     environmentWrites = environmentWrites.then(async () => { if (environmentWritten === raw) await bounded(bridge.setLocalStorage(environmentKey, raw)); }).catch(() => {});
@@ -50,7 +68,7 @@ function restoreEnvironment(): void {
     const stored = parseStoredEnvironment(value);
     if (disposed || !stored || environmentSource === 'android') return;
     environmentSource = 'stored'; environmentWritten = value;
-    setEnvironment(stored);
+    if (environment(stored)) refreshHud();
   }).catch(() => {});
 }
 
@@ -60,7 +78,14 @@ const nextStep = element('daily-next');
 const connect = element<HTMLButtonElement>('daily-connect'), pause = element<HTMLButtonElement>('daily-pause'), exit = element<HTMLButtonElement>('daily-exit');
 const save = element<HTMLButtonElement>('daily-save'), forget = element<HTMLButtonElement>('daily-forget');
 const code = element<HTMLInputElement>('daily-code'), hidden = element<HTMLInputElement>('daily-hidden'), form = element<HTMLFormElement>('daily-form');
-const density = element<HTMLSelectElement>('daily-density');
+// 19E.3 (P2): three in-page radio buttons instead of a <select>. In Even App the <select> list is a native popup drawn by
+// the host WebView, the only control of this page that depends on one; after opening and closing sections it stopped
+// opening on the Pixel 9 and the Nothing while every other control kept working. Radio buttons are plain page elements,
+// like the checkboxes below. The group bubbles each input's change event, so one listener serves all the choices.
+const density = element<HTMLFieldSetElement>('daily-density');
+const densityChoices = () => Array.from(density.querySelectorAll<HTMLInputElement>('input[name="daily-density"]'));
+const densityValue = () => densityChoices().find(choice => choice.checked)?.value ?? '';
+function showDensity(value: HudDetail): void { for (const choice of densityChoices()) choice.checked = choice.value === value; }
 const reducedMotion = element<HTMLInputElement>('daily-motion');
 const generic = element<HTMLInputElement>('daily-generic');
 const renderStatus = element('daily-render-status');
@@ -78,6 +103,12 @@ const params = new URLSearchParams(location.search);
 const simulator = location.hostname === '127.0.0.1' && params.get('target') === 'simulator';
 const multipageFixture = false, contextualFixture = false, fixtureMode = false;
 const receiver = new DailyHudReceiver(undefined, automaticDetail);
+// 19E.3 (P1): with no stored choice the detail starts in Automática wherever that option exists. A stored Compacta or
+// Ampliada is restored by restoreDetail() and never migrated. Builds without the option keep Compacta, and the
+// simulator scenarios keep their fixed Compacta captures (they choose another detail with ?density=).
+const defaultDetail: HudDetail = automaticDetail && !fixtureMode ? 'auto' : 'compact';
+receiver.setMode(defaultDetail);
+showDensity(defaultDetail);
 const cadence = new HudCadence();
 const metrics = { polls: 0, snapshots: 0, unchanged: 0, rebuilds: 0, text: 0, images: 0, entrances: 0 };
 // 18.8: multi-step microanimations.
@@ -86,7 +117,7 @@ const richMotion = true;
 let motionIntent: HudMotionIntent | undefined;
 function reportPerformance(): void {
   if (diagnostics.open)
-    setText(performanceReport, `Consultas ${metrics.polls} · estados ${metrics.snapshots} · duplicados ${metrics.unchanged} · reconstrucciones ${metrics.rebuilds} · textos ${metrics.text} · imágenes ${metrics.images} · entradas ${metrics.entrances}`);
+    setText(performanceReport, t('render.performance', metrics));
 }
 diagnostics.addEventListener('toggle', reportPerformance);
 const batteries = new HudBatteries();
@@ -97,6 +128,7 @@ let pair: DurablePair | undefined, client: DurableClient | undefined;
 let active = false, disposed = false, busy = false, polling = false, intent = true, background = false, stopped = false;
 let savingPreference = false, exitRequested = false, overlayOpen = false;
 let startupReady = false, hasVerifiedResponse = false, retrying = false;
+let launchSource: string | undefined;
 let retryClearedDisplay = false, redrawPending = false;
 let deviceConnected: boolean | undefined, generation = 0, step = 0;
 let deviceConnecting = false;
@@ -127,6 +159,11 @@ class DisplayUnavailable extends Error {}
 function setText(element: HTMLElement, text: string): void {
   if (element.textContent !== text) element.textContent = text;
 }
+// 19E.3: a message is kept as the function that builds it, so a language change can rebuild what is on screen.
+type Message = () => string;
+const say = (key: StringKey, params?: Parameters<typeof t>[1]): Message => () => t(key, params);
+const spoken = new Map<HTMLElement, Message>();
+function tell(element: HTMLElement, message: Message): void { spoken.set(element, message); setText(element, message()); }
 const idle = () => statusFrame(receiver.mode, !pair ? 'unpaired' : stopped ? 'paused' : 'waiting', undefined, officialHub ? OFFICIAL_GLASSES_ADDRESS : undefined);
 const contextRegion = (frame: HudFrame) => ({ ...hudContextIcon,
   xPosition: frame.layout?.[4] ?? hudContextIcon.xPosition,
@@ -168,20 +205,20 @@ function controls(): void {
   const deviceClass = retrying || deviceConnecting ? 'device-reconnecting'
     : hasVerifiedResponse && deviceConnected === true ? 'device-connected' : '';
   if (device.className !== deviceClass) device.className = deviceClass;
-  setText(nextStep, disposed ? 'Plugin cerrado'
-    : !active ? startupReady ? 'Reabre el plugin para recuperar la pantalla.' : 'Preparando la pantalla'
-    : busy || savingPreference ? 'Comprobando vínculo'
-    : !globalThis.crypto?.subtle ? 'Abre el plugin en un contexto seguro de Even App.'
-    : !pair ? 'Vincula este móvil para continuar.'
-    : deviceConnecting ? 'Conectando las G2…'
-    : deviceConnected === false ? 'Conecta las G2 desde Even App.'
-    : overlayOpen ? 'Cierra el menú de las gafas para continuar.'
-    : document.hidden && !background ? 'Vuelve a esta página para reanudar.'
-    : polling && hasVerifiedResponse ? 'Sesión conectada'
-    : polling && retrying ? 'Reconectando automáticamente…'
-    : polling ? 'Conectando con Android…'
-    : stopped ? 'Sesión pausada o detenida. Consulta Diagnóstico si hubo un error.'
-    : 'Activa la conexión habitual en Android y pulsa Conectar.');
+  setText(nextStep, t(disposed ? 'next.closed'
+    : !active ? startupReady ? 'next.reopen' : 'next.preparing'
+    : busy || savingPreference ? 'next.checking'
+    : !globalThis.crypto?.subtle ? 'next.secure'
+    : !pair ? 'next.pair'
+    : deviceConnecting ? 'next.connectingGlasses'
+    : deviceConnected === false ? 'next.connectGlasses'
+    : overlayOpen ? 'next.closeMenu'
+    : document.hidden && !background ? 'next.returnPage'
+    : polling && hasVerifiedResponse ? 'next.connected'
+    : polling && retrying ? 'next.reconnecting'
+    : polling ? 'next.connectingAndroid'
+    : stopped ? 'next.stopped'
+    : 'next.activate'));
 }
 function bounded<T>(operation: Promise<T>, ms = 6000): Promise<T> {
   let timeout: ReturnType<typeof setTimeout>;
@@ -213,7 +250,7 @@ async function transferImage(target: { containerID: number; containerName: strin
 }
 
 function showNavTrace(): void {
-  if (navTrace.checked) setText(navReport, [navSnapshot, navDrawing].filter(Boolean).join('\n') || 'Esperando un estado firmado.');
+  if (navTrace.checked) setText(navReport, [navSnapshot, navDrawing].filter(Boolean).join('\n') || t('trace.waiting'));
 }
 
 function traceDrawing(frame: HudFrame, operation: string, timing?: string): void {
@@ -291,7 +328,7 @@ function draw(frame: HudFrame): Promise<void> {
             if (!frame.layout) throw new Error('sdk');
             rejectedLayout = requestedLayout;
             frame = { ...frame, layout: undefined };
-            setText(renderStatus, 'Las gafas rechazaron la distribución. Se muestra el diseño original.');
+            tell(renderStatus, say('render.layoutRejected'));
             continue;
           }
           metrics.rebuilds++;
@@ -339,7 +376,7 @@ function draw(frame: HudFrame): Promise<void> {
           } catch (error) {
             if (!current()) throw error;
             unavailableImages.add(item.kind);
-            renderStatus.textContent = 'El SDK rechazó una imagen. El texto sigue disponible.';
+            tell(renderStatus, say('render.imageRejected'));
             rebuild = rejected = true;
             break;
           }
@@ -363,16 +400,18 @@ function draw(frame: HudFrame): Promise<void> {
         metrics.entrances++;
       }
       painted = frame;
-      traceDrawing(frame, rebuilt ? 'reconstrucción' : changed ? 'actualización' : 'sin cambio',
+      traceDrawing(frame, t(rebuilt ? 'trace.rebuild' : changed ? 'trace.update' : 'trace.unchanged'),
         traceStarted === undefined || traceQueued === undefined ? undefined :
-          `Plugin · cola de dibujo ${Math.round(traceStarted - traceQueued)} ms · operación SDK ${Math.round(performance.now() - traceStarted)} ms`);
-      if (changed && (!requestedLayout || requestedLayout !== rejectedLayout)) renderStatus.textContent = [frame.contextLabel || (frame.hasContent ? 'Tarjeta genérica' : 'Pantalla sin avisos'),
-        'SDK ' + new Date().toLocaleTimeString(), unavailableImages.size && 'Alguna imagen no está disponible'].filter(Boolean).join(' · ');
+          t('trace.timing', { queue: Math.round(traceStarted - traceQueued), sdk: Math.round(performance.now() - traceStarted) }));
+      if (changed && (!requestedLayout || requestedLayout !== rejectedLayout)) {
+        const label = frame.contextLabel, content = frame.hasContent, at = new Date().toLocaleTimeString(), missing = unavailableImages.size > 0;
+        tell(renderStatus, () => [label || t(content ? 'render.generic' : 'render.empty'), 'SDK ' + at, missing && t('render.someImage')].filter(Boolean).join(' · '));
+      }
     } catch (error) {
       painted = undefined;
       if (current()) {
-        renderStatus.textContent = 'El SDK no confirmó el dibujo.';
-        if (navTrace.checked) { navDrawing = 'El SDK no confirmó la pantalla.'; showNavTrace(); }
+        tell(renderStatus, say('render.unconfirmed'));
+        if (navTrace.checked) { navDrawing = t('trace.unconfirmed'); showNavTrace(); }
       }
       throw error;
     }
@@ -380,28 +419,28 @@ function draw(frame: HudFrame): Promise<void> {
   draws = next.catch(() => {});
   return next;
 }
-function stop(message: string, preserve = false, paint = true, frame = idle()): void {
+function stop(message: Message, preserve = false, paint = true, frame = idle()): void {
   polling = false; generation++; clearTimeout(timer); clearTimeout(notice); request?.abort(); request = undefined;
   clearTimeout(turnTimer); turnFrame = undefined; setText(turnResult, ''); endTrace();
   clearClock();
   pendingRepaint = undefined;
   batteryImage = undefined;
-  renderStatus.textContent = '';
+  tell(renderStatus, () => '');
   hasVerifiedResponse = false; retrying = false; retryClearedDisplay = false; redrawPending = false;
   receiver.clear(preserve); painted = undefined; if (!preserve) intent = false;
-  status.textContent = message; show(frame); controls();
+  tell(status, message); show(frame); controls();
   const owned = generation;
   // A stop frame contains no notice. Ask the SDK to clear it even after document visibility changes.
   if (paint && active && deviceConnected !== false && !overlayOpen) void draw(frame).catch(() => {
     if (owned !== generation || disposed) return;
     if (document.hidden && !background) {
-      status.textContent = 'Recepción pausada. El SDK no confirmó la limpieza de las G2.';
+      tell(status, say('status.cleanupUnconfirmed'));
       return;
     }
-    active = false; status.textContent = 'SDK sin dibujo confirmado. Sal del plugin y vuelve a abrirlo.'; controls();
+    active = false; tell(status, say('status.noDraw')); controls();
   });
 }
-function failClosed(message: string): void { stopped = true; stop(message, false, true, statusFrame(receiver.mode, 'error')); }
+function failClosed(message: Message): void { stopped = true; stop(message, false, true, statusFrame(receiver.mode, 'error')); }
 function picture(): HudFrame {
   return { ...receiver.frame(), battery: batteries.bars(performance.now(), receiver.phoneBattery) };
 }
@@ -429,7 +468,7 @@ function armClock(owned: number): void {
 function begin(manual: boolean): void {
   if (!active || busy || savingPreference || !!turnFrame || !pair || !client || polling || document.hidden && !background ||
       overlayOpen || deviceConnected === false || !manual && (!intent || stopped)) return;
-  if (!budget.rearm(manual)) { stop('Reintentos agotados. Revisa Android y pulsa Conectar.', true, false); return; }
+  if (!budget.rearm(manual)) { stop(say('status.retriesExhausted'), true, false); return; }
   cadence.reset();
   stopped = false; intent = true; polling = true; hasVerifiedResponse = false; retrying = false; controls(); void poll(++generation);
 }
@@ -442,7 +481,7 @@ function refreshOnResume(): void {
   receiver.refresh();
   hasVerifiedResponse = false;
   const frame = statusFrame(receiver.mode, 'reconnecting');
-  show(frame); setText(status, 'Consultando el estado actual de Android…'); controls();
+  show(frame); tell(status, say('status.querying')); controls();
   void poll(++generation);
 }
 async function poll(owned: number): Promise<void> {
@@ -486,11 +525,11 @@ async function poll(owned: number): Promise<void> {
     anchor.accepted(candidate); budget.success();
     hasVerifiedResponse = true; retrying = false; controls();
     armClock(owned);
-    setText(status, `HTTP firmado OK · versión ${receiver.sequence} aceptada por SDK · acuse en siguiente consulta` +
-      (candidate.changedInstance ? ' · canal Android reiniciado' : '') +
-      (response.envelope.omitted ? ` · ${response.envelope.omitted} omitidos` : '') +
-      (response.envelope.gap ? ' · observación interrumpida anteriormente' : '') +
-      (presentation?.designInvalid ? ' · diseño inválido, se usa el original' : ''));
+    const sequence = receiver.sequence, restarted = candidate.changedInstance, { omitted, gap } = response.envelope;
+    const designInvalid = presentation?.designInvalid;
+    tell(status, () => t('status.ok', { sequence }) + (restarted ? t('status.okRestarted') : '') +
+      (omitted ? t('status.okOmitted', { count: omitted }) : '') + (gap ? t('status.okGap') : '') +
+      (designInvalid ? t('status.okDesign') : ''));
     armExpiry(owned);
     const interval = cadence.interval(receiver.cardCount > 0, timeSensitiveHud(painted), applied !== 'duplicate' || presentationChanged);
     wait = Math.max(100, interval - (performance.now() - started));
@@ -502,11 +541,11 @@ async function poll(owned: number): Promise<void> {
     cadence.reset();
     const displayFailure = failure instanceof DisplayUnavailable;
     if (navTrace.checked) {
-      navSnapshot = displayFailure ? navSnapshot : `Estado sin verificar · ${failure instanceof DurableFailure ? failure.kind : 'error'}`;
+      navSnapshot = displayFailure ? navSnapshot : t('trace.unverified', { kind: failure instanceof DurableFailure ? failure.kind : 'error' });
       showNavTrace();
     }
     if (!displayFailure && (!(failure instanceof DurableFailure) || failure.kind !== 'network')) { failClosed(failure instanceof DurableFailure && failure.kind === 'auth'
-      ? 'Identidad o autorización no verificadas. Revisa el vínculo en Android; no se aceptaron datos.' : 'Respuesta no válida. Contenido borrado; conexión detenida.'); return; }
+      ? say('status.authFailed') : say('status.invalid')); return; }
     if (!retryClearedDisplay) {
       // Drop the old preview immediately. A temporarily unavailable screen can recover on the next attempt.
       const cleared = await draw(statusFrame(receiver.mode, 'reconnecting')).then(() => true, () => false);
@@ -515,9 +554,10 @@ async function poll(owned: number): Promise<void> {
     }
     if (owned !== generation || !polling) return;
     const retry = budget.failure();
-    if (retry === undefined) { stop('Reintentos automáticos agotados. Revisa Android y pulsa Conectar si sigue sin conexión.', true, true, statusFrame(receiver.mode, 'error')); return; }
+    if (retry === undefined) { stop(say('status.autoExhausted'), true, true, statusFrame(receiver.mode, 'error')); return; }
     wait = retry;
-    status.textContent = `${displayFailure ? 'Pantalla de las G2 no disponible' : 'Sin respuesta de Android'}. Reconexión automática en ${wait / 1000} s.`;
+    const reason: StringKey = displayFailure ? 'status.glassesUnavailable' : 'status.noAnswer', seconds = wait / 1000;
+    tell(status, () => t('status.retryIn', { reason: t(reason), seconds }));
   } finally { clearTimeout(timeout); if (request === abort) request = undefined; }
   if (owned === generation && polling) timer = setTimeout(() => { void poll(owned); }, wait);
 }
@@ -525,16 +565,16 @@ async function preferences(): Promise<void> {
   if (simulator) return;
   savingPreference = true; controls();
   try { if (!await bounded(bridge.setLocalStorage(PREFERENCES_STORAGE_KEY, serializeDailyPreferences(intent, background)))) throw new Error('storage'); }
-  catch { failClosed('No se pudo confirmar la preferencia guardada. Revisa el modo habitual en Android antes de reabrir.'); }
+  catch { failClosed(say('status.prefsUnconfirmed')); }
   finally { savingPreference = false; controls(); if (pair && intent && !stopped && !disposed) begin(false); }
 }
 connect.addEventListener('click', () => { begin(true); void preferences(); });
-pause.addEventListener('click', () => { stopped = true; stop('Pausada; contenido borrado. El vínculo se conserva.'); void preferences(); });
+pause.addEventListener('click', () => { stopped = true; stop(say('status.paused')); void preferences(); });
 navTrace.addEventListener('change', () => {
   if (!navTrace.checked) { endTrace(); return; }
   navReport.hidden = false;
   navTraceTimer = setTimeout(endTrace, 5 * 60_000);
-  if (painted) traceDrawing(painted, 'estado visible anterior');
+  if (painted) traceDrawing(painted, t('trace.previous'));
   showNavTrace();
 });
 function endTurn(): void {
@@ -563,6 +603,10 @@ let densityEdits = 0;
 let densityWrites = Promise.resolve();
 function updateDetail(detail: HudDetail): void {
   receiver.setMode(detail);
+  refreshHud();
+}
+/** Draws the current screen again (new detail or new language); nothing when the glasses cannot show it now. */
+function refreshHud(): void {
   if (turnFrame) return;
   if (!active || deviceConnected === false || overlayOpen || document.hidden && !background) return;
   repaint(fixtureMode || hasVerifiedResponse && polling ? picture() : retrying ? statusFrame(receiver.mode, 'reconnecting') : idle());
@@ -587,13 +631,14 @@ function restoreDetail(): void {
   if (!automaticDetail || densityEdits) return;
   void bounded(bridge.getLocalStorage(densityKey)).then(value => {
     if (!disposed && !densityEdits && (value === 'auto' || value === 'expanded' || value === 'compact')) {
-      density.value = value;
+      showDensity(value);
       updateDetail(value);
     }
   }).catch(() => {});
 }
 density.addEventListener('change', () => {
-  const detail = automaticDetail && density.value === 'auto' ? 'auto' : density.value === 'expanded' ? 'expanded' : 'compact';
+  const value = densityValue();
+  const detail = automaticDetail && value === 'auto' ? 'auto' : value === 'expanded' ? 'expanded' : 'compact';
   updateDetail(detail);
   if (automaticDetail && bridge && !simulator && !disposed) {
     const edit = ++densityEdits;
@@ -609,17 +654,17 @@ generic.addEventListener('change', () => {
 });
 hidden.addEventListener('change', () => {
   background = hidden.checked;
-  if (!background && document.hidden) stop('Recepción oculta desactivada; contenido borrado.', true, !overlayOpen);
+  if (!background && document.hidden) stop(say('status.hiddenOff'), true, !overlayOpen);
   void preferences();
 });
 form.addEventListener('submit', event => {
   event.preventDefault(); if (save.disabled) return;
   let raw = code.value.trim(); code.value = '';
   if (raw.startsWith(officialHub ? 'EI1.' : 'EIO.')) {
-    status.textContent = 'El código pertenece al otro entorno. Copia el vínculo de la app Android que corresponde a este plugin.';
+    tell(status, say('status.otherEnvironment'));
     return;
   }
-  stop('Verificando y guardando vínculo…'); anchor.clear(); pair = undefined; client = undefined;
+  stop(say('status.saving')); anchor.clear(); pair = undefined; client = undefined;
   busy = true; controls();
   void (async () => {
     try {
@@ -628,27 +673,27 @@ form.addEventListener('submit', event => {
       pair = saved; client = makeClient(saved); intent = true; stopped = false;
       pairing.open = false;
       settings.open = false;
-      status.textContent = 'Vínculo guardado en Even App. Esperando Android autorizado.';
+      tell(status, say('status.saved'));
       await preferences();
     } catch (error) {
       raw = '';
-      status.textContent = error instanceof Error && error.message === 'pairing-environment'
-        ? 'El código pertenece al otro entorno. Copia el vínculo de la app Android que corresponde a este plugin.'
-        : 'Código o almacenamiento no válidos. Usa el código de vínculo nuevo, no una dirección web.';
+      tell(status, error instanceof Error && error.message === 'pairing-environment'
+        ? say('status.otherEnvironment')
+        : say('status.badCode'));
     }
     finally { busy = false; controls(); if (pair && intent) begin(false); }
   })();
 });
 forget.addEventListener('click', () => {
   if (busy || savingPreference || !active) return;
-  stop('Olvidando vínculo local…'); pair = undefined; client = undefined; anchor.clear(); busy = true; controls();
+  stop(say('status.forgetting')); pair = undefined; client = undefined; anchor.clear(); busy = true; controls();
   settings.open = true; pairing.open = true;
-  void bounded(forgetPair(bridge)).then(() => { status.textContent = 'Vínculo olvidado en este plugin. Puedes revocarlo también en Android.'; }, () => { status.textContent = 'No se confirmó el borrado en Even App. Revoca el vínculo desde Android.'; })
+  void bounded(forgetPair(bridge)).then(() => { tell(status, say('status.forgotten')); }, () => { tell(status, say('status.forgetUnconfirmed')); })
     .finally(() => { busy = false; show(idle()); const owned = generation; if (active) void draw(idle()).catch(() => { if (owned === generation && !disposed) { active = false; controls(); } }); controls(); });
 });
 function finish(): void {
   if (disposed) return;
-  stop('Plugin cerrado', true, false); disposed = true; active = false; pair = undefined; client = undefined; anchor.clear();
+  stop(say('status.closed'), true, false); disposed = true; active = false; pair = undefined; client = undefined; anchor.clear();
   subscriptions.splice(0).forEach(unsubscribe => unsubscribe()); code.value = ''; controls();
   batteries.clear(); pinBytes = undefined;
 }
@@ -657,15 +702,14 @@ async function requestExit(): Promise<void> {
   exitRequested = true; controls();
   try {
     // Mode 1 opens a cancellable host dialog; only an exit event confirms teardown.
-    if (!await bounded(bridge.shutDownPageContainer(1)) && !disposed) status.textContent = 'El host no confirmó la salida. La sesión se conserva.';
-  } catch { if (!disposed) status.textContent = 'No se confirmó la salida del host. La sesión se conserva.'; }
+    if (!await bounded(bridge.shutDownPageContainer(1)) && !disposed) tell(status, say('status.exitUnconfirmed'));
+  } catch { if (!disposed) tell(status, say('status.exitFailed')); }
   finally { exitRequested = false; controls(); }
 }
 function makeClient(saved: DurablePair): DurableClient {
   return new DurableClient(saved, location.origin, undefined, phase => {
     if (!active || disposed || !polling || hasVerifiedResponse || retrying) return;
-    status.textContent = phase === 'challenge' ? 'Comprobando el vínculo con Android…'
-      : phase === 'snapshot' ? 'Android respondió. Recibiendo el estado autorizado…' : 'Estado verificado. Actualizando las G2…';
+    tell(status, say(phase === 'challenge' ? 'status.challenge' : phase === 'snapshot' ? 'status.snapshot' : 'status.verified'));
   });
 }
 async function overlayClosed(): Promise<void> {
@@ -675,7 +719,7 @@ async function overlayClosed(): Promise<void> {
   try { await draw(polling ? picture() : idle()); }
   catch {
     if (owned !== generation || disposed) return;
-    if (!intent || stopped) { failClosed('SDK sin dibujo confirmado. Sal y vuelve a abrir.'); return; }
+    if (!intent || stopped) { failClosed(say('status.noDrawShort')); return; }
     if (polling) redrawPending = true;
   }
   if (owned === generation && intent && !stopped && !disposed) begin(false);
@@ -683,22 +727,25 @@ async function overlayClosed(): Promise<void> {
 exit.addEventListener('click', () => { void requestExit(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && turnFrame) endTurn();
-  if (document.hidden && !background) stop('Página oculta; contenido borrado. Se reanudará al volver.', true);
+  if (document.hidden && !background) stop(say('status.pageHidden'), true);
   else refreshOnResume();
 });
-window.addEventListener('pagehide', event => { if (event.persisted) stop('Página suspendida; contenido borrado', true, false); else finish(); });
+window.addEventListener('pagehide', event => { if (event.persisted) stop(say('status.pageSuspended'), true, false); else finish(); });
 window.addEventListener('pageshow', event => { if (event.persisted && intent && !stopped) begin(false); });
 async function start(): Promise<void> {
+  // The language detected at load time (WebView) never "changes", so the static Spanish page is put in it here once.
+  if (currentEnvironment().locale !== 'es') relocalize();
   const result = await initializePage({ waitForBridge: async () => {
     bridge = await waitForEvenAppBridge();
     subscriptions.push(bridge.onLaunchSource(source => {
-      status.title = source === 'glassesMenu' ? 'Desde el menú de las G2' : source === 'appMenu' ? 'Desde Even App' : '';
+      launchSource = source;
+      status.title = source === 'glassesMenu' ? t('launch.glasses') : source === 'appMenu' ? t('launch.app') : '';
     }));
     return bridge;
   }, createPage: host => host.createStartUpPageContainer(new CreateStartUpPageContainer(page(statusFrame(receiver.mode, 'startup')))),
-  progress: stage => { status.textContent = stage === 'bridge' ? 'Esperando puente oficial…' : 'Puente listo; creando pantalla G2…'; }, cancelled: () => disposed });
-  if (!result.ok) { finish(); status.textContent = startupFailureMessage(result.failure); return; }
-  bridge = result.bridge; active = true; startupReady = true; controls(); status.textContent = 'SDK: pantalla creada (0). Vínculo pendiente.';
+  progress: stage => { tell(status, say(stage === 'bridge' ? 'status.bridgeWait' : 'status.bridgeReady')); }, cancelled: () => disposed });
+  if (!result.ok) { finish(); const failure = result.failure; tell(status, () => startupFailureMessage(failure)); return; }
+  bridge = result.bridge; active = true; startupReady = true; controls(); tell(status, say('status.created'));
   subscriptions.push(bridge.onEvenHubEvent(event => {
     const type = inputType(event);
     if (type === OsEventTypeList.DOUBLE_CLICK_EVENT) void requestExit();
@@ -715,14 +762,14 @@ async function start(): Promise<void> {
       // These events refer to the native foreground overlay, not document visibility.
       // Official contextual-menu contract: 4 opens it; 5 closes it, leaving our page mounted.
       overlayOpen = true;
-      stop('Menú de las gafas abierto. La conexión se reanudará al cerrarlo.', true, false);
+      stop(say('status.menuOpen'), true, false);
     }
     if (type === OsEventTypeList.FOREGROUND_EXIT_EVENT) void overlayClosed();
     if (type === OsEventTypeList.SYSTEM_EXIT_EVENT || type === OsEventTypeList.ABNORMAL_EXIT_EVENT) finish();
   }));
   if (simulator) { await draw(fixtureMode ? statusFrame(receiver.mode, 'empty') : idle()); console.log('[EI] ' + JSON.stringify({ kind: fixtureMode ? 'sync-ready' : 'daily-unpaired', scope: 'SIMULATOR ONLY / NO STORAGE OR HTTP' })); return; }
   if (!globalThis.crypto?.subtle) {
-    status.textContent = 'El vínculo requiere un contexto seguro de Even App con WebCrypto.';
+    tell(status, say('status.noCrypto'));
     return;
   }
   let glasses: string | undefined, identifyingDevice = false, lastBatteryRead = -Infinity;
@@ -734,8 +781,9 @@ async function start(): Promise<void> {
     if (!deviceStates.has(type)) return;
     deviceConnecting = type === DeviceConnectType.Connecting;
     const before = deviceConnected; deviceConnected = type === DeviceConnectType.Connected;
-    device.textContent = 'G2 según Even App: ' + (deviceConnected ? 'conectadas' : deviceConnecting ? 'conectando' : 'desconectadas');
-    if (!deviceConnected) stop('G2 desconectadas según el host; contenido borrado.', true, false);
+    const shown: StringKey = deviceConnected ? 'device.connected' : deviceConnecting ? 'device.connecting' : 'device.disconnected';
+    tell(device, () => t('device.state', { state: t(shown) }));
+    if (!deviceConnected) stop(say('status.glassesOff'), true, false);
     else if (before === false && intent && !stopped) begin(false);
     controls();
   };
@@ -758,7 +806,7 @@ async function start(): Promise<void> {
       if (disposed || !info) return;
       // §D.4 step 2: the FAQ promises getDeviceInfo().locale; SDK 0.0.16 does not declare it, so it is read as optional data.
       if (environmentSource === 'detected')
-        setEnvironment({ locale: detectLocale(undefined, (info as { locale?: unknown }).locale, webViewLanguage()), clock: currentEnvironment().clock });
+        if (environment({ locale: detectLocale(undefined, (info as { locale?: unknown }).locale, webViewLanguage()), clock: currentEnvironment().clock })) refreshHud();
       if (typeof info.sn !== 'string' || !info.sn || info.sn.length > 128) return;
       const label = info.model === DeviceModel.G2 ? 'G' : info.model === DeviceModel.Ring1 ? 'R' : undefined;
       if (!label) return;
@@ -802,13 +850,12 @@ async function start(): Promise<void> {
     restoreEnvironment();
     if (pair) {
       client = makeClient(pair); pairing.open = false; settings.open = false;
-      status.textContent = preferencesAvailable ? 'Vínculo recuperado de Even App.'
-        : 'Vínculo recuperado. Preferencias no disponibles; pulsa Conectar para continuar.';
+      tell(status, say(preferencesAvailable ? 'status.recovered' : 'status.recoveredNoPrefs'));
     }
     if (deviceConnected !== false && !overlayOpen && (!document.hidden || background)) {
-      await draw(idle()).catch(() => { if (!disposed) status.textContent = 'Pantalla de las G2 no disponible temporalmente.'; });
+      await draw(idle()).catch(() => { if (!disposed) tell(status, say('status.glassesUnavailableNow')); });
     }
-  } catch { pair = undefined; client = undefined; status.textContent = 'No se pudo leer el vínculo de Even App. Reabre el plugin o pega el código existente de Android.'; }
+  } catch { pair = undefined; client = undefined; tell(status, say('status.pairUnreadable')); }
   finally { busy = false; controls(); if (pair && intent && !disposed) begin(false); }
 }
-void start().catch(() => { finish(); status.textContent = 'SDK/almacenamiento no disponibles. Sin lectura de notificaciones.'; });
+void start().catch(() => { finish(); tell(status, say('status.sdkUnavailable')); });

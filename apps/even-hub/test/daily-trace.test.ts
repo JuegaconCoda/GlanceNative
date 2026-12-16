@@ -34,9 +34,11 @@ test('Official omits the plugin timing line and a new channel is flagged', () =>
 });
 
 test('unknown manoeuvres and missing fields are reported without their values', () => {
-  const text = snapshotTraceText(navigation({ MANEUVER: 'roundabout', DIRECTION: 'north' }), false, 0, true);
+  // 19E.3: roundabout became a known identifier (Android 0.9.5), so the unknown example is now an invented one.
+  const text = snapshotTraceText(navigation({ MANEUVER: 'teleport', DIRECTION: 'north' }), false, 0, true);
   assert.match(text, /NAVIGATION · \? · distancia no · instrucción no/);
-  assert.doesNotMatch(text, /roundabout|north/);
+  assert.doesNotMatch(text, /teleport|north/);
+  for (const known of ['exit', 'roundabout', 'merge']) assert.match(snapshotTraceText(navigation({ MANEUVER: known }), false, 0, true), new RegExp(`NAVIGATION · ${known} · distancia no`));
 });
 
 test('protocol 1 has no presentation: no pages and no context', () => {

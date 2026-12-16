@@ -193,10 +193,15 @@ internal fun PlacementEditor(category: HudCategory, layout: HudLayout, pixels: S
             }
         }
         val ink = Visual.display.ink
+        // The glasses clock follows the app language and the phone's 12/24 h setting (Q3); so does the preview. The
+        // environment's locale is the app language, so the 12 h sample comes from the same resources as the rest.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val hours24 = remember(context) { com.glancenative.LanguagePreference.environment(context).clock == "24" }
+        val sampleClock = stringResource(if (hours24) R.string.hud_sample_clock_24 else R.string.hud_sample_clock_12)
         Text(if (pinned) stringResource(R.string.hud_sample_pinned) else stringResource(R.string.hud_sample), Modifier.offset((placed.title.x * scale).dp, ((placed.title.y + 6) * scale).dp),
             color = ink, fontSize = (17 * scale).sp, maxLines = 1)
-        Text("12:45", Modifier.offset(((placed.clock.x + 4) * scale).dp, ((placed.clock.y + 6) * scale).dp), color = ink, fontSize = (17 * scale).sp)
-        if (preview.caption && captioned) Text(if (category == HudCategory.GENERAL) stringResource(R.string.hud_caption) else stringResource(category.title), Modifier.offset((placed.caption.x * scale).dp, ((placed.caption.y + 6) * scale).dp),
+        Text(sampleClock, Modifier.offset(((placed.clock.x + 4) * scale).dp, ((placed.clock.y + 6) * scale).dp), color = ink, fontSize = (17 * scale).sp)
+        if (preview.caption && captioned) Text(if (category == HudCategory.GENERAL) stringResource(R.string.hud_caption) else stringResource(category.caption), Modifier.offset((placed.caption.x * scale).dp, ((placed.caption.y + 6) * scale).dp),
             color = ink, fontSize = (16 * scale).sp, maxLines = 1)
         Box(Modifier.offset((placed.body.x * scale).dp, (placed.body.y * scale).dp)
             .size((placed.body.w * scale).dp, (placed.body.h * scale).dp).border(1.dp, ink.copy(alpha = .6f), RoundedCornerShape(4.dp))

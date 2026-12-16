@@ -75,6 +75,20 @@ class Clock {
     this.now = end; await flush();
   }
 }
+// 19E.3 (P2): #daily-density is a <fieldset> of radio buttons. `value` reads the checked choice; setting it checks that
+// choice as a tap would (the caller then dispatches the change event that bubbles from the input to the group).
+class DensityGroup extends Element {
+  readonly choices: Element[];
+  constructor(values: string[]) {
+    super();
+    this.choices = values.map(value => Object.assign(new Element(), { value, disabled: false }));
+    Object.defineProperty(this, 'value', {
+      get: () => this.choices.find(choice => choice.checked)?.value ?? '',
+      set: (value: string) => { for (const choice of this.choices) choice.checked = choice.value === value; },
+    });
+  }
+  querySelectorAll() { return this.choices; }
+}
 type DeviceStatus = { sn: string; connectType: string; batteryLevel?: number };
 type DeviceInfo = { model: string; sn: string; status: DeviceStatus };
 type HubEvent = { sysEvent: { eventType: number } };
@@ -93,15 +107,25 @@ type Options = {
   design?: () => unknown;
   shutdown?: boolean | Promise<boolean>; rejectShutdown?: boolean; deviceInfo?: DeviceInfo | Promise<DeviceInfo | null>;
   wallStart?: number;
+  navigatorLanguage?: string;
 };
 async function page(options: Options = {}) {
   const clock = new Clock(), storage = options.storage ?? new Map<string, string>();
   const origin = options.origin ?? 'https://hub.example.invalid';
   const ids = ['daily-status','daily-next','daily-preview','daily-device','daily-connect','daily-pause','daily-exit','daily-save','daily-forget','daily-code','daily-hidden','daily-form','daily-pairing','daily-settings','daily-density','daily-generic','daily-render-status','daily-performance','daily-diagnostics','daily-test-turn','daily-test-turn-result','daily-nav-trace','daily-nav-trace-result','daily-motion','daily-download'];
-  const nodes = new Map(ids.map(id => [id, new Element()]));
+  const nodes = new Map(ids.map(id => [id, id === 'daily-density'
+    ? new DensityGroup(options.validation || options.qrOnly ? ['compact', 'expanded'] : ['compact', 'expanded', 'auto']) : new Element()]));
   const element = (id: string) => { const node = nodes.get(id); assert.ok(node); return node; };
   element('daily-pairing').open = true;
+  // 19E.3: a few marked static texts (data-i18n) and the document language, as the real page has them.
+  const marked = [
+    { attributes: new Map([['data-i18n', 'page.settings']]), childNodes: [{ nodeType: 3, nodeValue: 'Ajustes' }] },
+    { attributes: new Map([['data-i18n', 'page.hidden']]), childNodes: [{ nodeType: 1 }, { nodeType: 3, nodeValue: ' Permitir recepción con Even App oculta o pantalla bloqueada' }] },
+    { attributes: new Map([['data-i18n-aria', 'page.previewLabel'], ['aria-label', 'Vista previa G2']]), childNodes: [] },
+  ].map(item => ({ ...item, getAttribute: (name: string) => item.attributes.get(name) ?? null, setAttribute: (name: string, value: string) => { item.attributes.set(name, value); } }));
   const document = Object.assign(new EventTarget(), { hidden: false, getElementById: element,
+    documentElement: { lang: 'es' }, title: 'GlanceNative · conexión habitual', marked,
+    querySelectorAll: (selector: string) => marked.filter(item => item.attributes.has(selector.slice(1, -1))),
     createElement: () => ({ getContext: () => ({ fillRect() {} }), toDataURL: () => 'data:image/png;base64,iVBORw0KGgo=' }),
   });
   const window = new EventTarget();
@@ -182,6 +206,7 @@ async function page(options: Options = {}) {
     isSecureContext: options.secureContext ?? true, crypto: options.noSubtle ? {} : webcrypto,
     fetch: fetcher, URLSearchParams, TextEncoder, TextDecoder, Headers, Response, AbortController, structuredClone, atob,
     performance: { now: () => clock.now }, setTimeout: clock.set, clearTimeout: clock.clear,
+    ...(options.navigatorLanguage ? { navigator: { language: options.navigatorLanguage } } : {}),
     console: { log: (...values: unknown[]) => calls.logs.push(values.join(' ')) },
   });
   runInContext(options.official ? officialSource : source, context);
@@ -195,6 +220,10 @@ async function page(options: Options = {}) {
     element('daily-status').textContent.includes('requiere'), 'Initial native load must finish or be blocked');
   return { clock, storage, calls, element, document, window, submit, click, close, hub, launch, device, listeners };
 }
+
+// Each variant's own detail key, derived from its pairing key as the page does.
+const densityKey = (official: boolean) => official ? 'com.evenintelligence.official.hub.durable-density.v1'
+  : PAIR_STORAGE_KEY.replace(/\.durable-pair\.v1$/u, '.durable-density.v1');
 
 async function connectedPage(options: Options = {}) {
   const storage = options.storage ?? new Map([[PAIR_STORAGE_KEY, code], [PREFERENCES_STORAGE_KEY, '{"auto":true,"hidden":false}']]);
@@ -1088,7 +1117,9 @@ test('switching presentation rebuilds the native layout and swipes send bounded 
   const fixture = contentFixture();
   const long = 'Primer detalle de prueba. '.repeat(8) + 'Ultimo renglon de prueba.';
   const card = { ...fixture.cards[0], fields: { ...fixture.cards[0].fields, TEXT: { access: 'ACCESSIBLE', values: [long], truncated: false } } };
-  const p = await connectedPage({ content: () => ({ sequence: 1, cards: [card] }) });
+  // 19E.3: a stored Compacta (a new user starts in Automática, P1).
+  const storage = new Map([[PAIR_STORAGE_KEY, code], [PREFERENCES_STORAGE_KEY, '{"auto":true,"hidden":false}'], [densityKey(false), 'compact']]);
+  const p = await connectedPage({ content: () => ({ sequence: 1, cards: [card] }), storage });
   try {
     const compact = p.calls.layouts.at(-1)!;
     assert.deepEqual(Array.from(compact, region => region.isEventCapture), [0, 1, 0, 0]);
@@ -1113,6 +1144,93 @@ test('switching presentation rebuilds the native layout and swipes send bounded 
     p.click('daily-pause');
     await until(() => p.calls.layouts.at(-1)![1].content.includes('Contenido borrado'), 'Pause should replace every private region');
     assert.doesNotMatch(p.calls.layouts.at(-1)!.map(region => region.content).join(' '), /Primer detalle|Ultimo renglon/);
+  } finally { p.close(); }
+});
+
+// 19E.3 P1 (case B): with no stored choice the detail starts in Automática; a stored choice is restored, never migrated.
+for (const official of [false, true]) test(`${official ? 'Official' : 'Other'} starts in Automática for a new user and keeps a stored choice (P1)`, async () => {
+  const text = 'Contenido sintético largo. '.repeat(8), sample = contentFixture().cards[0];
+  const content = () => ({ sequence: 1, cards: [{ ...sample, version: 1,
+    fields: { ...sample.fields, TEXT: { access: 'ACCESSIBLE', values: [text], truncated: false } } }] });
+  const keys = official ? { pair: 'com.evenintelligence.official.hub.durable-pair.v1', preferences: 'com.evenintelligence.official.hub.durable-preferences.v1' } : pairingStorageKeys();
+  const key = densityKey(official);
+  const base = () => new Map([[keys.pair, official ? officialCode : code], [keys.preferences, '{"auto":true,"hidden":false}']]);
+  for (const [stored, shown, picture] of [[undefined, 'auto', /Desliza/], ['compact', 'compact', /Abre Ampliada/],
+    ['expanded', 'expanded', /Desliza/], ['auto', 'auto', /Desliza/]] as const) {
+    const storage = base();
+    if (stored) storage.set(key, stored);
+    const p = await connectedPage({ official, content, storage });
+    try {
+      await until(() => p.element('daily-density').value === shown && picture.test(p.element('daily-preview').textContent), `${stored ?? 'nothing stored'} shows ${shown}`);
+      assert.equal(p.calls.writes, 0, 'opening never writes (no migration of a stored choice, no default written)');
+      assert.equal(storage.get(key), stored, 'the stored value is untouched');
+    } finally { p.close(); }
+  }
+});
+for (const official of [false, true]) test(`19E.3 case C (${official ? 'Official' : 'Other'}): a stored English environment turns the page and the glasses to English`, async () => {
+  const prefix = official ? 'com.evenintelligence.official.hub' : PAIR_STORAGE_KEY.replace(/\.durable-pair\.v1$/u, '');
+  const storage = new Map([[`${prefix}.durable-pair.v1`, official ? officialCode : code],
+    [`${prefix}.durable-preferences.v1`, '{"auto":false,"hidden":false}'], [`${prefix}.durable-locale.v1`, '{"clock":"24","locale":"en"}']]);
+  const p = await page({ official, storage, network: false });
+  await until(() => p.document.documentElement.lang === 'en', 'the stored English environment must reach the page');
+  assert.equal(p.document.title, 'GlanceNative · daily connection');
+  assert.deepEqual(p.document.marked.map(item => item.childNodes.find(node => node.nodeType === 3)?.nodeValue ?? item.attributes.get('aria-label')),
+    ['Settings', ' Allow receiving notifications while Even App is hidden or the screen is locked', 'G2 preview']);
+  assert.equal(p.document.marked[1].childNodes[0].nodeType, 1, 'the checkbox stays inside its label');
+  await until(() => p.element('daily-next').textContent === 'Session paused or stopped. Check Diagnostics if there was an error.', 'the next step must be English');
+  assert.match(p.element('daily-status').textContent, /^Pairing restored/);
+  await until(() => p.calls.draws.some(text => text.includes('Connection paused\nContent cleared')), 'the glasses must redraw the paused screen in English');
+  assert.ok(!p.calls.draws.slice(-2).some(text => /Conexion pausada|Pausada/.test(text)), 'the last drawing must not stay in Spanish');
+  p.close();
+});
+
+// 19E.3 (v1-plan): a new plugin with an Android that sends no locale (protocol 12 or older; this fake answers 1-10)
+// follows the WebView language; anything other than English stays Spanish, as 0.1.19 did.
+for (const [language, english] of [['en-US', true], ['en-GB', true], ['fr-FR', false], ['es-ES', false]] as const)
+  test(`19E.3: no locale from Android and navigator.language ${language} gives ${english ? 'English' : 'Spanish'}`, async () => {
+    const p = await page({ network: true, navigatorLanguage: language,
+      storage: new Map([[PAIR_STORAGE_KEY, code], [PREFERENCES_STORAGE_KEY, '{"auto":true,"hidden":false}']]) });
+    try {
+      await until(() => /^(Signed HTTP OK|HTTP firmado OK)/.test(p.element('daily-status').textContent), 'the signed snapshot must finish');
+      assert.equal(p.document.documentElement.lang, english ? 'en' : 'es');
+      assert.match(p.element('daily-status').textContent, english ? /^Signed HTTP OK/ : /^HTTP firmado OK/);
+      assert.equal(p.calls.requests > 0, true);
+    } finally { p.close(); }
+  });
+
+
+// 19E.3 P2 (case A): 60 cycles of opening and closing every section, each followed by a different choice. The fake DOM
+// cannot show the native <select> popup the fix removed; it proves the page logic never loses the control: every cycle
+// the choice is applied, stored and drawn on the HUD.
+for (const official of [false, true]) test(`${official ? 'Official' : 'Other'} detail choice keeps responding after 60 cycles of opening and closing sections (P2)`, async () => {
+  const text = 'Contenido sintético largo. '.repeat(8), sample = contentFixture().cards[0];
+  const content = () => ({ sequence: 1, cards: [{ ...sample, version: 1,
+    fields: { ...sample.fields, TEXT: { access: 'ACCESSIBLE', values: [text], truncated: false } } }] });
+  const keys = official ? { pair: 'com.evenintelligence.official.hub.durable-pair.v1', preferences: 'com.evenintelligence.official.hub.durable-preferences.v1' } : pairingStorageKeys();
+  const key = densityKey(official);
+  const storage = new Map([[keys.pair, official ? officialCode : code], [keys.preferences, '{"auto":true,"hidden":false}'], [key, 'compact']]);
+  const p = await connectedPage({ official, content, storage });
+  const sections = ['daily-settings', 'daily-pairing', 'daily-diagnostics'];
+  const order = ['expanded', 'compact', 'auto', 'compact', 'expanded', 'auto'] as const;
+  try {
+    for (let cycle = 0; cycle < 60; cycle++) {
+      for (const id of sections.slice(0, 1 + cycle % sections.length)) for (const open of [true, false, true]) {
+        const section = p.element(id); section.open = open; section.dispatchEvent(new Event('toggle'));
+      }
+      const value = order[cycle % order.length], before = p.calls.layouts.length;
+      const density = p.element('daily-density');
+      density.value = value; density.dispatchEvent(new Event('change'));
+      await until(() => storage.get(key) === value, `cycle ${cycle}: ${value} stored`);
+      assert.equal(density.value, value, `cycle ${cycle}: the choice stays checked`);
+      const expected = value === 'compact' ? /Abre Ampliada/ : /Desliza/;
+      await until(() => expected.test(p.element('daily-preview').textContent), `cycle ${cycle}: ${value} reaches the HUD picture`);
+      const previous = order[(cycle + order.length - 1) % order.length];
+      // Compacta <-> Ampliada/Automática changes the HUD shape, so the glasses page is rebuilt with the new detail.
+      if (cycle > 0 && (previous === 'compact') !== (value === 'compact')) {
+        await until(() => p.calls.layouts.length > before, `cycle ${cycle}: the glasses receive the ${value} page`);
+        assert.equal(p.calls.layouts.at(-1)!.map(region => region.content).join(' ').includes('Abre Ampliada'), value === 'compact');
+      }
+    }
   } finally { p.close(); }
 });
 

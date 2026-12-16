@@ -22,6 +22,14 @@ class AppStringsTest {
 
     private data class Text(val value: String, val translatable: Boolean)
 
+    /**
+     * 19E.3, case K: the HUD editor preview samples now show what the glasses draw (apps/even-hub/test/
+     * hud-preview-parity.test.ts checks them), so their Spanish no longer is the 0.9.3 literal; the two captions are new. language_partial now speaks of plugin 0.1.20.
+     */
+    private val changedIn19e3 = setOf("hud_sample_workout", "hud_sample_rest", "hud_sample_transit", "hud_sample_timer",
+        "hud_sample_footer", "hud_sample_caption_navigation", "hud_sample_caption_transit", "hud_sample_clock_24", "hud_sample_clock_12",
+        "language_partial")
+
     /** name -> text; plurals as name#quantity. Android escapes are resolved. */
     private fun texts(folder: File): Map<String, Text> {
         val out = linkedMapOf<String, Text>()
@@ -155,6 +163,7 @@ class AppStringsTest {
         fun nested(part: String, file: String) = origin.any { other -> other[1] == file && other.drop(2).any { "\"$part\"" in it && inInventory(it, inventory[file].orEmpty()) } }
         for (row in origin) {
             val key = row[0]; val file = row[1]; val parts = row.drop(2)
+            if (key in changedIn19e3) { covered += key; continue }
             val literals = inventory[file].orEmpty()
             if (parts.first().matches(Regex("""^(zero|one|two|few|many|other)=.*"""))) {
                 for (part in parts) {
@@ -173,7 +182,7 @@ class AppStringsTest {
         }
         // Only the shared texts of src/main need an origin; other source sets keep their own texts.
         val main = texts(app.resolve("main/res/values-es")).keys
-        val uncovered = main.filter { it.substringBefore('#') !in before && it !in covered }
+        val uncovered = main.filter { it.substringBefore('#') !in before && it !in covered && it !in changedIn19e3 }
         assertEquals("Spanish texts without a 0.9.3 origin", emptyList<String>(), uncovered)
     }
 

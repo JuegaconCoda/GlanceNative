@@ -9,7 +9,8 @@ import com.glancenative.advanced.TextOrigin
 import com.glancenative.R
 import androidx.annotation.StringRes
 
-internal const val CONTEXT_CLASSIFIER_VERSION = 4
+// 5 (19E.3): imperial distances and English maneuvers (exit, roundabout, merge, slight/sharp/bear, head, continue onto).
+internal const val CONTEXT_CLASSIFIER_VERSION = 5
 
 internal enum class ContextFilter(val label: String, val icon: String) {
     NAVIGATION("Navegación", "stop"), FITNESS("Entrenamiento", "weight"), PHONE("Llamadas", "call"),

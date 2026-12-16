@@ -65,9 +65,13 @@ test('the stored environment has one exact format', () => {
     assert.equal(parseStoredEnvironment(bad), undefined, bad);
 });
 
-test('the text tables are empty until 19E.3: t() returns the key', () => {
+test('19E.3: t() reads the table of the current language, fills parameters and keeps Spanish as the default', () => {
   try {
+    assert.equal(t('hud.waiting'), 'Sin conexion\nEsperando Android');
     setEnvironment({ locale: 'en', clock: '24' });
-    assert.equal(t('hud.waiting'), 'hud.waiting');
+    assert.equal(t('hud.waiting'), 'Not connected\nWaiting for Android');
+    assert.equal(t('hud.swipe', { page: 2, count: 3 }), '2/3  Swipe');
+    assert.equal(t('ctx.line', { line: '{page}' }), 'Line {page}', 'a value is inserted once, never read as a marker');
+    assert.equal(t('ctx.line'), 'Line {line}', 'a missing parameter stays visible instead of becoming empty');
   } finally { setEnvironment({ locale: 'es' }); }
 });

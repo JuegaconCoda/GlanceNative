@@ -6,7 +6,7 @@ import { contextualView, secondaryLines, type ContextIcon, type ContextView, typ
 import type { ContentCard } from './content-sync-model';
 import { baseLayout, layoutCapacity, layoutFor, type HudDesign, type HudLayout } from './hud-design';
 import { hasPlacement, placeHud, titleWidth } from './hud-placement';
-import { currentEnvironment, formatClock } from './i18n';
+import { currentEnvironment, formatClock, t } from './i18n';
 
 export type HudMode = 'compact' | 'expanded';
 export type HudDetail = HudMode | 'auto';
@@ -32,16 +32,10 @@ export interface HudFrame {
   notice?: { id: string; version: number };
 }
 
-const states: Record<HudStatus, readonly [string, string]> = {
-  startup: ['Abriendo GlanceNative', 'Iniciando'],
-  unpaired: ['Vincula este movil\nAbre GlanceNative en Android', 'Vinculo pendiente'],
-  waiting: ['Sin conexion\nEsperando Android', 'Vinculo guardado'],
-  empty: ['', ''],
-  removed: ['', ''],
-  reconnecting: ['Recuperando conexion\nEspera un momento', 'Reconectando'],
-  paused: ['Conexion pausada\nContenido borrado', 'Pausada'],
-  error: ['Conexion interrumpida\nRevisa GlanceNative en el movil', 'Puedes volver a conectar'],
-};
+// 19E.3: the text comes from strings.ts in the current language (read on every frame, so a language change applies
+// to the next screen). Spanish keeps the 0.1.19 text, without accents on purpose.
+type DrawnStatus = Exclude<HudStatus, 'empty' | 'removed'>;
+const states = (state: DrawnStatus): readonly [string, string] => [t(`hud.${state}`), t(`hud.${state}.footer`)];
 
 /** Official plugin only (19D.2.1): short, plain-text address of the Android app, as a third line of the unpaired screen. */
 export const OFFICIAL_GLASSES_ADDRESS = 'github.com/JuegaconCoda/GlanceNative';
@@ -50,7 +44,7 @@ export function statusFrame(mode: HudMode, state: HudStatus, date = new Date(), 
   if (state === 'empty' || state === 'removed') {
     return { mode, header: '', body: '', footer: '', hasContent: false, clock: localClock(date) };
   }
-  const [text, footer] = states[state];
+  const [text, footer] = states(state);
   const body = state === 'unpaired' && downloadHint ? `${text}
 ${downloadHint}` : text;
   return { mode, header: 'GLANCENATIVE', body, footer, hasContent: false };
@@ -356,7 +350,7 @@ export class DailyHudReceiver extends ContentReceiver {
     if (visual) copy = visual.lines.flatMap(line => wrap(line, width));
     else {
       const { title, body } = authorizedCopy(card, expanded, popup);
-      const headline = card.level === 1 ? 'Nuevo aviso autorizado' : title || (body ? '' : 'Notificacion sin texto');
+      const headline = card.level === 1 ? t('hud.newAllowed') : title || (body ? '' : t('hud.noText'));
       // 18.7: like the contextual templates since 18.6A, append the authorised text that adds something (the collapsed
       // text in Ampliada, the expanded fields in Compacta/Automática), with the same L2-L4 gates and the same dedup.
       // A conversation still shows its latest message first (authorizedCopy) and then the rest.
@@ -420,7 +414,7 @@ export class DailyHudReceiver extends ContentReceiver {
             [...wrap(alert.title, columns), ...wrap(alert.body, columns)].slice(0, 4)).join('\n'),
           template: alertView?.template, contextState: alertView?.state,
           contextIcon: alertView?.icon ?? this.basicIcon(bubble), contextLabel: alertView?.label,
-          footer: 'Toca para ocultar', hasContent: true, bubble: bubbleText, clock: localClock(new Date()),
+          footer: t('hud.tapToHide'), hasContent: true, bubble: bubbleText, clock: localClock(new Date()),
           notice: { id: bubble.id, version: bubble.version } };
       }
       const base = baseLayout(this.presentation?.design);
@@ -463,18 +457,18 @@ export class DailyHudReceiver extends ContentReceiver {
       const pageCount = Math.max(1, Math.ceil(copy.length / linesPerPage));
       this.index = Math.min(this.index, pageCount - 1);
       content = copy.slice(this.index * linesPerPage, (this.index + 1) * linesPerPage).join('\n');
-      detail = pageCount > 1 ? `${this.index + 1}/${pageCount}  Desliza` : '';
+      detail = pageCount > 1 ? t('hud.swipe', { page: this.index + 1, count: pageCount }) : '';
     } else {
       const visible = copy.slice(0, limit);
       if (copy.length > visible.length) visible[visible.length - 1] = abbreviate(visible.at(-1)!, 30).replace(/\.{3}$/u, '') + '...';
       content = visible.join('\n');
-      detail = copy.length > visible.length ? 'Abre Ampliada' : '';
+      detail = copy.length > visible.length ? t('hud.openExpanded') : '';
     }
     const page = pages.findIndex(item => item.id === card.id);
     const fixed = page >= 0 || card.id === this.presentation?.pin;
     const footer = [
-      bubble ? '' : pages.length > 1 && page >= 0 ? `${page + 1}/${pages.length} Toca` : '',
-      detail, bubble ? 'Toca para ocultar' : '',
+      bubble ? '' : pages.length > 1 && page >= 0 ? t('hud.tapPages', { page: page + 1, count: pages.length }) : '',
+      detail, bubble ? t('hud.tapToHide') : '',
     ].filter(Boolean).join(' / ');
     const titleColumns = hasPlacement(layout) ? Math.floor((titleWidth(layout[9]) - (fixed ? 22 : 0) - 8) / 15) : 26;
     const header = standalone ? '' : this.sourceName(card, Math.min(fixed ? 23 : 26, titleColumns));

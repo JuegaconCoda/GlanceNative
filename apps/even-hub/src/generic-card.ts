@@ -1,4 +1,5 @@
 import { ContentReceiver, type ContentCard, type FieldValue } from './content-sync-model';
+import { t, tn } from './i18n';
 export interface Presentation { density: 'compact' | 'expanded'; notices: boolean }
 export const DEFAULT_PRESENTATION: Presentation = { density: 'compact', notices: true };
 export function presentationFromQuery(query: string): Presentation {
@@ -51,37 +52,37 @@ export function authorizedTexts(card: ContentCard): string[] {
 }
 /** One fallback for every category. Presentation never grants another field. */
 export function genericCard(card: ContentCard, count: number, settings: Presentation, notice?: string): string {
-  if (card.kind === 'removed') return 'GLANCENATIVE\nTodo al dia\nSin notificaciones';
+  if (card.kind === 'removed') return ['GLANCENATIVE', t('card.allClear'), t('card.none')].join('\n');
   const { title, body } = authorizedCopy(card);
-  const content = ['GLANCENATIVE', lines(card.source, 1)[0] || card.app, notice || 'Notificacion'];
-  if (card.level === 1) content.push('Nuevo aviso autorizado');
+  const content = ['GLANCENATIVE', lines(card.source, 1)[0] || card.app, notice || t('card.notification')];
+  if (card.level === 1) content.push(t('hud.newAllowed'));
   else {
     if (title) content.push(...lines(title, 1));
     if (body) content.push(...lines(body, settings.density === 'expanded' ? 3 : 1));
-    if (!title && !body) content.push('Notificacion sin texto disponible');
+    if (!title && !body) content.push(t('card.noTextAvailable'));
     const seconds = card.structured?.reportedSeconds;
     if (settings.density === 'expanded' && card.level >= 3 && seconds && /^\d{1,5}$/.test(seconds.value) &&
-        seconds.fields.every(f => card.fields[f]?.access === 'ACCESSIBLE')) content.push('Publicado: ' + seconds.value + ' s');
+        seconds.fields.every(f => card.fields[f]?.access === 'ACCESSIBLE')) content.push(t('card.published', { seconds: seconds.value }));
     else if (settings.density === 'expanded' && card.level === 4) {
       const info = accessible(card.fields.SUB_TEXT) || accessible(card.fields.SUMMARY) || accessible(card.fields.INFO);
       if (info) content.push(...lines(info, 1));
     }
   }
-  return [...content.slice(0, 7), `${count} ${count === 1 ? 'aviso activo' : 'avisos activos'}`].join('\n');
+  return [...content.slice(0, 7), tn('card.active', count)].join('\n');
 }
 
 /** The event-capturing text container scrolls on the G2 when the expanded text overflows. */
 export function wearableCard(card: ContentCard, count: number, settings: Presentation, notice?: string): string {
-  if (card.kind === 'removed') return 'GLANCENATIVE\nTodo al dia\nSin notificaciones';
+  if (card.kind === 'removed') return ['GLANCENATIVE', t('card.allClear'), t('card.none')].join('\n');
   const { title, body } = authorizedCopy(card, settings.density === 'expanded');
   const source = lines(card.source, 1)[0] || card.app;
-  const status = `${count} ${count === 1 ? 'aviso activo' : 'avisos activos'}`;
+  const status = tn('card.active', count);
   const content = ['GLANCENATIVE', source + (notice ? ' · ' + notice : ''), ''];
-  if (card.level === 1) content.push('Nuevo aviso autorizado');
+  if (card.level === 1) content.push(t('hud.newAllowed'));
   else {
     if (title) content.push(...lines(title, settings.density === 'expanded' ? 4 : 2));
     if (body) content.push(...lines(body, settings.density === 'expanded' ? 48 : 3));
-    if (!title && !body) content.push('Notificacion sin texto disponible');
+    if (!title && !body) content.push(t('card.noTextAvailable'));
   }
   return [...content, '', status].join('\n');
 }
@@ -96,10 +97,10 @@ export class GenericContentReceiver extends ContentReceiver {
   override content(): string {
     if (this.available && this.sequence !== this.lastSequence) { this.lastSequence = this.sequence; this.noticeUntil = this.now() + 3000; }
     if (this.diagnostic) return super.content();
-    if (!this.available) return 'GLANCENATIVE\nSin conexion\nVincula una sesion desde el movil\nDoble toque: salir';
+    if (!this.available) return ['GLANCENATIVE', t('card.offline'), t('card.pairFromPhone'), t('card.doubleTapExit')].join('\n');
     const card = [...(this.snapshot?.cards ?? [])].reverse().find(c => c.kind !== 'removed');
-    if (!card) { this.noticeUntil = 0; return 'GLANCENATIVE\nTodo al dia\nSin notificaciones\nConectado'; }
+    if (!card) { this.noticeUntil = 0; return ['GLANCENATIVE', t('card.allClear'), t('card.none'), t('card.connected')].join('\n'); }
     const render = this.habitual ? wearableCard : genericCard;
-    return render(card, this.cardCount, this.presentation, this.noticePending ? card.kind === 'created' ? 'Nuevo aviso' : 'Aviso actualizado' : undefined);
+    return render(card, this.cardCount, this.presentation, this.noticePending ? card.kind === 'created' ? t('card.new') : t('card.updated') : undefined);
   }
 }

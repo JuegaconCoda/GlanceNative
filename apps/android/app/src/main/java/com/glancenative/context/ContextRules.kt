@@ -14,17 +14,28 @@ import com.glancenative.context.ContextState.EXERCISE as ACTIVE_EXERCISE
 /** A user filter supplies context while the notification still supplies the maneuver or state. */
 internal object ContextRules {
     private fun pattern(value: String) = Regex(value, RegexOption.IGNORE_CASE)
+    // 19E.3: a distance is metric as before, or imperial (ft/mi/yd, long forms and plurals, decimals, US thousands and
+    // ¼ ½ ¾). It is kept exactly as written and never converted. The Spanish alternatives of every rule are unchanged.
+    private const val METRIC = "\\d{1,5}(?:[.,]\\d{1,2})?\\s*(?:km|m)"
+    private const val IMPERIAL = "(?:\\d{1,3}(?:,\\d{3})+|\\d{1,5}(?:[.,]\\d{1,2})?|\\d{0,2}[¼½¾])\\s*(?:miles?|mi|feet|foot|ft|yards?|yd)\\b"
+    private const val DIST = "(?:$METRIC|$IMPERIAL)"
     private val exercise = pattern("(?:ejercicio(?: actual)?|(?:current )?exercise)\\s*:\\s*(.{1,120})")
     private val series = pattern("(?:serie|set)\\s*[:#]?\\s*([1-9]\\d{0,2})(?:\\s*(?:/|de|of)\\s*([1-9]\\d{0,2}))?(?:\\s*[-–·]\\s*(\\d{1,4}(?:[.,]\\d{1,3})?)\\s*(kg|lbs?)\\s*[x×]\\s*(\\d{1,3}(?:\\s*[-–]\\s*\\d{1,3})?)\\s*reps?)?")
     private val reps = pattern("(?:repeticiones|repetitions|reps)\\s*:?\\s*([1-9]\\d{0,2}(?:\\s*[-–]\\s*[1-9]\\d{0,2})?)")
     private val weight = pattern("(?:peso|weight)\\s*:?\\s*(\\d{1,4}(?:[.,]\\d{1,3})?)\\s*(kg|lbs?)")
-    private val turn = pattern("(?:gira|gire|dobla|doble|mantente|mant[eé]ngase|sigue|siga|contin[uú]a|contin[uú]e|turn|keep)\\s+(?:(?:ligeramente|slightly)\\s+)?(?:(?:a|hacia)\\s+la\\s+)?(izquierda|derecha|left|right)(?:\\s+(?:en|in)\\s+(\\d{1,5}(?:[.,]\\d{1,2})?\\s*(?:km|m)))?(?:\\s+(?:hacia|onto|por|on|en|at)\\s+(.{1,100}))?[.!]?")
-    private val distancePrefix = pattern("(?:en|in)\\s+(\\d{1,5}(?:[.,]\\d{1,2})?\\s*(?:km|m))\\s*[,·:]?\\s+(.{1,150})")
-    private val straight = pattern("(sigue recto|contin[uú]a recto|go straight|continue straight)(?:\\s+(?:durante|for|en|in)\\s+(\\d{1,5}(?:[.,]\\d{1,2})?\\s*(?:km|m)))?[.!]?")
-    private val uTurn = pattern("(?:da la vuelta|haz un cambio de sentido|make a u-turn)(?:\\s+(?:en|in)\\s+(\\d{1,5}(?:[.,]\\d{1,2})?\\s*(?:km|m)))?[.!]?")
+    private val turn = pattern("(?:(?:gira|gire|dobla|doble|mantente|mant[eé]ngase|sigue|siga|contin[uú]a|contin[uú]e|turn|keep|bear)\\s+(?:(?:ligeramente|slightly|slight|sharp)\\s+)?|(?:slight|sharp)\\s+)(?:(?:a|hacia)\\s+la\\s+)?(izquierda|derecha|left|right)(?:\\s+(?:en|in)\\s+($DIST))?(?:\\s+(?:hacia|onto|por|on|en|at)\\s+(.{1,100}))?[.!]?")
+    private val distancePrefix = pattern("(?:en|in)\\s+($DIST)\\s*[,·:]?\\s+(.{1,150})")
+    private val straight = pattern("(sigue recto|contin[uú]a recto|go straight|continue straight)(?:\\s+(?:durante|for|en|in)\\s+($DIST))?[.!]?")
+    private val uTurn = pattern("(?:da la vuelta|haz un cambio de sentido|make a u-turn)(?:\\s+(?:en|in)\\s+($DIST))?[.!]?")
     private val walking = pattern("(?:(?:dir[ií]gete|dir[ií]jase|camina|camine|caminar|ve|vaya|sigue|siga|contin[uú]a|contin[uú]e|avanza|avance)\\s+(?:a|al|hacia)|(?:walk|head|proceed|continue)\\s+(?:to|towards?))\\s+(.{1,100})")
-    private val distance = pattern("(?:distancia|distance)\\s*:\\s*(\\d{1,5}(?:[.,]\\d{1,2})?\\s*(?:km|m))")
-    private val bareDistance = pattern("(\\d{1,5}(?:[.,]\\d{1,2})?\\s*(?:km|m))")
+    // 19E.3, English only: "Head north [on X]", "Continue onto/on X [for 2 mi]" are walk, like "Dirígete a"/"Continúa hacia".
+    private val walkingEn = pattern("(?:head\\s+(?:north|south|east|west|northeast|northwest|southeast|southwest)(?:\\s+(?:on|toward|towards)\\s+(.{1,100}?))?|continue\\s+(?:onto|on)\\s+(.{1,100}?))(?:\\s+for\\s+($DIST))?[.!]?")
+    // 19E.3, English only, new MANEUVER values (the 0.1.19 plugin shows them as the generic card): exit, roundabout, merge.
+    private val exitRamp = pattern("take\\s+(?:the\\s+)?exit(?:\\s+(\\d{1,3}[a-z]?))?(?:\\s+on\\s+the\\s+(left|right))?(?:\\s+(?:toward|towards|to|onto)\\s+(.{1,100}?))?[.!]?")
+    private val roundabout = pattern("(?:(?:at|in)\\s+the\\s+(?:roundabout|traffic\\s+circle|rotary)\\s*,?\\s+take\\s+the\\s+(?:[1-9](?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth)\\s+exit(?:\\s+(?:onto|toward|towards|to)\\s+(.{1,100}?))?|enter\\s+the\\s+(?:roundabout|traffic\\s+circle|rotary))[.!]?")
+    private val merge = pattern("merge(?:\\s+(left|right))?(?:\\s+(?:onto|on|into)\\s+(.{1,100}?))?[.!]?")
+    private val distance = pattern("(?:distancia|distance)\\s*:\\s*($DIST)")
+    private val bareDistance = pattern("($DIST)")
     private val destination = pattern("(?:destino|destination)\\s*:\\s*(.{1,100})")
     private val line = pattern("(?:l[ií]nea|line|ruta|route)\\s*[:#]?\\s*([a-z0-9][a-z0-9-]{0,15})")
     private val stop = pattern("(?:parada|stop|estaci[oó]n|station)\\s*:\\s*(.{1,100})")
@@ -56,6 +67,7 @@ internal object ContextRules {
         "timer finished" to TIMER_ENDED, "timer expired" to TIMER_ENDED, "timer ended" to TIMER_ENDED,
         "has llegado a tu destino" to ARRIVED, "has llegado al destino" to ARRIVED,
         "you have arrived at your destination" to ARRIVED, "you've arrived at your destination" to ARRIVED,
+        "you have arrived" to ARRIVED, "you've arrived" to ARRIVED,
     )
     private val workoutStates = setOf(ACTIVE_EXERCISE, REST_ACTIVE, REST_ENDED, REST_CANCELLED, WORKOUT_ENDED)
     private val timerStates = setOf(TIMER_PAUSED, TIMER_ENDED)
@@ -303,6 +315,27 @@ internal object ContextRules {
                 fields.add(DISTANCE, leadingDistance, origin)
                 if (preciseInstruction == null) preciseInstruction = candidate
             }
+            exitRamp.matchEntire(maneuver)?.let {
+                fields.add(MANEUVER, "exit", origin); fields.add(DIRECTION, it.groupValues[2].lowercase(), origin)
+                fields.add(NEXT_POINT, it.groupValues[3], origin); fields.add(DISTANCE, leadingDistance, origin)
+                if (preciseInstruction == null) preciseInstruction = candidate
+            }
+            roundabout.matchEntire(maneuver)?.let {
+                fields.add(MANEUVER, "roundabout", origin); fields.add(NEXT_POINT, it.groupValues[1], origin)
+                fields.add(DISTANCE, leadingDistance, origin)
+                if (preciseInstruction == null) preciseInstruction = candidate
+            }
+            merge.matchEntire(maneuver)?.let {
+                fields.add(MANEUVER, "merge", origin); fields.add(DIRECTION, it.groupValues[1].lowercase(), origin)
+                fields.add(NEXT_POINT, it.groupValues[2], origin); fields.add(DISTANCE, leadingDistance, origin)
+                if (preciseInstruction == null) preciseInstruction = candidate
+            }
+            walkingEn.matchEntire(maneuver)?.let {
+                if (forwardInstruction == null) forwardInstruction = candidate
+                walkingInstructions.add(NEXT_POINT, it.groupValues[1].ifEmpty { it.groupValues[2] }.trimEnd('.', '!'), origin)
+                walkingInstructions.add(DISTANCE, it.groupValues[3], origin)
+                walkingInstructions.add(DISTANCE, leadingDistance, origin)
+            }
             walking.matchEntire(maneuver)?.let {
                 if (forwardInstruction == null) forwardInstruction = candidate
                 walkingInstructions.add(NEXT_POINT, it.groupValues[1].trimEnd('.', '!'), origin)
@@ -372,7 +405,15 @@ internal object ContextRules {
     private fun conflict(origins: Set<ContextOrigin>) = ContextFinding.generic(CONFLICT, LOW, origins)
     private val EXERCISE_FIELD = ContextField.EXERCISE
 
-    private fun distanceKey(value: String) = value.replace(" ", "").replace(',', '.').lowercase()
+    // Metric keys are exactly the 0.9.4 ones. Imperial keys also drop US thousands separators and merge unit spellings,
+    // so "0.5 mi" and "0.5 miles" (title and text of one notification) are the same distance, not a conflict.
+    private val imperialUnit = Regex("(?:miles?|mi|feet|foot|ft|yards?|yd)$")
+    private fun distanceKey(value: String): String {
+        val key = value.replace(" ", "").lowercase()
+        if (!imperialUnit.containsMatchIn(key)) return key.replace(',', '.')
+        return key.replace(Regex("(?<=\\d),(?=\\d{3}(?!\\d))"), "").replace(',', '.')
+            .replace(Regex("miles?$"), "mi").replace(Regex("(?:feet|foot)$"), "ft").replace(Regex("yards?$"), "yd")
+    }
 
     private class Fields {
         private val values = linkedMapOf<ContextField, ContextDatum>()

@@ -15,13 +15,15 @@ import androidx.annotation.StringRes
  * classification for notices that match no contextual filter (it was called "General" up to 0.2.1; the stored name is
  * unchanged, so its templates and selection carry over).
  */
-internal enum class HudCategory(@StringRes val title: Int, val icon: String, @StringRes val sample: Int) {
+// 19E.3 (case K): [sample] and [caption] are what the plugin draws for that sample (body lines and the caption beside the
+// icon), in the app language; apps/even-hub/test/hud-preview-parity.test.ts checks them against the plugin's own views.
+internal enum class HudCategory(@StringRes val title: Int, val icon: String, @StringRes val sample: Int, @StringRes val caption: Int = title) {
     GENERAL(R.string.hud_cat_general, "notice", R.string.hud_sample_notice),
     GENERIC(R.string.hud_cat_generic, "notice", R.string.hud_sample_notice),
     WORKOUT(R.string.hud_cat_workout, "weight", R.string.hud_sample_workout),
     REST(R.string.hud_cat_rest, "rest", R.string.hud_sample_rest),
-    NAVIGATION(R.string.hud_cat_navigation, "right", R.string.hud_sample_navigation),
-    TRANSIT(R.string.hud_cat_transit, "bus", R.string.hud_sample_transit),
+    NAVIGATION(R.string.hud_cat_navigation, "right", R.string.hud_sample_navigation, R.string.hud_sample_caption_navigation),
+    TRANSIT(R.string.hud_cat_transit, "bus", R.string.hud_sample_transit, R.string.hud_sample_caption_transit),
     TIMER(R.string.hud_cat_timer, "timer", R.string.hud_sample_timer),
     MESSAGE(R.string.hud_cat_message, "message", R.string.hud_sample_message),
     CALL(R.string.hud_cat_call, "call", R.string.hud_sample_call),

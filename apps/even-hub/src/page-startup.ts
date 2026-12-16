@@ -1,3 +1,5 @@
+import { t } from './i18n';
+
 /** Startup diagnostics contain only fixed phases/codes, never host errors or payloads. */
 export type StartupPhase = 'bridge' | 'page';
 export type StartupFailure =
@@ -51,14 +53,14 @@ export async function initializePage<B>(options: StartupOptions<B>): Promise<Sta
 
 export function startupFailureMessage(failure: StartupFailure): string {
   switch (failure.kind) {
-    case 'bridge-error': return 'SDK B-ERROR: falló la inicialización del puente. Sin consultas HTTP.';
-    case 'bridge-timeout': return 'SDK B-TIMEOUT: puente sin respuesta tras 8 s. Sin consultas HTTP.';
-    case 'page-error': return 'SDK P-ERROR: falló la llamada para crear la pantalla G2. Sin consultas HTTP.';
-    case 'page-timeout': return 'SDK P-TIMEOUT: creación de pantalla sin confirmar tras 8 s. Sin consultas HTTP.';
-    case 'cancelled': return 'SDK CANCEL: página cerrada o sesión caducada. Sin consultas HTTP.';
+    case 'bridge-error': return t('startup.bridgeError');
+    case 'bridge-timeout': return t('startup.bridgeTimeout');
+    case 'page-error': return t('startup.pageError');
+    case 'page-timeout': return t('startup.pageTimeout');
+    case 'cancelled': return t('startup.cancelled');
     case 'page-rejected': {
-      const label = failure.code === 1 ? 'invalid' : failure.code === 2 ? 'oversize' : failure.code === 3 ? 'outOfMemory' : 'desconocido';
-      return `SDK P-${failure.code === 'unknown' ? 'UNKNOWN' : failure.code}: creación rechazada (${label}). Sin consultas HTTP.`;
+      const label = failure.code === 1 ? 'invalid' : failure.code === 2 ? 'oversize' : failure.code === 3 ? 'outOfMemory' : t('startup.unknown');
+      return t('startup.rejected', { code: failure.code === 'unknown' ? 'UNKNOWN' : failure.code, label });
     }
   }
 }

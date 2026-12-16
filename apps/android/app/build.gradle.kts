@@ -13,8 +13,8 @@ android {
         applicationId = "com.glancenative"
         minSdk = 26
         targetSdk = 37
-        versionCode = 63
-        versionName = "0.9.4"
+        versionCode = 64
+        versionName = "0.9.5"
     }
     buildFeatures { compose = true; buildConfig = true }
     // Per-app language (Android 13+ system settings), generated from res/values-*; res/values is English, see res/resources.properties.

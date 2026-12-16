@@ -7,8 +7,10 @@
  * `getDeviceInfo().locale`, then `navigator.language`, then Spanish) and the clock keeps the 0.9.x behaviour: the
  * format of Even App's WebView (§D.5).
  *
- * In 19E.1 only the clock uses the language; the text tables are intentionally empty until 19E.3.
+ * Since 19E.3 the language also chooses the text tables of strings.ts (page and glasses).
  */
+import { es, en, type StringKey } from './strings';
+
 export type Locale = 'es' | 'en';
 export type ClockFormat = '12' | '24';
 export interface PresentationEnvironment { locale: Locale; clock: ClockFormat }
@@ -54,8 +56,8 @@ export function formatClock(date: Date, environment?: Partial<PresentationEnviro
   return english ? `${hour12}:${minutes} ${morning ? 'AM' : 'PM'}` : `${hour12}:${minutes} ${morning ? 'a. m.' : 'p. m.'}`;
 }
 
-/** Text tables for 19E.3. Keys are added there; a missing English entry falls back to Spanish, then to the key. */
-const tables: Record<Locale, Readonly<Record<string, string>>> = { es: {}, en: {} };
+/** 19E.3: the text tables (strings.ts). Both have the same keys; `es` is the 0.1.19 text, character for character. */
+const tables: Record<Locale, Readonly<Record<StringKey, string>>> = { es, en };
 
 let current: { locale: Locale; clock?: ClockFormat } = { locale: 'es' };
 
@@ -69,6 +71,18 @@ export function setEnvironment(next: { locale: Locale; clock?: ClockFormat }): b
   return changed;
 }
 
-export function t(key: string): string {
-  return tables[current.locale][key] ?? tables.es[key] ?? key;
+export type TextParams = Readonly<Record<string, string | number>>;
+const fill = (text: string, params?: TextParams) =>
+  params ? text.replace(/\{(\w+)\}/g, (whole, name: string) => Object.hasOwn(params, name) ? String(params[name]) : whole) : text;
+
+/** Text of [key] in the current language; `{name}` is replaced by params.name. */
+export function t(key: StringKey, params?: TextParams): string {
+  return fill(tables[current.locale][key] ?? tables.es[key], params);
 }
+
+/** Plural pair `<base>_one` / `<base>_other`, chosen with the language's rule; `{count}` is the number. */
+export function tn(base: PluralBase, count: number, params?: TextParams): string {
+  const form = new Intl.PluralRules(current.locale).select(count) === 'one' ? 'one' : 'other';
+  return t(`${base}_${form}` as StringKey, { count, ...params });
+}
+type PluralBase = StringKey extends infer K ? K extends `${infer B}_one` ? B : never : never;

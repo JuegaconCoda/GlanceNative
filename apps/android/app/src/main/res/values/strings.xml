@@ -32,8 +32,8 @@
     <string name="language_spanish" translatable="false">Español</string>
     <string name="language_english" translatable="false">English</string>
     <string name="language_glasses">The clock on your G2 follows this language and Android\'s 12/24-hour setting.</string>
-    <!-- 19E.2: the app is translated; the plugin (its phone page and the glasses) follows in 19E.3. Shown only in English. -->
-    <string name="language_partial">The glasses plugin is still in Spanish. It will be translated in an upcoming version.</string>
+    <!-- 19E.3: the plugin follows the app language from 0.1.20; an older plugin still shows Spanish. Shown only in English. -->
+    <string name="language_partial">The glasses follow this language from plugin version 0.1.20. If they still show Spanish, update the plugin in Even Hub.</string>
     <string name="language_other_fallback">If your phone uses another language, GlanceNative uses English.</string>
 
     <!-- Settings -> About (pilot screen, 19E.1) -->
@@ -618,13 +618,15 @@
     <string name="hud_sample_notice">Test notification\nIt stays up to date</string>
     <string name="hud_cat_generic">Notifications</string>
     <string name="hud_cat_workout">Workout</string>
-    <string name="hud_sample_workout">Bench press\nSet 2/4 · 12 reps</string>
+    <string name="hud_sample_workout">Bench press\nSet 2/4\n12 reps</string>
     <string name="hud_cat_rest">Rest</string>
-    <string name="hud_sample_rest">0:45 left\nNext set ready</string>
+    <string name="hud_sample_rest">0:45 left</string>
     <string name="hud_cat_navigation">Navigation</string>
     <string name="hud_sample_navigation">150 m\nTurn right</string>
+    <string name="hud_sample_caption_navigation">Turn right</string>
     <string name="hud_cat_transit">Transit</string>
-    <string name="hud_sample_transit">Bus B12\nGet off at the next stop</string>
+    <string name="hud_sample_transit">Line B12\nGet off at the next stop</string>
+    <string name="hud_sample_caption_transit">Bus</string>
     <string name="hud_cat_timer">Timer</string>
     <string name="hud_sample_timer">0:45 left</string>
     <string name="hud_cat_message">Messages</string>
@@ -659,9 +661,11 @@
     <string name="hud_preview_label">G2 preview with sample data. Selected element: %1$s.</string>
     <string name="hud_sample_pinned">Pinned · Example</string>
     <string name="hud_sample">Example</string>
+    <string name="hud_sample_clock_24">12:45</string>
+    <string name="hud_sample_clock_12">12:45 PM</string>
     <string name="hud_caption">Caption</string>
     <!-- G2 page indicator (page 1 of 2), not a fraction. -->
-    <string name="hud_sample_footer" tools:ignore="TypographyFractions">1/2 · Tap</string>
+    <string name="hud_sample_footer" tools:ignore="TypographyFractions">1/2 Tap</string>
     <string name="hud_select_element">Select %1$s</string>
     <string name="hud_position">%1$s · X %2$s · Y %3$s</string>
     <string name="hud_move_left">Move %1$s left</string>

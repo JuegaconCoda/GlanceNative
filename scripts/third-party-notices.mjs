@@ -48,4 +48,4 @@ export async function thirdPartyNotices() {
 
 export const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 export const noticesSection = (notices) =>
-  `<details id="third-party-notices"><summary>Licencias de terceros</summary><pre style="white-space: pre-wrap">${escapeHtml(notices)}</pre></details>\n</main>`;
+  `<details id="third-party-notices"><summary data-i18n="page.licenses">Licencias de terceros</summary><pre style="white-space: pre-wrap">${escapeHtml(notices)}</pre></details>\n</main>`;

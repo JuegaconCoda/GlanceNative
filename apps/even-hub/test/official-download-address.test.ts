@@ -19,7 +19,7 @@ test('the Official page shows exactly the releases/latest address, as text, in t
   // The state text sits inside the pairing block ("Vincular este móvil"); the help text inside "Cómo conectar".
   const pairing = official.match(/<details id="daily-pairing"[\s\S]*?<\/details>/)![0];
   assert.ok(pairing.includes(OFFICIAL_DOWNLOAD_STATE) && !pairing.includes(OFFICIAL_DOWNLOAD_HELP));
-  const help = official.match(/<details>\s*<summary>Cómo conectar<\/summary>[\s\S]*?<\/details>/)![0];
+  const help = official.match(/<details>\s*<summary data-i18n="page.howTo">Cómo conectar<\/summary>[\s\S]*?<\/details>/)![0];
   assert.ok(help.includes(OFFICIAL_DOWNLOAD_HELP));
 });
 
@@ -36,7 +36,7 @@ test('no navigable element is added: no anchor, href, target, window.open or loc
 test('app.json: the network whitelist and permissions are unchanged and no domain was added', () => {
   const manifest = JSON.parse(readFileSync(new URL('../app.official.json', import.meta.url), 'utf8'));
   assert.deepEqual(manifest.permissions, [{ name: 'network', desc: 'Vínculo revocable con GlanceNative para Android en el mismo teléfono.', whitelist: ['http://127.0.0.1:4179'] }]);
-  assert.equal(manifest.version, '0.1.19');
+  assert.equal(manifest.version, '0.1.20');
   assert.equal(manifest.package_id, 'com.evenintelligence.official.hub');
 });
 

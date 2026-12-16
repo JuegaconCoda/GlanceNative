@@ -25,7 +25,7 @@ export async function finalizeDaily(directory = resolve(app, 'dist-official'), o
   let html = (await readFile(resolve(target, 'daily.html'), 'utf8')).replace(/\r+\n/g, '\n');
   assert.ok(html.includes('EI-F10-DAILY-01') && !html.includes('ei-package-version'));
   html = html.replace('<head>', `<head><meta name="ei-package-version" content="${manifest.version}">`)
-    .replace('<summary>Diagnóstico</summary>', `<summary>Diagnóstico</summary><p id="package-build" class="details-body">${buildLabel} ${manifest.version} · conexión habitual</p>`);
+    .replace('<summary data-i18n="page.diagnostics">Diagnóstico</summary>', `<summary data-i18n="page.diagnostics">Diagnóstico</summary><p id="package-build" class="details-body">${buildLabel} ${manifest.version} · conexión habitual</p>`);
   const notices = await thirdPartyNotices();
   assert.equal(html.split('</main>').length, 2); html = html.replace('</main>', () => noticesSection(notices));
   await writeFile(resolve(target, NOTICES_FILE), notices);
@@ -58,7 +58,7 @@ export async function inspectDaily(directory = resolve(app, 'dist-official'), of
     const forbidden = js.match(/com\.evenintelligence\.(?!official\.hub\b)[a-z]|PRUEBA SINTETICA|Prueba habitual actualizada|daily-bubble-expired|context-sample-error/);
     assert.ok(!forbidden, `Unexpected code in official bundle: ${forbidden?.[0]}`);
   }
-  assert.match(html, /<option value="auto">Automática<\/option>/);
+  assert.match(html, /<input type="radio" name="daily-density" value="auto"><span data-i18n="page.automatic">Automática<\/span>/);
   for (const ref of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.match(ref[1], /^\.\/assets\/[A-Za-z0-9_-]+\.(js|css)$/); assert.ok(files.has(ref[1].slice(2))); }
   return [...files].map(([path, value]) => ({ path, bytes: value.bytes.length, sha256: createHash('sha256').update(value.bytes).digest('hex'), modified: value.modified }));
 }

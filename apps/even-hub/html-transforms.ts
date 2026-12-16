@@ -31,8 +31,10 @@ export function isDailyDocument(context?: { filename?: string; path?: string }):
 }
 
 export const AUTO_MARKER = '<!-- automatic-detail -->';
-const AUTO_OPTION = '<option value="auto">Automática</option>';
+// 19E.3 (P2): the detail is chosen with in-page radio buttons, not a <select> (see daily.ts, densityChoices).
+const AUTO_OPTION = '<label class="choice"><input type="radio" name="daily-density" value="auto"><span data-i18n="page.automatic">Automática</span></label>';
 const PAIRING_TEXT = 'En GlanceNative para Android, crea el vínculo';
+const PAIRING_KEY = 'data-i18n="page.pairingIntro"';
 const PAIRING_PARAGRAPH = 'En GlanceNative para Android, crea el vínculo y usa «Copiar código de vínculo». Pégalo aquí una sola vez.';
 const CODE_INPUT = 'id="daily-code" type="password"';
 
@@ -45,10 +47,10 @@ const CODE_INPUT = 'id="daily-code" type="password"';
 export const OFFICIAL_DOWNLOAD_URL = 'https://github.com/JuegaconCoda/GlanceNative/releases/latest';
 export const DOWNLOAD_STATE_MARKER = '<!-- official-download-state -->';
 export const DOWNLOAD_HELP_MARKER = '<!-- official-download-help -->';
-export const OFFICIAL_DOWNLOAD_STATE = `<p id="daily-download" class="download">¿No tienes la app GlanceNative para Android? Descárgala en: <span class="download-url">${OFFICIAL_DOWNLOAD_URL}</span></p>`;
-export const OFFICIAL_DOWNLOAD_HELP = `<p class="download-help">App GlanceNative para Android: <span class="download-url">${OFFICIAL_DOWNLOAD_URL}</span></p>`;
+export const OFFICIAL_DOWNLOAD_STATE = `<p id="daily-download" class="download" data-i18n="page.downloadState">¿No tienes la app GlanceNative para Android? Descárgala en: <span class="download-url">${OFFICIAL_DOWNLOAD_URL}</span></p>`;
+export const OFFICIAL_DOWNLOAD_HELP = `<p class="download-help" data-i18n="page.downloadHelp">App GlanceNative para Android: <span class="download-url">${OFFICIAL_DOWNLOAD_URL}</span></p>`;
 
-const densitySelect = (html: string) => html.match(/<select id="daily-density">[\s\S]*?<\/select>/)?.[0] ?? '';
+const densitySelect = (html: string) => html.match(/<fieldset class="density" id="daily-density">[\s\S]*?<\/fieldset>/)?.[0] ?? '';
 const pairingBlock = (html: string) => html.match(/<details id="daily-pairing"[\s\S]*?<\/details>/)?.[0] ?? '';
 
 function applyAutomaticDetail(html: string): string {
@@ -66,6 +68,8 @@ export function transformOfficialDaily(html: string, context?: { filename?: stri
   if (!isDailyDocument(context)) return html;
   let output = applyAutomaticDetail(html);
   output = replaceExactlyOnce(output, PAIRING_TEXT, 'En la app oficial GlanceNative para Android, crea su propio vínculo', 'Official pairing wording');
+  // 19E.3: the Official paragraph has its own text key (strings.ts, page.pairingIntroOfficial).
+  output = replaceExactlyOnce(output, PAIRING_KEY, 'data-i18n="page.pairingIntroOfficial"', 'Official pairing text key');
   output = replaceExactlyOnce(output, DOWNLOAD_STATE_MARKER, OFFICIAL_DOWNLOAD_STATE, 'Official download address (state)');
   output = replaceExactlyOnce(output, DOWNLOAD_HELP_MARKER, OFFICIAL_DOWNLOAD_HELP, 'Official download address (help)');
   checkAutomaticDetail(output);

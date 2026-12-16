@@ -30,6 +30,8 @@ internal class ContextSample private constructor(val input: ContextRuleInput, va
         private val unsafe = Regex("[\\p{Cc}\\p{Cf}]")
         private val durationLine = Regex("^(descanso|rest(?: timer)?|temporizador|timer|duraci[oó]n|duration)(?:\\s*:\\s*|\\s+)(\\d.{0,49})$", RegexOption.IGNORE_CASE)
         private val remainingLine = Regex("^(?:restan|tiempo restante|time remaining)(?:\\s*:\\s*|\\s+)(\\d.{0,49})$", RegexOption.IGNORE_CASE)
+        // 19E.3, English only: the time first ("2:30 left", "0:42 remaining"). Spanish puts it last and is unchanged.
+        private val remainingTail = Regex("^(\\d.{0,40}?)\\s+(?:remaining|left)$", RegexOption.IGNORE_CASE)
         private val categories = setOf("msg", "email", "call", "missed_call", "voicemail", "transport", "navigation",
             "workout", "stopwatch", "event", "reminder", "progress", "location_sharing")
 
@@ -58,7 +60,8 @@ internal class ContextSample private constructor(val input: ContextRuleInput, va
                 val text = raw.replace(unsafe, " ").trim()
                 if (text.isEmpty()) return
                 if (timerHint) {
-                    val seconds = remainingLine.matchEntire(text)?.groupValues?.get(1)?.let(ContentTimeParser::seconds)
+                    val seconds = (remainingLine.matchEntire(text) ?: remainingTail.matchEntire(text))?.groupValues?.get(1)
+                        ?.let(ContentTimeParser::seconds)
                     if (seconds != null) {
                         clocks.add(ContextClockSample(ContextClock.TIMER, seconds, origin))
                         return
