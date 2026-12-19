@@ -8,7 +8,7 @@ package com.glancenative.durable
  * A clock that moves backwards counts as expired. Refreshing an existing key keeps its insertion position.
  *
  * Deliberately not thread-safe and holds no monitor: its only caller runs under the `DurableRuntime` monitor (M2),
- * so extracting it adds no lock and no acquisition-order edge (see docs/concurrency-contracts.md).
+ * so extracting it adds no lock and no acquisition-order edge (PolicySynchronizationContractTest covers that order).
  */
 internal class AppLabelCache<K>(private val now: () -> Long, private val capacity: Int = 32) {
     private data class Entry(val name: String?, val at: Long)

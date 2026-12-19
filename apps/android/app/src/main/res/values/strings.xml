@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- 19E.1: the unqualified folder is the English fallback (D18 Q2); Spanish is in values-es. Conventions: docs/i18n-guide.md. -->
+    <!-- 19E.1: the unqualified folder is the English fallback (D18 Q2); Spanish is in values-es; both files have the same keys (AppLanguageResourcesTest). -->
     <string name="app_name" translatable="false">GlanceNative</string>
     <string name="listener_name">GlanceNative · notifications</string>
 

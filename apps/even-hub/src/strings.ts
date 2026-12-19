@@ -1,8 +1,8 @@
 /**
  * Phase 19E.3: every fixed text of the Official plugin (phone page and glasses), in Spanish and English.
  *
- * Rules (docs/i18n-guide.md, "Plugin"): `es` is exactly the text of plugin 0.1.19, character for character (the HUD
- * texts keep their missing accents on purpose: "movil", "conexion"); `en` follows docs/glossary-en.md. Both tables have
+ * Rules: `es` is exactly the text of plugin 0.1.19, character for character (the HUD texts keep their missing accents
+ * on purpose: "movil", "conexion"); `en` uses the same English terms as the Android app. Both tables have
  * the same keys (the type of `en` enforces it) and no empty value (tested). `{name}` is a parameter; keys ending in
  * `_one` / `_other` are a plural pair chosen by `tn()`. Notification content, app names, street names and exercise
  * names never pass through these tables. Diagnostics that exist only in development builds stay in Spanish
@@ -208,7 +208,6 @@ export const es = {
   'trace.update': 'actualización',
   'trace.unchanged': 'sin cambio',
   'trace.previous': 'estado visible anterior',
-  'trace.timing': 'Plugin · cola de dibujo {queue} ms · operación SDK {sdk} ms',
   'trace.noContext': 'sin contexto',
   'trace.yes': 'sí',
   'trace.no': 'no',
@@ -217,7 +216,6 @@ export const es = {
   'trace.signature': 'Firma validada · formato {protocol} · estado v{sequence} · omitidos {omitted} · interrupción {gap}',
   'trace.newChannel': ' · canal nuevo',
   'trace.pages': 'Páginas {pages} · burbuja {bubble}',
-  'trace.transit': 'Plugin · consulta y verificación {ms} ms',
   'trace.screen': 'Pantalla {notice} · {template} · {mode}',
   'trace.noNotice': 'sin aviso',
   'trace.genericTemplate': 'genérica',
@@ -427,7 +425,6 @@ export const en: Record<StringKey, string> = {
   'trace.update': 'update',
   'trace.unchanged': 'no change',
   'trace.previous': 'previous visible state',
-  'trace.timing': 'Plugin · drawing queue {queue} ms · SDK operation {sdk} ms',
   'trace.noContext': 'no context',
   'trace.yes': 'yes',
   'trace.no': 'no',
@@ -436,7 +433,6 @@ export const en: Record<StringKey, string> = {
   'trace.signature': 'Signature valid · format {protocol} · state v{sequence} · omitted {omitted} · interruption {gap}',
   'trace.newChannel': ' · new channel',
   'trace.pages': 'Pages {pages} · bubble {bubble}',
-  'trace.transit': 'Plugin · check and verification {ms} ms',
   'trace.screen': 'Display {notice} · {template} · {mode}',
   'trace.noNotice': 'no notification',
   'trace.genericTemplate': 'generic',

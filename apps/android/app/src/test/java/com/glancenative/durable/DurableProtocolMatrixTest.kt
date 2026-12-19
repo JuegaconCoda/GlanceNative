@@ -12,7 +12,8 @@ import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 
 /**
- * Characterizes the protocol 1-13 window (13 = 12 + presentation.locale/clock, 19E.1) as the Android side implements it today (see docs/protocol-compatibility.md).
+ * Characterizes the protocol 1-13 window (13 = 12 + presentation.locale/clock, 19E.1) as the Android side implements it today
+ * (the plugin side is apps/even-hub/test/protocol-compatibility.test.ts).
  * It does not retire or add versions. All data is synthetic.
  */
 class DurableProtocolMatrixTest {

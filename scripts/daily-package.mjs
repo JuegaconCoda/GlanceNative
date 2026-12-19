@@ -8,7 +8,7 @@ import { NOTICES_FILE, escapeHtml, noticesSection, thirdPartyNotices } from './t
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const app = resolve(root, 'apps/even-hub');
-export async function dailyManifest(official = false) {
+export async function dailyManifest() {
   const manifest = JSON.parse(await readFile(resolve(app, 'app.official.json'), 'utf8'));
   assert.equal(manifest.package_id, 'com.evenintelligence.official.hub');
   assert.equal(manifest.entrypoint, 'index.html');
@@ -16,10 +16,10 @@ export async function dailyManifest(official = false) {
   assert.equal(manifest.permissions.length, 1); assert.equal(manifest.permissions[0].name, 'network');
   assert.deepEqual(manifest.permissions[0].whitelist, ['http://127.0.0.1:4179']); return manifest;
 }
-export async function finalizeDaily(directory = resolve(app, 'dist-official'), official = true) {
+export async function finalizeDaily(directory = resolve(app, 'dist-official')) {
   const base = await realpath(root), target = await realpath(directory);
   assert.ok(target.toLowerCase().startsWith((base + sep).toLowerCase()));
-  const manifest = await dailyManifest(official);
+  const manifest = await dailyManifest();
   const buildLabel = 'Build oficial local';
   const buildKey = 'page.buildOfficial';
   // LF always: the package must not depend on the line endings of the checkout (19D.0.1).
@@ -32,7 +32,7 @@ export async function finalizeDaily(directory = resolve(app, 'dist-official'), o
   await writeFile(resolve(target, NOTICES_FILE), notices);
   await writeFile(resolve(target, 'daily.html'), html); await writeFile(resolve(target, 'index.html'), html);
 }
-export async function inspectDaily(directory = resolve(app, 'dist-official'), official = true) {
+export async function inspectDaily(directory = resolve(app, 'dist-official')) {
   const files = new Map();
   async function walk(folder, prefix = '') {
     for (const entry of await readdir(folder, { withFileTypes: true })) {
@@ -47,25 +47,23 @@ export async function inspectDaily(directory = resolve(app, 'dist-official'), of
   }
   await walk(directory); assert.ok(files.size <= 8);
   const main = files.get('index.html')?.bytes, named = files.get('daily.html')?.bytes; assert.ok(main && named && main.equals(named));
-  const html = main.toString('utf8'), manifest = await dailyManifest(official), notices = await thirdPartyNotices();
+  const html = main.toString('utf8'), manifest = await dailyManifest(), notices = await thirdPartyNotices();
   assert.equal(files.get(NOTICES_FILE)?.bytes.toString('utf8'), notices, 'Third-party notices missing or altered');
   assert.ok(html.includes(escapeHtml(notices)), 'Third-party notices missing from the page');
   assert.ok(html.includes(`content="${manifest.version}"`) && html.includes(`Build oficial local</span> ${manifest.version}`));
   assert.ok(html.includes('EI-F10-DAILY-01') && !html.includes('pairing-only'));
-  if (official) {
-    assert.doesNotMatch(html, /Probar giro sintético/);
-    const js = [...files].filter(([name]) => name.endsWith('.js')).map(([, value]) => value.bytes.toString('utf8')).join('\n');
-    assert.match(js, /com\.evenintelligence\.official\.hub\.durable-density\.v1/);
-    const forbidden = js.match(/com\.evenintelligence\.(?!official\.hub\b)[a-z]|PRUEBA SINTETICA|Prueba habitual actualizada|daily-bubble-expired|context-sample-error/);
-    assert.ok(!forbidden, `Unexpected code in official bundle: ${forbidden?.[0]}`);
-  }
+  assert.doesNotMatch(html, /Probar giro sintético|daily-test-turn/);
+  const js = [...files].filter(([name]) => name.endsWith('.js')).map(([, value]) => value.bytes.toString('utf8')).join('\n');
+  assert.match(js, /com\.evenintelligence\.official\.hub\.durable-density\.v1/);
+  const forbidden = js.match(/com\.evenintelligence\.(?!official\.hub\b)[a-z]|PRUEBA SINTETICA|Prueba habitual actualizada|daily-bubble-expired|context-sample-error|__EI_OFFICIAL_HUB__|SIMULADOR \/ DATOS INYECTADOS/);
+  assert.ok(!forbidden, `Unexpected code in the plugin bundle: ${forbidden?.[0]}`);
   assert.match(html, /<input type="radio" name="daily-density" value="auto"><span data-i18n="page.automatic">Automática<\/span>/);
   for (const ref of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.match(ref[1], /^\.\/assets\/[A-Za-z0-9_-]+\.(js|css)$/); assert.ok(files.has(ref[1].slice(2))); }
   return [...files].map(([path, value]) => ({ path, bytes: value.bytes.length, sha256: createHash('sha256').update(value.bytes).digest('hex'), modified: value.modified }));
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (!process.argv.includes('--official') || !process.argv.includes('--finalize')) throw new Error('Use --official --finalize: this tree only contains the Official plugin.');
+  if (!process.argv.includes('--finalize')) throw new Error('Use --finalize (called by npm run build:official).');
   const directory = resolve(app, 'dist-official');
-  await finalizeDaily(directory, true);
-  await inspectDaily(directory, true);
+  await finalizeDaily(directory);
+  await inspectDaily(directory);
 }

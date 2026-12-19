@@ -20,7 +20,8 @@ import java.util.concurrent.locks.LockSupport
 import kotlin.concurrent.thread
 
 /**
- * Characterization tests for the policy synchronization contract documented in docs/concurrency-contracts.md.
+ * Characterization tests for the policy synchronization contract: a policy change reaches the runtime exactly once,
+ * in order, and never takes a lock in the opposite order to the `DurableRuntime` monitor.
  *
  * They exercise the real production singletons (`AppPolicies`, `DurableRuntime`, `AppHooks`) without Android
  * services: before `DurableRuntime.initialize` has run, `configurationChanged` applies the change directly, which

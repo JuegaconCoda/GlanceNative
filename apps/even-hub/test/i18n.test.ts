@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { currentEnvironment, detectLocale, formatClock, matchLocale, parseStoredEnvironment, serializeEnvironment, setEnvironment, t } from '../src/i18n';
 import { localClock } from '../src/daily-hud';
 
-/** 19E.1: language and clock of the plugin (docs/i18n-plan.md §D.4–D.5). Synthetic dates only. */
+/** 19E.1: language and clock of the plugin (detection order and clock format of i18n.ts). Synthetic dates only. */
 const at = (hours: number, minutes: number) => new Date(2026, 11, 15, hours, minutes);
 
 test('the clock follows the app language and the 12/24 h setting, with plain ASCII spaces', () => {

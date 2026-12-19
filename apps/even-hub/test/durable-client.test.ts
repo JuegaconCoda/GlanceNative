@@ -5,10 +5,10 @@ import { DurablePair, durableMessage } from '../src/durable-pair';
 import { DurableClient, DurableFailure, DurableRetryBudget, DurableAnchor, MAX_AUTOMATIC_RETRIES, parseDailyEnvelope } from '../src/durable-client';
 import { parseContentSnapshot, HABITUAL_LIMITS } from '../src/content-sync-model';
 import { GenericContentReceiver } from '../src/generic-card';
-import { authVector, contentFixture } from './support/fixtures';
+import { officialAuthVector, contentFixture } from './support/fixtures';
 
-const v = authVector();
-const pairing = () => DurablePair.parse(`EI1.${v.id}.${v.request}.${v.response}`);
+const v = officialAuthVector();
+const pairing = () => DurablePair.parse(v.code);
 const mac = (key: string, message: string) => createHmac('sha256', Buffer.from(key, 'hex')).update(message).digest('hex');
 const snapshot = (sequence = 0) => ({ build: 'EI-F8B-UNIVERSAL-01' as const, session: v.epoch, sequence, cards: [] });
 function host(options: { badWelcome?: boolean; tamper?: boolean; status?: number; fail?: boolean } = {}) {

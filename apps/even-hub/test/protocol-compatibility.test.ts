@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { DurablePair, durableMessage } from '../src/durable-pair';
 import { DurableClient, parseDailyEnvelope } from '../src/durable-client';
-import { authVector } from './support/fixtures';
+import { officialAuthVector } from './support/fixtures';
 
 /**
  * Characterization of the signed-snapshot compatibility window (protocol 1-13; 11 = 10 + design v2, 19B.1A; 12 = 11 + design v3, 19B.1A.1;
  * 13 = 12 + presentation.locale and presentation.clock, 19E.1).
  * It documents what the receiver accepts today; it does not decide which versions may be retired.
- * See docs/protocol-compatibility.md. All data is synthetic.
+ * The Android side is DurableProtocolMatrixTest.kt. All data is synthetic.
  */
-const v = authVector();
+const v = officialAuthVector();
 const content = () => ({ build: 'EI-F8B-UNIVERSAL-01', session: v.epoch, sequence: 0, cards: [] });
 const mac = (key: string, message: string) => createHmac('sha256', Buffer.from(key, 'hex')).update(message).digest('hex');
 
@@ -117,7 +117,7 @@ function fixedAndroid(answer: (requested: number) => number) {
 }
 const polls = async (count: number, answer: (requested: number) => number) => {
   const host = fixedAndroid(answer);
-  const client = new DurableClient(await DurablePair.parse(`EI1.${v.id}.${v.request}.${v.response}`), 'null', host.send);
+  const client = new DurableClient(await DurablePair.parse(v.code), 'null', host.send);
   let previous: { epoch: string; sequence: number } | undefined;
   for (let n = 0; n < count; n++) { const result = await client.poll(previous, new AbortController().signal); previous = { epoch: result.epoch, sequence: 0 }; }
   return host.requested;
@@ -175,7 +175,7 @@ test('protocol 13 carries the language and clock; protocol 12 and older refuse t
 
 test('case F: a new plugin against Android 0.9.x (speaks up to 12) settles on 12 and never receives a language', async () => {
   const host = fixedAndroid(requested => requested > 12 ? 1 : requested);
-  const client = new DurableClient(await DurablePair.parse(`EI1.${v.id}.${v.request}.${v.response}`), 'null', host.send);
+  const client = new DurableClient(await DurablePair.parse(v.code), 'null', host.send);
   let previous: { epoch: string; sequence: number } | undefined;
   const seen: Array<{ protocol: number; locale?: string }> = [];
   for (let n = 0; n < 4; n++) {

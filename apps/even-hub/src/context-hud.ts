@@ -159,7 +159,7 @@ export function contextualView(card: ContentCard, context: HudContext | undefine
       if (awaitingUpdate) return view('stop', t('ctx.navigation'), t('ctx.waitingDirections'));
       if (state !== 'NAVIGATING' || !f.INSTRUCTION) return;
       // 19E.3: exit, roundabout and merge (Android 0.9.5, English) may carry a side; they have no icon of their own yet
-      // and use the straight arrow (docs/phase19e3-summary.md). Unknown values still fall back to the generic card.
+      // and use the straight arrow. Unknown values still fall back to the generic card.
       const sided = f.DIRECTION === undefined || f.DIRECTION === 'left' || f.DIRECTION === 'right';
       const maneuver = f.MANEUVER === 'turn' && (f.DIRECTION === 'left' || f.DIRECTION === 'right') ? f.DIRECTION :
         f.DIRECTION === undefined && (f.MANEUVER === 'straight' || f.MANEUVER === 'uturn' || f.MANEUVER === 'walk') ? f.MANEUVER :

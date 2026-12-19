@@ -63,7 +63,7 @@ function checkAutomaticDetail(html: string): void {
   expect(!html.includes(AUTO_MARKER), 'the automatic-detail marker must be consumed');
 }
 
-/** Official (hub-official): automatic option, no synthetic-turn control, Official wording for the pairing step. */
+/** Official page: automatic option, Official wording for the pairing step and the plain-text download address. */
 export function transformOfficialDaily(html: string, context?: { filename?: string; path?: string }): string {
   if (!isDailyDocument(context)) return html;
   let output = applyAutomaticDetail(html);
@@ -75,9 +75,7 @@ export function transformOfficialDaily(html: string, context?: { filename?: stri
   checkAutomaticDetail(output);
   expect(occurrences(output, OFFICIAL_DOWNLOAD_URL) === 2 && once(output, OFFICIAL_DOWNLOAD_STATE) && once(output, OFFICIAL_DOWNLOAD_HELP), 'the download address must appear exactly twice, as plain text');
   expect(!/<a[\s>]/i.test(output) && !/href=|target=|window\.open|location\.href/i.test(OFFICIAL_DOWNLOAD_STATE + OFFICIAL_DOWNLOAD_HELP), 'the download address must be plain text, with no navigable element');
-  expect(once(output, 'id="daily-test-turn"') && once(output, '<button id="daily-test-turn" hidden disabled></button>'), 'the synthetic-turn button must be a single hidden, disabled stub');
-  expect(once(output, 'id="daily-test-turn-result"') && once(output, '<p id="daily-test-turn-result" hidden></p>'), 'the synthetic-turn result must be a single hidden stub');
-  expect(!/Probar giro sintético|La flecha de prueba/.test(output), 'synthetic-turn text must not remain in the Official page');
+  expect(!/daily-test-turn|Probar giro sintético|La flecha de prueba/.test(output), 'no synthetic-turn control or text may remain in the page');
   expect(once(pairingBlock(output), 'En la app oficial GlanceNative para Android, crea su propio vínculo') && !output.includes(PAIRING_TEXT),
     'the Official pairing wording must appear once inside the pairing block');
   expect(once(output, CODE_INPUT) && !/<input id="daily-code"[^>]*\bdisabled\b/.test(output), 'the Official pairing field must not be locked');

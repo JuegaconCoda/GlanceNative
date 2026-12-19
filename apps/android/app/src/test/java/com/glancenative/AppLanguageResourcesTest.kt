@@ -6,7 +6,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Phase 19E.1: structure of the translated resources (docs/i18n-guide.md).
+ * Phase 19E.1: structure of the translated resources (English in values/, Spanish in values-es/, same keys).
  * - values/ is the English fallback and values-es/ the Spanish text, with exactly the same translatable keys.
  * - The Spanish of every text that replaced a 0.9.2 literal is that literal, character for character (case A).
  */

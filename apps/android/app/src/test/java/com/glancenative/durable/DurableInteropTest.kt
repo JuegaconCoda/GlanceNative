@@ -8,12 +8,19 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
+/** The synthetic keys of durable-auth-v1.tsv as an Official (EIO) pairing: the id carries the EIO domain separator. */
+private fun officialPair(v: Map<String, String>): DurablePair {
+    val keys = v.getValue("request") + v.getValue("response")
+    val peer = hex(java.security.MessageDigest.getInstance("SHA-256").digest("com.even.intelligence\n".toByteArray(Charsets.US_ASCII) + unhex(keys))).take(32)
+    return DurablePair.parse("EIO.$peer.${v.getValue("request")}.${v.getValue("response")}")
+}
+
 class DurableInteropTest {
     @Test fun `production projection and real signed client restore the pinned workout after chat`() {
         val root = File(checkNotNull(System.getProperty("ei.repoRoot")))
         val vector = File(root, "apps/even-hub/test/fixtures/durable-auth-v1.tsv").readLines()
             .filter { it.isNotBlank() && !it.startsWith('#') }.associate { val row = it.split('\t'); row[0] to row[1] }
-        val pair = DurablePair.parse("EI1.${vector.getValue("id")}.${vector.getValue("request")}.${vector.getValue("response")}")
+        val pair = officialPair(vector)
         val workout = "org.example.workout"
         val chat = "org.example.chat"
         val other = "org.example.music"
@@ -97,14 +104,12 @@ class DurableInteropTest {
         session.close()
     }
 
-    @Test fun `Other and Official fresh connections cover opaque and HTTPS CORS with empty created updated removed snapshots`() {
+    @Test fun `Official fresh connections cover opaque and HTTPS CORS with empty created updated removed snapshots`() {
         val root = File(checkNotNull(System.getProperty("ei.repoRoot")))
         val v = File(root, "apps/even-hub/test/fixtures/durable-auth-v1.tsv").readLines().filter { it.isNotBlank() && !it.startsWith('#') }.associate { val row = it.split('\t'); row[0] to row[1] }
-        for (official in listOf(false, true)) for (origin in listOf("null", "https://hub.example.invalid")) {
-            val keys = v.getValue("request") + v.getValue("response")
-            val peer = if (official) hex(java.security.MessageDigest.getInstance("SHA-256")
-                .digest("com.even.intelligence\n".toByteArray(Charsets.US_ASCII) + unhex(keys))).take(32) else v.getValue("id")
-            val pair = DurablePair.parse("${if (official) "EIO" else "EI1"}.$peer.${v.getValue("request")}.${v.getValue("response")}")
+        // 19E.4: the plugin accepts only the Official (EIO) pairing family, so every connection uses it.
+        for (origin in listOf("null", "https://hub.example.invalid")) {
+            val pair = officialPair(v)
             var now = 0L
             val step = AtomicInteger(); val acks = mutableListOf<Long>()
             val session = LocalContentSession(mapOf("com.android.shell" to AppContentPolicy(ContentLevel.TITLE_AND_TEXT, true)), true, { now }, { now }, habitual = true)
@@ -122,7 +127,7 @@ class DurableInteropTest {
                 """{"protocol":1,"omitted":0,"gap":false,"content":{"build":"EI-F8B-UNIVERSAL-01","session":"$epoch","sequence":${session.wireRevision()},"cards":[$cards]}}"""
             }, 0).use { server ->
                 val process = ProcessBuilder("node", "--import", "tsx", File(root, "scripts/durable-interop.mjs").absolutePath,
-                    server.address.port.toString(), "--lifecycle", origin, if (official) "official" else "other")
+                    server.address.port.toString(), "--lifecycle", origin, "official")
                     .directory(root).redirectErrorStream(true).start()
                 if (!process.waitFor(25, TimeUnit.SECONDS)) { process.destroyForcibly(); fail("Synthetic lifecycle exceeded deadline") }
                 val result = process.inputStream.bufferedReader().readText().take(8000)
@@ -139,7 +144,7 @@ class DurableInteropTest {
     @Test fun `official WebCrypto client interoperates with Kotlin loopback parser MAC and minimized projection`() {
         val root = File(checkNotNull(System.getProperty("ei.repoRoot")))
         val v = File(root, "apps/even-hub/test/fixtures/durable-auth-v1.tsv").readLines().filter { it.isNotBlank() && !it.startsWith('#') }.associate { val row = it.split('\t'); row[0] to row[1] }
-        val pair = DurablePair.parse("EI1.${v.getValue("id")}.${v.getValue("request")}.${v.getValue("response")}")
+        val pair = officialPair(v)
         var now = 0L; val acks = mutableListOf<Long>()
         val session = LocalContentSession(mapOf("com.android.shell" to AppContentPolicy(ContentLevel.TITLE_AND_TEXT, true)), true, { now }, { now }, habitual = true)
         val auth = DurableAuthenticator(pair, { now }, { "null" }, { true })

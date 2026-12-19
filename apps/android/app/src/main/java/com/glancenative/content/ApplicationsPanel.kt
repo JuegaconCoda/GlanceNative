@@ -49,7 +49,6 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.glancenative.BuildConfig
 import com.glancenative.Disclosure
 import com.glancenative.EmptyState
 import com.glancenative.InlineNote
@@ -306,11 +305,9 @@ private fun SourceOptions(source: String, label: String, policy: AppContentPolic
                 Segmented(priorities.map { stringResource(it.label) }, priorities.indexOf(policy.priority)) { AppPolicies.configurePriority(source, priorities[it]) }
                 Text(stringResource(policy.priority.description), color = Visual.muted, style = MaterialTheme.typography.bodySmall)
                 Disclosure(stringResource(R.string.apps_advanced)) {
-                    if (BuildConfig.ADVANCED_EXTRACTION) {
-                        SettingToggle(stringResource(R.string.apps_extended_reading), policy.advanced, policy.level == ContentLevel.ALL_STANDARD_CONTENT,
-                            supporting = stringResource(R.string.apps_extended_reading_note)) {
-                            AppPolicies.configureAdvanced(source, it)
-                        }
+                    SettingToggle(stringResource(R.string.apps_extended_reading), policy.advanced, policy.level == ContentLevel.ALL_STANDARD_CONTENT,
+                        supporting = stringResource(R.string.apps_extended_reading_note)) {
+                        AppPolicies.configureAdvanced(source, it)
                     }
                     Text(source, color = Visual.muted, style = MaterialTheme.typography.bodySmall)
                     TextButton(onClick = { AppPolicies.remove(source); onDismiss() },

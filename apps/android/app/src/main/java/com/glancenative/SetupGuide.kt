@@ -57,7 +57,7 @@ internal fun setupProgress(input: SetupInput): SetupProgress {
     return SetupProgress(done)
 }
 
-/** "Ocultar guía" is remembered per variant in the app's private preferences; it never hides an Android warning. */
+/** "Ocultar guía" is remembered in the app's private preferences; it never hides an Android warning. */
 internal object SetupGuidePreference {
     private const val FILE = "even_intelligence_ui"
     private const val KEY = "setup_guide_hidden"

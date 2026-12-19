@@ -17,16 +17,15 @@ const navigation = (fields: Record<string, string>) => ({
 const route = { MANEUVER: 'turn', DIRECTION: 'right', INSTRUCTION: 'Gira a la derecha hacia Ruta privada de prueba', DISTANCE: '150 m' };
 
 test('a signed navigation snapshot is described by alias, level, template and field names only', () => {
-  assert.equal(snapshotTraceText(navigation(route), false, 12.4, false), [
+  assert.equal(snapshotTraceText(navigation(route), false), [
     'Firma validada · formato 5 · estado v1 · omitidos 0 · interrupción no',
     'Páginas 1 · burbuja —',
     'n-001/v1 · L4 · created · NAVIGATION · turn/right · distancia sí · instrucción sí · campos TITLE/TEXT',
-    'Plugin · consulta y verificación 12 ms',
   ].join('\n'));
 });
 
-test('Official omits the plugin timing line and a new channel is flagged', () => {
-  assert.equal(snapshotTraceText(navigation(route), true, 12.4, true), [
+test('there is no plugin timing line and a new channel is flagged', () => {
+  assert.equal(snapshotTraceText(navigation(route), true), [
     'Firma validada · formato 5 · estado v1 · omitidos 0 · interrupción no · canal nuevo',
     'Páginas 1 · burbuja —',
     'n-001/v1 · L4 · created · NAVIGATION · turn/right · distancia sí · instrucción sí · campos TITLE/TEXT',
@@ -35,15 +34,15 @@ test('Official omits the plugin timing line and a new channel is flagged', () =>
 
 test('unknown manoeuvres and missing fields are reported without their values', () => {
   // 19E.3: roundabout became a known identifier (Android 0.9.5), so the unknown example is now an invented one.
-  const text = snapshotTraceText(navigation({ MANEUVER: 'teleport', DIRECTION: 'north' }), false, 0, true);
+  const text = snapshotTraceText(navigation({ MANEUVER: 'teleport', DIRECTION: 'north' }), false);
   assert.match(text, /NAVIGATION · \? · distancia no · instrucción no/);
   assert.doesNotMatch(text, /teleport|north/);
-  for (const known of ['exit', 'roundabout', 'merge']) assert.match(snapshotTraceText(navigation({ MANEUVER: known }), false, 0, true), new RegExp(`NAVIGATION · ${known} · distancia no`));
+  for (const known of ['exit', 'roundabout', 'merge']) assert.match(snapshotTraceText(navigation({ MANEUVER: known }), false), new RegExp(`NAVIGATION · ${known} · distancia no`));
 });
 
 test('protocol 1 has no presentation: no pages and no context', () => {
   const legacy = { protocol: 1, omitted: 2, gap: true, content: { build: 'EI-F8B-UNIVERSAL-01', session: 'a'.repeat(32), sequence: 7, cards: [card] } } as unknown as DailyEnvelope;
-  assert.equal(snapshotTraceText(legacy, false, 0, true), [
+  assert.equal(snapshotTraceText(legacy, false), [
     'Firma validada · formato 1 · estado v7 · omitidos 2 · interrupción sí',
     'Páginas 0 · burbuja —',
     'n-001/v1 · L4 · created · sin contexto · campos TITLE/TEXT',
@@ -51,7 +50,7 @@ test('protocol 1 has no presentation: no pages and no context', () => {
 });
 
 test('the snapshot trace never contains notification text, route text or the instruction', () => {
-  const text = snapshotTraceText(navigation(route), true, 3, false);
+  const text = snapshotTraceText(navigation(route), true);
   for (const value of ['Prueba universal', 'Remaining', 'Ruta privada', '150 m', 'Gira a la derecha', card.source])
     assert.equal(text.includes(value), false, value);
 });
@@ -66,8 +65,7 @@ test('a drawing line reports notice, template, mode, bubble, operation and the c
     'Pantalla n-001/v3 · NAVIGATION · compact · con burbuja · SDK actualización · icono right: no enviado');
 });
 
-test('a drawing without notice, template, bubble or icon, plus the optional timing line', () => {
+test('a drawing without notice, template, bubble or icon', () => {
   const frame = { mode: 'expanded' } as unknown as HudFrame;
   assert.equal(drawingTraceText(frame, 'sin cambio', false, ''), 'Pantalla sin aviso · genérica · expanded · SDK sin cambio');
-  assert.equal(drawingTraceText(frame, 'sin cambio', false, '', 'Plugin · cola 1 ms'), 'Pantalla sin aviso · genérica · expanded · SDK sin cambio\nPlugin · cola 1 ms');
 });

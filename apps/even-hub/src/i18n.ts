@@ -1,11 +1,11 @@
 /**
- * Phase 19E.1: language and clock format of the plugin (docs/i18n-plan.md §D, docs/i18n-guide.md).
+ * Phase 19E.1: language and clock format of the plugin.
  *
  * Only two languages exist. Android 0.9.3+ sends the app language and its 12/24 h setting in protocol 13
  * (`presentation.locale`, `presentation.clock`); the plugin keeps the last values it received. Before that, or with an
- * Android app that only speaks protocol 12 or older, the language comes from §D.4 (stored value, then the optional
+ * Android app that only speaks protocol 12 or older, the language comes from the detection order (stored value, then the optional
  * `getDeviceInfo().locale`, then `navigator.language`, then Spanish) and the clock keeps the 0.9.x behaviour: the
- * format of Even App's WebView (§D.5).
+ * format of Even App's WebView.
  *
  * Since 19E.3 the language also chooses the text tables of strings.ts (page and glasses).
  */
@@ -15,14 +15,14 @@ export type Locale = 'es' | 'en';
 export type ClockFormat = '12' | '24';
 export interface PresentationEnvironment { locale: Locale; clock: ClockFormat }
 
-/** `en*` is English; any other language is Spanish, the language of every release before 19E (§D.4 rule). */
+/** `en*` is English; any other language is Spanish, the language of every release before 19E. */
 export function matchLocale(tag: unknown): Locale | undefined {
   if (typeof tag !== 'string') return undefined;
   const language = /^\s*([a-z]{2,3})(?:[-_]|\s*$)/i.exec(tag)?.[1]?.toLowerCase();
   return language ? (language === 'en' ? 'en' : 'es') : undefined;
 }
 
-/** §D.4: last value from Android, then the host's device locale (not declared by SDK 0.0.16), then the WebView, then Spanish. */
+/** Detection order: last value from Android, then the host's device locale (not declared by SDK 0.0.16), then the WebView, then Spanish. */
 export function detectLocale(stored?: Locale, deviceLocale?: unknown, navigatorLanguage?: unknown): Locale {
   return stored ?? matchLocale(deviceLocale) ?? matchLocale(navigatorLanguage) ?? 'es';
 }

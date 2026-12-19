@@ -1,9 +1,9 @@
 import { waitForEvenAppBridge, CreateStartUpPageContainer, RebuildPageContainer, TextContainerProperty, TextContainerUpgrade, ImageContainerProperty, ImageRawDataUpdate, ImageRawDataUpdateResult, OsEventTypeList, DeviceModel, DeviceConnectType, type DeviceStatus } from '@evenrealities/even_hub_sdk';
 import { initializePage, startupFailureMessage } from './page-startup';
 import { inputType } from './gestures';
-import { DurablePair, loadPair, savePair, forgetPair, PREFERENCES_STORAGE_KEY, officialHub } from './durable-pair';
+import { DurablePair, loadPair, savePair, forgetPair, PREFERENCES_STORAGE_KEY } from './durable-pair';
 import { DurableClient, DurableFailure, DurableRetryBudget, DurableAnchor, type DailyEnvelope } from './durable-client';
-import { DailyHudReceiver, OFFICIAL_GLASSES_ADDRESS, hasHudPin, hudContainers, hudEntrance, hudMotion, hudMotionSteps, statusFrame, untilNextMinute,
+import { DailyHudReceiver, OFFICIAL_GLASSES_ADDRESS, hasHudPin, hudContainers, hudMotion, hudMotionSteps, statusFrame, untilNextMinute,
   type HudDetail, type HudFrame, type HudMotionIntent, type HudStep } from './daily-hud';
 import { HudBatteries, batteryPixels, batterySignature, hudBattery } from './hud-battery';
 import { contextIconPixels, hudContextIcon, hudPin, pinPixels } from './hud-icons';
@@ -18,7 +18,6 @@ import { localizePage } from './page-text';
 import type { StringKey } from './strings';
 import './daily.css';
 
-const automaticDetail = true;
 const densityKey = 'com.evenintelligence.official.hub.durable-density.v1';
 // 18.8: own key, like the density, so the strict reception preferences format is untouched and older plugins ignore it.
 // Derived from the preferences key.
@@ -26,7 +25,7 @@ const motionKey = PREFERENCES_STORAGE_KEY.replace(/\.durable-preferences\.v1$/u,
 // 19E.1: last language and 12/24 h setting received from Android (protocol 13), own key per variant like the motion.
 const environmentKey = PREFERENCES_STORAGE_KEY.replace(/\.durable-preferences\.v1$/u, '.durable-locale.v1');
 const webViewLanguage = () => typeof navigator === 'undefined' ? undefined : navigator.language;
-// Until Android says otherwise: §D.4 (no stored value yet at this point) and the 0.9.x clock.
+// Until Android says otherwise: the detection order of i18n.ts (no stored value yet at this point) and the 0.9.x clock.
 setEnvironment({ locale: detectLocale(undefined, undefined, webViewLanguage()) });
 let environmentSource: 'detected' | 'stored' | 'android' = 'detected';
 // 19E.3: every language change after start-up (stored value, device locale, Android) re-renders the page texts. The
@@ -51,7 +50,7 @@ let environmentWrites = Promise.resolve();
 function adoptEnvironment(presentation?: { locale?: PresentationEnvironment['locale']; clock?: PresentationEnvironment['clock'] }): boolean {
   if (!presentation?.locale || !presentation.clock) {
     // Android 0.9.x (protocol 12 or older, including the protocol 1 answer while stepping down): keep the language,
-    // the clock goes back to the WebView format at once (§D.5), even if a stored 0.9.3 clock was restored at start.
+    // the clock goes back to the WebView format at once, even if a stored 0.9.3 clock was restored at start.
     return environment({ locale: currentEnvironment().locale });
   }
   const next = { locale: presentation.locale, clock: presentation.clock };
@@ -93,26 +92,20 @@ const performanceReport = element('daily-performance');
 const diagnostics = element<HTMLDetailsElement>('daily-diagnostics');
 const settings = element<HTMLDetailsElement>('daily-settings');
 const pairing = element<HTMLDetailsElement>('daily-pairing');
-const turnTest = element<HTMLButtonElement>('daily-test-turn');
-const turnResult = element('daily-test-turn-result');
 const navTrace = element<HTMLInputElement>('daily-nav-trace');
 const navReport = element('daily-nav-trace-result');
-// 19D.2.1: plain-text address of the Android app. It exists only in the Official page (html-transforms.ts).
-const downloadHint = officialHub ? element('daily-download') : undefined;
+// 19D.2.1: plain-text address of the Android app, added to the page by html-transforms.ts.
+const downloadHint = element('daily-download');
 const params = new URLSearchParams(location.search);
 const simulator = location.hostname === '127.0.0.1' && params.get('target') === 'simulator';
-const multipageFixture = false, contextualFixture = false, fixtureMode = false;
-const receiver = new DailyHudReceiver(undefined, automaticDetail);
-// 19E.3 (P1): with no stored choice the detail starts in Automática wherever that option exists. A stored Compacta or
-// Ampliada is restored by restoreDetail() and never migrated. Builds without the option keep Compacta, and the
-// simulator scenarios keep their fixed Compacta captures (they choose another detail with ?density=).
-const defaultDetail: HudDetail = automaticDetail && !fixtureMode ? 'auto' : 'compact';
+const receiver = new DailyHudReceiver(undefined, true);
+// 19E.3 (P1): with no stored choice the detail starts in Automática. A stored Compacta or Ampliada is restored by
+// restoreDetail() and never migrated.
+const defaultDetail: HudDetail = 'auto';
 receiver.setMode(defaultDetail);
 showDensity(defaultDetail);
 const cadence = new HudCadence();
 const metrics = { polls: 0, snapshots: 0, unchanged: 0, rebuilds: 0, text: 0, images: 0, entrances: 0 };
-// 18.8: multi-step microanimations.
-const richMotion = true;
 // Set by the G2 gesture that caused the next picture; consumed by the next draw only.
 let motionIntent: HudMotionIntent | undefined;
 function reportPerformance(): void {
@@ -149,8 +142,6 @@ let repaintScheduled = false;
 let advanceContext: (() => Promise<void>) | undefined;
 let pinBytes: Uint8Array | undefined;
 let batteryImage: { signature: string; bytes: Uint8Array } | undefined;
-let turnTimer: ReturnType<typeof setTimeout> | undefined;
-let turnFrame: HudFrame | undefined;
 let navTraceTimer: ReturnType<typeof setTimeout> | undefined;
 let navSnapshot = '', navDrawing = '';
 let contextImageResult = '';
@@ -164,7 +155,7 @@ type Message = () => string;
 const say = (key: StringKey, params?: Parameters<typeof t>[1]): Message => () => t(key, params);
 const spoken = new Map<HTMLElement, Message>();
 function tell(element: HTMLElement, message: Message): void { spoken.set(element, message); setText(element, message()); }
-const idle = () => statusFrame(receiver.mode, !pair ? 'unpaired' : stopped ? 'paused' : 'waiting', undefined, officialHub ? OFFICIAL_GLASSES_ADDRESS : undefined);
+const idle = () => statusFrame(receiver.mode, !pair ? 'unpaired' : stopped ? 'paused' : 'waiting', undefined, OFFICIAL_GLASSES_ADDRESS);
 const contextRegion = (frame: HudFrame) => ({ ...hudContextIcon,
   xPosition: frame.layout?.[4] ?? hudContextIcon.xPosition,
   yPosition: frame.layout?.[5] ?? (frame.mode === 'expanded' ? 56 : 68),
@@ -182,8 +173,7 @@ const page = (frame: HudFrame, images: HudImages = { pin: false, battery: false,
 };
 function show(frame: HudFrame): void {
   const pinned = hasHudPin(frame);
-  const simulation = fixtureMode ? 'SIMULADOR / DATOS INYECTADOS' : '';
-  const heading = pinned ? [frame.header, frame.clock, simulation] : [simulation, frame.clock, frame.bubble ?? frame.header];
+  const heading = pinned ? [frame.header, frame.clock] : [frame.clock, frame.bubble ?? frame.header];
   const power = frame.battery?.map(({ label, filled }) => label + ' ' + '|'.repeat(filled) + '.'.repeat(4 - filled)).join('   ');
   const content = [...heading, frame.contextLabel, frame.body, frame.footer, power].filter(Boolean).join('\n\n');
   const pinState = String(pinned);
@@ -192,15 +182,13 @@ function show(frame: HudFrame): void {
 }
 function controls(): void {
   connect.disabled = !active || busy || savingPreference || !pair || polling || document.hidden && !background || overlayOpen || deviceConnected === false;
-  connect.disabled ||= !!turnFrame;
-  turnTest.disabled = officialHub || !active || busy || savingPreference || polling || !!turnFrame || document.hidden || overlayOpen || deviceConnected === false || fixtureMode;
   pause.disabled = !active || !pair || busy || savingPreference; exit.disabled = !startupReady || disposed || exitRequested;
   save.disabled = !active || busy || savingPreference || simulator || !globalThis.crypto?.subtle;
   forget.disabled = !active || busy || savingPreference || !pair;
   hidden.disabled = !active || busy || savingPreference || simulator;
   code.disabled = save.disabled;
   connect.hidden = !pair || polling && hasVerifiedResponse;
-  if (downloadHint) downloadHint.hidden = !!pair && polling && hasVerifiedResponse;
+  downloadHint.hidden = !!pair && polling && hasVerifiedResponse;
   pause.hidden = !pair || !polling;
   const deviceClass = retrying || deviceConnecting ? 'device-reconnecting'
     : hasVerifiedResponse && deviceConnected === true ? 'device-connected' : '';
@@ -253,15 +241,15 @@ function showNavTrace(): void {
   if (navTrace.checked) setText(navReport, [navSnapshot, navDrawing].filter(Boolean).join('\n') || t('trace.waiting'));
 }
 
-function traceDrawing(frame: HudFrame, operation: string, timing?: string): void {
-  if (!navTrace.checked || frame === turnFrame) return;
-  navDrawing = drawingTraceText(frame, operation, paintedImages.context, contextImageResult, timing);
+function traceDrawing(frame: HudFrame, operation: string): void {
+  if (!navTrace.checked) return;
+  navDrawing = drawingTraceText(frame, operation, paintedImages.context, contextImageResult);
   showNavTrace();
 }
 
-function traceSnapshot(envelope: DailyEnvelope, changedInstance: boolean, transitMs: number): void {
+function traceSnapshot(envelope: DailyEnvelope, changedInstance: boolean): void {
   if (!navTrace.checked) return;
-  navSnapshot = snapshotTraceText(envelope, changedInstance, transitMs, officialHub);
+  navSnapshot = snapshotTraceText(envelope, changedInstance);
   showNavTrace();
 }
 
@@ -274,13 +262,11 @@ function draw(frame: HudFrame): Promise<void> {
   const owned = generation;
   const intent = motionIntent;
   motionIntent = undefined;
-  const traceQueued = !officialHub && navTrace.checked ? performance.now() : undefined;
   pendingRepaint = undefined;
   show(frame);
   const current = () => active && !disposed && owned === generation;
   const next = draws.then(async () => {
     if (!current()) throw new Error('cancelled');
-    const traceStarted = traceQueued === undefined ? undefined : performance.now();
     const requestedLayout = frame.layout?.join(',');
     if (requestedLayout && requestedLayout === rejectedLayout) frame = { ...frame, layout: undefined };
     const previous = painted;
@@ -319,8 +305,7 @@ function draw(frame: HudFrame): Promise<void> {
           context: !!frame.contextIcon && allowed('context') };
         rebuild ||= (Object.keys(images) as (keyof HudImages)[]).some(key => images[key] !== paintedImages[key]);
         // Recomputed on every pass: a rejected custom layout changes the frame (and its brightness).
-        const kind = reducedMotion.checked ? undefined : richMotion ? hudMotion(previous, frame, intent) :
-          hudEntrance(previous, frame) ? 'single' as const : undefined;
+        const kind = reducedMotion.checked ? undefined : hudMotion(previous, frame, intent);
         steps = kind ? hudMotionSteps(previous, frame, kind) : [];
         if (rebuild) {
           const payload = new RebuildPageContainer(page(frame, images, steps[0]));
@@ -400,9 +385,7 @@ function draw(frame: HudFrame): Promise<void> {
         metrics.entrances++;
       }
       painted = frame;
-      traceDrawing(frame, t(rebuilt ? 'trace.rebuild' : changed ? 'trace.update' : 'trace.unchanged'),
-        traceStarted === undefined || traceQueued === undefined ? undefined :
-          t('trace.timing', { queue: Math.round(traceStarted - traceQueued), sdk: Math.round(performance.now() - traceStarted) }));
+      traceDrawing(frame, t(rebuilt ? 'trace.rebuild' : changed ? 'trace.update' : 'trace.unchanged'));
       if (changed && (!requestedLayout || requestedLayout !== rejectedLayout)) {
         const label = frame.contextLabel, content = frame.hasContent, at = new Date().toLocaleTimeString(), missing = unavailableImages.size > 0;
         tell(renderStatus, () => [label || t(content ? 'render.generic' : 'render.empty'), 'SDK ' + at, missing && t('render.someImage')].filter(Boolean).join(' · '));
@@ -421,7 +404,7 @@ function draw(frame: HudFrame): Promise<void> {
 }
 function stop(message: Message, preserve = false, paint = true, frame = idle()): void {
   polling = false; generation++; clearTimeout(timer); clearTimeout(notice); request?.abort(); request = undefined;
-  clearTimeout(turnTimer); turnFrame = undefined; setText(turnResult, ''); endTrace();
+  endTrace();
   clearClock();
   pendingRepaint = undefined;
   batteryImage = undefined;
@@ -466,7 +449,7 @@ function armClock(owned: number): void {
   }, untilNextMinute(Date.now()));
 }
 function begin(manual: boolean): void {
-  if (!active || busy || savingPreference || !!turnFrame || !pair || !client || polling || document.hidden && !background ||
+  if (!active || busy || savingPreference || !pair || !client || polling || document.hidden && !background ||
       overlayOpen || deviceConnected === false || !manual && (!intent || stopped)) return;
   if (!budget.rearm(manual)) { stop(say('status.retriesExhausted'), true, false); return; }
   cadence.reset();
@@ -502,7 +485,7 @@ async function poll(owned: number): Promise<void> {
     const transitMs = responseAge();
     if (abort.signal.aborted || transitMs >= deadline) throw new DurableFailure('network');
     if (candidate.changedInstance || candidate.changedProjection) receiver.clear();
-    traceSnapshot(response.envelope, candidate.changedInstance, transitMs);
+    traceSnapshot(response.envelope, candidate.changedInstance);
     const presentation = response.envelope.protocol === 1 ? undefined : response.envelope.presentation;
     const environmentChanged = adoptEnvironment(presentation);
     const presentationChanged = receiver.syncPresentation(presentation, transitMs) || environmentChanged;
@@ -577,15 +560,6 @@ navTrace.addEventListener('change', () => {
   if (painted) traceDrawing(painted, t('trace.previous'));
   showNavTrace();
 });
-function endTurn(): void {
-  if (!turnFrame) return;
-  clearTimeout(turnTimer);
-  turnFrame = undefined; controls();
-  const owned = generation;
-  void draw(idle()).catch(() => {
-    if (owned === generation && !disposed) setText(turnResult, 'No se confirmó la retirada. Cierra el plugin para limpiar la pantalla.');
-  });
-}
 function repaint(frame: HudFrame): void {
   pendingRepaint = { frame, owner: generation };
   if (repaintScheduled) return;
@@ -607,9 +581,8 @@ function updateDetail(detail: HudDetail): void {
 }
 /** Draws the current screen again (new detail or new language); nothing when the glasses cannot show it now. */
 function refreshHud(): void {
-  if (turnFrame) return;
   if (!active || deviceConnected === false || overlayOpen || document.hidden && !background) return;
-  repaint(fixtureMode || hasVerifiedResponse && polling ? picture() : retrying ? statusFrame(receiver.mode, 'reconnecting') : idle());
+  repaint(hasVerifiedResponse && polling ? picture() : retrying ? statusFrame(receiver.mode, 'reconnecting') : idle());
 }
 let motionEdits = 0;
 let motionWrites = Promise.resolve();
@@ -628,7 +601,7 @@ reducedMotion.addEventListener('change', () => {
   }).catch(() => {});
 });
 function restoreDetail(): void {
-  if (!automaticDetail || densityEdits) return;
+  if (densityEdits) return;
   void bounded(bridge.getLocalStorage(densityKey)).then(value => {
     if (!disposed && !densityEdits && (value === 'auto' || value === 'expanded' || value === 'compact')) {
       showDensity(value);
@@ -638,9 +611,9 @@ function restoreDetail(): void {
 }
 density.addEventListener('change', () => {
   const value = densityValue();
-  const detail = automaticDetail && value === 'auto' ? 'auto' : value === 'expanded' ? 'expanded' : 'compact';
+  const detail = value === 'auto' ? 'auto' : value === 'expanded' ? 'expanded' : 'compact';
   updateDetail(detail);
-  if (automaticDetail && bridge && !simulator && !disposed) {
+  if (bridge && !simulator && !disposed) {
     const edit = ++densityEdits;
     densityWrites = densityWrites.then(async () => {
       if (edit === densityEdits) await bounded(bridge.setLocalStorage(densityKey, detail));
@@ -650,7 +623,7 @@ density.addEventListener('change', () => {
 generic.addEventListener('change', () => {
   receiver.contextual = !generic.checked;
   if (active && deviceConnected !== false && !overlayOpen &&
-      (fixtureMode || hasVerifiedResponse && polling && (!document.hidden || background))) repaint(picture());
+      hasVerifiedResponse && polling && (!document.hidden || background)) repaint(picture());
 });
 hidden.addEventListener('change', () => {
   background = hidden.checked;
@@ -660,7 +633,7 @@ hidden.addEventListener('change', () => {
 form.addEventListener('submit', event => {
   event.preventDefault(); if (save.disabled) return;
   let raw = code.value.trim(); code.value = '';
-  if (raw.startsWith(officialHub ? 'EI1.' : 'EIO.')) {
+  if (raw.startsWith('EI1.')) {
     tell(status, say('status.otherEnvironment'));
     return;
   }
@@ -726,7 +699,6 @@ async function overlayClosed(): Promise<void> {
 }
 exit.addEventListener('click', () => { void requestExit(); });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && turnFrame) endTurn();
   if (document.hidden && !background) stop(say('status.pageHidden'), true);
   else refreshOnResume();
 });
@@ -749,10 +721,10 @@ async function start(): Promise<void> {
   subscriptions.push(bridge.onEvenHubEvent(event => {
     const type = inputType(event);
     if (type === OsEventTypeList.DOUBLE_CLICK_EVENT) void requestExit();
-    if ((!fixtureMode || multipageFixture) && type === OsEventTypeList.CLICK_EVENT && active && !overlayOpen &&
-        deviceConnected !== false && (multipageFixture || hasVerifiedResponse && polling && (!document.hidden || background)) &&
+    if (type === OsEventTypeList.CLICK_EVENT && active && !overlayOpen &&
+        deviceConnected !== false && hasVerifiedResponse && polling && (!document.hidden || background) &&
         (receiver.dismissBubble() || receiver.nextApp() && (motionIntent = 'next', true))) repaint(picture());
-    if (active && !overlayOpen && deviceConnected !== false && (fixtureMode || hasVerifiedResponse && polling && (!document.hidden || background)) &&
+    if (active && !overlayOpen && deviceConnected !== false && hasVerifiedResponse && polling && (!document.hidden || background) &&
       (type === OsEventTypeList.SCROLL_BOTTOM_EVENT || type === OsEventTypeList.SCROLL_TOP_EVENT) &&
       receiver.move(type === OsEventTypeList.SCROLL_BOTTOM_EVENT ? 1 : -1)) {
       motionIntent = type === OsEventTypeList.SCROLL_BOTTOM_EVENT ? 'down' : 'up';
@@ -767,7 +739,7 @@ async function start(): Promise<void> {
     if (type === OsEventTypeList.FOREGROUND_EXIT_EVENT) void overlayClosed();
     if (type === OsEventTypeList.SYSTEM_EXIT_EVENT || type === OsEventTypeList.ABNORMAL_EXIT_EVENT) finish();
   }));
-  if (simulator) { await draw(fixtureMode ? statusFrame(receiver.mode, 'empty') : idle()); console.log('[EI] ' + JSON.stringify({ kind: fixtureMode ? 'sync-ready' : 'daily-unpaired', scope: 'SIMULATOR ONLY / NO STORAGE OR HTTP' })); return; }
+  if (simulator) { await draw(idle()); console.log('[EI] ' + JSON.stringify({ kind: 'daily-unpaired', scope: 'SIMULATOR ONLY / NO STORAGE OR HTTP' })); return; }
   if (!globalThis.crypto?.subtle) {
     tell(status, say('status.noCrypto'));
     return;
@@ -804,7 +776,7 @@ async function start(): Promise<void> {
     identifyingDevice = true; lastBatteryRead = performance.now();
     void bounded(bridge.getDeviceInfo()).then(info => {
       if (disposed || !info) return;
-      // §D.4 step 2: the FAQ promises getDeviceInfo().locale; SDK 0.0.16 does not declare it, so it is read as optional data.
+      // Detection order, step 2: the FAQ promises getDeviceInfo().locale; SDK 0.0.16 does not declare it, so it is read as optional data.
       if (environmentSource === 'detected')
         if (environment({ locale: detectLocale(undefined, (info as { locale?: unknown }).locale, webViewLanguage()), clock: currentEnvironment().clock })) refreshHud();
       if (typeof info.sn !== 'string' || !info.sn || info.sn.length > 128) return;

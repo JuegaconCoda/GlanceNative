@@ -1,6 +1,4 @@
 export const DURABLE_API = 'http://127.0.0.1:4179/daily/v1';
-declare const __EI_OFFICIAL_HUB__: boolean;
-export const officialHub = typeof __EI_OFFICIAL_HUB__ !== 'undefined' && __EI_OFFICIAL_HUB__;
 function keys(namespace: string) {
   return { pair: `${namespace}.durable-pair.v1`, preferences: `${namespace}.durable-preferences.v1` };
 }
@@ -25,10 +23,13 @@ export class DurablePair {
   private constructor(readonly id: string, private readonly request: CryptoKey, private readonly response: CryptoKey) {}
   static async parse(code: string): Promise<DurablePair> {
     if (!/^(EI1|EIO)\.[a-f0-9]{32}\.[a-f0-9]{64}\.[a-f0-9]{64}$/.test(code)) throw new Error('pairing-code');
-    if (code.startsWith('EIO.') !== officialHub) throw new Error('pairing-environment');
+    // Only the Official pairing family (EIO) is accepted. An EI1 code is recognised so the page can say that it
+    // belongs to another environment instead of calling it malformed.
+    if (!code.startsWith('EIO.')) throw new Error('pairing-environment');
     const [, id, request, response] = code.split('.');
     const keyBytes = bytes(request + response);
-    const material = officialHub ? Uint8Array.from([...text('com.even.intelligence\n'), ...keyBytes]) : keyBytes;
+    // Domain separator of the EIO family: a protocol constant shared with the Android app, not an identifier.
+    const material = Uint8Array.from([...text('com.even.intelligence\n'), ...keyBytes]);
     if (request === response || hex(await crypto.subtle.digest('SHA-256', material)).slice(0, 32) !== id) throw new Error('pairing-code');
     const key = (raw: string) => crypto.subtle.importKey('raw', bytes(raw), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
     return new DurablePair(id, await key(request), await key(response));

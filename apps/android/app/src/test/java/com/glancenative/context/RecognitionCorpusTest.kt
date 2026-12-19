@@ -17,7 +17,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Phase 19E.3: bilingual recognition corpus (docs/phase19e3-summary.md, "Corpus").
+ * Phase 19E.3: bilingual recognition corpus.
  *
  * Every entry is invented text with the structure of a real notification (fields and public views), never copied from
  * a phone. Each one runs through the whole Android path (session admission, context sample, classifier, projection to
@@ -28,7 +28,7 @@ import java.io.File
  * `build/recognition-corpus-actual.txt`, so a reviewer can diff it against the reference.
  *
  * Where each pattern comes from: [code] the vocabulary already in ContextRules.kt and its tests; [plan] the English
- * forms listed in docs/i18n-plan.md §C.2 (Google Maps, Organic Maps, Citymapper and Hevy in English, not verified
+ * forms planned for English (Google Maps, Organic Maps, Citymapper and Hevy in English, not verified
  * with real samples); [edge] the edge cases of the 19E.3 brief (decimal comma and point, no-break space, case, unit
  * glued to the number, long text, two languages in one notification).
  */

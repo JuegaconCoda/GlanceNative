@@ -25,10 +25,8 @@ export const OsEventTypeList={CLICK_EVENT:0,SCROLL_TOP_EVENT:1,SCROLL_BOTTOM_EVE
 export const DeviceModel={G2:'g2',Ring1:'ring1'};
 export const DeviceConnectType={Connecting:'connecting',Connected:'connected',Disconnected:'disconnected',ConnectionFailed:'connectionFailed'};
 `;
-async function bundle(official = false) {
-  const built = await build({ configFile: false, logLevel: 'silent', define: {
-    __EI_OFFICIAL_HUB__: String(official),
-  },
+async function bundle() {
+  const built = await build({ configFile: false, logLevel: 'silent',
     plugins: [{ name: 'daily-test-host', enforce: 'pre',
       resolveId(id) { if (id === '@evenrealities/even_hub_sdk') return '\0daily-test-host'; },
       load(id) { if (id === '\0daily-test-host') return sdk; },
@@ -38,12 +36,14 @@ async function bundle(official = false) {
   assert.ok(chunk?.type === 'chunk', 'Daily entry bundle missing');
   return chunk.code;
 }
-const source = await bundle(false);
-const officialSource = await bundle(true);
+// 19E.4: the plugin has a single (Official) build, so every page runs the same bundle with an EIO pairing code.
+const source = await bundle();
 const v = authVector();
-const code = `EI1.${v.id}.${v.request}.${v.response}`;
 const officialPeer = createHash('sha256').update('com.even.intelligence\n').update(Buffer.from(v.request + v.response, 'hex')).digest('hex').slice(0, 32);
 const officialCode = `EIO.${officialPeer}.${v.request}.${v.response}`;
+const code = officialCode;
+// A code of the other (EI1) pairing family, which the plugin refuses as another environment.
+const otherCode = `EI1.${v.id}.${v.request}.${v.response}`;
 const sign = (key: string, message: string) => createHmac('sha256', Buffer.from(key, 'hex')).update(message).digest('hex');
 const flush = async () => { await wait(2); };
 async function until(check: () => boolean, label: string): Promise<void> {
@@ -112,7 +112,7 @@ type Options = {
 async function page(options: Options = {}) {
   const clock = new Clock(), storage = options.storage ?? new Map<string, string>();
   const origin = options.origin ?? 'https://hub.example.invalid';
-  const ids = ['daily-status','daily-next','daily-preview','daily-device','daily-connect','daily-pause','daily-exit','daily-save','daily-forget','daily-code','daily-hidden','daily-form','daily-pairing','daily-settings','daily-density','daily-generic','daily-render-status','daily-performance','daily-diagnostics','daily-test-turn','daily-test-turn-result','daily-nav-trace','daily-nav-trace-result','daily-motion','daily-download'];
+  const ids = ['daily-status','daily-next','daily-preview','daily-device','daily-connect','daily-pause','daily-exit','daily-save','daily-forget','daily-code','daily-hidden','daily-form','daily-pairing','daily-settings','daily-density','daily-generic','daily-render-status','daily-performance','daily-diagnostics','daily-nav-trace','daily-nav-trace-result','daily-motion','daily-download'];
   const densityChoices = ['compact', 'expanded', 'auto'];
   const nodes = new Map(ids.map(id => [id, id === 'daily-density' ? new DensityGroup(densityChoices) : new Element()]));
   const element = (id: string) => { const node = nodes.get(id); assert.ok(node); return node; };
@@ -174,7 +174,7 @@ async function page(options: Options = {}) {
     calls.requests++; assert.ok(url.startsWith('http://127.0.0.1:4179/daily/v1/'));
     if (!(typeof options.network === 'function' ? options.network() : options.network)) throw new Error('synthetic connection refused');
     const headers = new Headers(init.headers), client = headers.get('X-EI-Client')!;
-    const peer = options.official ? officialPeer : v.id;
+    const peer = officialPeer;
     assert.equal(headers.get('X-EI-Peer'), peer);
     if (url.endsWith('/challenge')) {
       if (options.challengeStatus) return new Response(null, { status: options.challengeStatus });
@@ -209,7 +209,7 @@ async function page(options: Options = {}) {
     ...(options.navigatorLanguage ? { navigator: { language: options.navigatorLanguage } } : {}),
     console: { log: (...values: unknown[]) => calls.logs.push(values.join(' ')) },
   });
-  runInContext(options.official ? officialSource : source, context);
+  runInContext(source, context);
   const submit = () => { element('daily-form').dispatchEvent(new Event('submit', { cancelable: true })); };
   const click = (id: string) => { const node = element(id); assert.equal(node.disabled, false, `${id} must be clickable`); node.dispatchEvent(new Event('click')); };
   const close = () => { const event = new Event('pagehide'); Object.defineProperty(event,'persisted',{value:false}); window.dispatchEvent(event); };
@@ -233,7 +233,7 @@ async function connectedPage(options: Options = {}) {
 }
 
 test('Other and Official keep a valid link and require manual connection when preferences cannot be read', async () => {
-  for (const official of [false, true]) {
+  for (const official of [true]) {
     const pairKey = official ? 'com.evenintelligence.official.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
     const preferenceKey = official ? 'com.evenintelligence.official.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
     const savedCode = official ? officialCode : code;
@@ -260,7 +260,7 @@ test('stored preferences outside the exact format are treated as unreadable; key
   const valid = '{"auto":true,"hidden":false}';
   const rejected = [valid.slice(0, -1) + ',"x":1}', '{"auto":"yes","hidden":false}', '{"auto":true}', 'null', '[]',
     valid + ' '.repeat(129 - valid.length)];
-  for (const official of [false, true]) {
+  for (const official of [true]) {
     const pairKey = official ? 'com.evenintelligence.official.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
     const preferenceKey = official ? 'com.evenintelligence.official.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
     const savedCode = official ? officialCode : code;
@@ -301,15 +301,15 @@ test('controls(): visible phone state across the session lifecycle in Other and 
     return { next: e('daily-next').textContent, device: e('daily-device').className,
       connect: [e('daily-connect').disabled, shown('daily-connect')], pause: [e('daily-pause').disabled, shown('daily-pause')],
       exit: e('daily-exit').disabled, save: e('daily-save').disabled, forget: e('daily-forget').disabled,
-      hidden: e('daily-hidden').disabled, turn: e('daily-test-turn').disabled };
+      hidden: e('daily-hidden').disabled };
   };
   const sn = 'synthetic-g2';
-  for (const official of [false, true]) {
+  for (const official of [true]) {
     const unpaired = await page({ official, network: true });
     try {
       await until(() => unpaired.element('daily-next').textContent === 'Vincula este móvil para continuar.', 'Unpaired settles');
       assert.deepEqual(ui(unpaired), { next: 'Vincula este móvil para continuar.', device: '', connect: [true, true], pause: [true, true],
-        exit: false, save: false, forget: true, hidden: false, turn: official }, `unpaired official=${official}`);
+        exit: false, save: false, forget: true, hidden: false }, `unpaired official=${official}`);
       // 19D.2.1: only the Official plugin shows where to get the Android app (as text), on the page and on the glasses.
       await until(() => unpaired.calls.draws.some(line => line.includes('Vincula este movil')), 'Unpaired screen is drawn');
       assert.equal(unpaired.calls.draws.join(' ').includes('github.com/JuegaconCoda/GlanceNative'), official, `glasses address official=${official}`);
@@ -328,7 +328,7 @@ test('controls(): visible phone state across the session lifecycle in Other and 
       storage: new Map([[pairKey, official ? officialCode : code], [preferenceKey, '{"auto":true,"hidden":false}']]) });
     try {
       const connected = { next: 'Sesión conectada', device: 'device-connected', connect: [true, true], pause: [false, false],
-        exit: false, save: false, forget: false, hidden: false, turn: true };
+        exit: false, save: false, forget: false, hidden: false };
       assert.deepEqual(ui(p), connected, `connected official=${official}`);
 
       p.device({ sn, connectType: 'disconnected' });
@@ -345,24 +345,23 @@ test('controls(): visible phone state across the session lifecycle in Other and 
       await until(() => ui(p).next === 'Sesión conectada', 'Closing the overlay resumes');
 
       p.document.hidden = true; p.document.dispatchEvent(new Event('visibilitychange'));
-      assert.deepEqual(ui(p), { ...connected, next: 'Vuelve a esta página para reanudar.', device: '', connect: [true, false], pause: [false, true], turn: true });
+      assert.deepEqual(ui(p), { ...connected, next: 'Vuelve a esta página para reanudar.', device: '', connect: [true, false], pause: [false, true] });
       p.document.hidden = false; p.document.dispatchEvent(new Event('visibilitychange'));
       await until(() => ui(p).next === 'Sesión conectada', 'Visible page resumes');
 
       p.click('daily-pause');
-      // Pausing also saves the preference: while that native write is pending the session controls are locked,
-      // including the Other synthetic-turn button since 18.8 (defect D3 of 18.5C).
+      // Pausing also saves the preference: while that native write is pending the session controls are locked.
       assert.deepEqual(ui(p), { ...connected, next: 'Comprobando vínculo', device: '', connect: [true, false], pause: [true, true],
-        save: true, forget: true, hidden: true, turn: true });
+        save: true, forget: true, hidden: true });
       await until(() => ui(p).next !== 'Comprobando vínculo', 'Preference write settles');
       assert.deepEqual(ui(p), { ...connected, next: 'Sesión pausada o detenida. Consulta Diagnóstico si hubo un error.', device: '',
-        connect: [false, false], pause: [false, true], turn: official });
+        connect: [false, false], pause: [false, true] });
     } finally { p.close(); }
   }
 });
 
 test('Both packaged environments start the SDK but neither touches the link without WebCrypto', async () => {
-  for (const official of [false, true]) {
+  for (const official of [true]) {
     const p = await page({ official, noSubtle: true, secureContext: false, network: true });
     try {
       assert.equal(p.calls.starts, 1);
@@ -499,7 +498,7 @@ test('published 1 Hz rest updates reuse the icon and a changed navigation direct
 test('Other and Official return from a standalone rest alert on a presentation-only change', async () => {
   const { cards: [sample] } = contextFixture();
   const end = { ...sample, id: 'n-002', version: 2 };
-  for (const official of [false, true]) {
+  for (const official of [true]) {
     let ended = true;
     const pairKey = official ? 'com.evenintelligence.official.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
     const preferenceKey = official ? 'com.evenintelligence.official.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
@@ -528,7 +527,7 @@ test('Other and Official return from a standalone rest alert on a presentation-o
 
 test('Other and Official resume into the latest mode without repainting an in-flight older phase', async () => {
   const { cards: [sample] } = contextFixture();
-  for (const official of [false, true]) {
+  for (const official of [true]) {
     const pairKey = official ? 'com.evenintelligence.official.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
     const preferenceKey = official ? 'com.evenintelligence.official.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
     const storage = new Map([[pairKey, official ? officialCode : code], [preferenceKey, '{"auto":true,"hidden":true}']]);
@@ -1148,7 +1147,7 @@ test('switching presentation rebuilds the native layout and swipes send bounded 
 });
 
 // 19E.3 P1 (case B): with no stored choice the detail starts in Automática; a stored choice is restored, never migrated.
-for (const official of [false, true]) test(`${official ? 'Official' : 'Other'} starts in Automática for a new user and keeps a stored choice (P1)`, async () => {
+for (const official of [true]) test(`${official ? 'Official' : 'Other'} starts in Automática for a new user and keeps a stored choice (P1)`, async () => {
   const text = 'Contenido sintético largo. '.repeat(8), sample = contentFixture().cards[0];
   const content = () => ({ sequence: 1, cards: [{ ...sample, version: 1,
     fields: { ...sample.fields, TEXT: { access: 'ACCESSIBLE', values: [text], truncated: false } } }] });
@@ -1168,7 +1167,7 @@ for (const official of [false, true]) test(`${official ? 'Official' : 'Other'} s
     } finally { p.close(); }
   }
 });
-for (const official of [false, true]) test(`19E.3 case C (${official ? 'Official' : 'Other'}): a stored English environment turns the page and the glasses to English`, async () => {
+for (const official of [true]) test(`19E.3 case C (${official ? 'Official' : 'Other'}): a stored English environment turns the page and the glasses to English`, async () => {
   const prefix = official ? 'com.evenintelligence.official.hub' : PAIR_STORAGE_KEY.replace(/\.durable-pair\.v1$/u, '');
   const storage = new Map([[`${prefix}.durable-pair.v1`, official ? officialCode : code],
     [`${prefix}.durable-preferences.v1`, '{"auto":false,"hidden":false}'], [`${prefix}.durable-locale.v1`, '{"clock":"24","locale":"en"}']]);
@@ -1203,7 +1202,7 @@ for (const [language, english] of [['en-US', true], ['en-GB', true], ['fr-FR', f
 // 19E.3 P2 (case A): 60 cycles of opening and closing every section, each followed by a different choice. The fake DOM
 // cannot show the native <select> popup the fix removed; it proves the page logic never loses the control: every cycle
 // the choice is applied, stored and drawn on the HUD.
-for (const official of [false, true]) test(`${official ? 'Official' : 'Other'} detail choice keeps responding after 60 cycles of opening and closing sections (P2)`, async () => {
+for (const official of [true]) test(`${official ? 'Official' : 'Other'} detail choice keeps responding after 60 cycles of opening and closing sections (P2)`, async () => {
   const text = 'Contenido sintético largo. '.repeat(8), sample = contentFixture().cards[0];
   const content = () => ({ sequence: 1, cards: [{ ...sample, version: 1,
     fields: { ...sample.fields, TEXT: { access: 'ACCESSIBLE', values: [text], truncated: false } } }] });

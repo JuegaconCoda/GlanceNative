@@ -9,15 +9,14 @@ const port = Number(process.argv[2]); assert.ok(Number.isInteger(port) && port >
 const lifecycle = process.argv[3] === '--lifecycle';
 const presentation = process.argv[3] === '--presentation';
 const origin = lifecycle ? process.argv[4] : 'null';
-const official = process.argv[5] === 'official';
-globalThis.__EI_OFFICIAL_HUB__ = official;
+// The plugin accepts only the Official (EIO) pairing family; argv[5] is ignored (kept for the JVM caller).
 const { DurablePair } = await import('../apps/even-hub/src/durable-pair.ts');
 const { DurableClient } = await import('../apps/even-hub/src/durable-client.ts');
 assert.ok(['null', 'https://hub.example.invalid'].includes(origin));
 const v = Object.fromEntries((await readFile(new URL('../apps/even-hub/test/fixtures/durable-auth-v1.tsv', import.meta.url), 'utf8')).split(/\r?\n/).filter(l => l && !l.startsWith('#')).map(l => l.split('\t')));
-const peer = official ? createHash('sha256').update('com.even.intelligence\n')
-  .update(Buffer.from(v.request + v.response, 'hex')).digest('hex').slice(0, 32) : v.id;
-const pair = await DurablePair.parse(`${official ? 'EIO' : 'EI1'}.${peer}.${v.request}.${v.response}`);
+const peer = createHash('sha256').update('com.even.intelligence\n')
+  .update(Buffer.from(v.request + v.response, 'hex')).digest('hex').slice(0, 32);
+const pair = await DurablePair.parse(`EIO.${peer}.${v.request}.${v.response}`);
 const send = async (url, options) => {
   const endpoint = new URL(url); assert.equal(endpoint.origin, 'http://127.0.0.1:4179'); endpoint.port = String(port);
   if (lifecycle) {

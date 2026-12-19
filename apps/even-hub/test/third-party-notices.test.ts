@@ -11,7 +11,6 @@ import { NOTICES_FILE, bundledThirdParty, thirdPartyNotices } from '../../../scr
 import { finalizeDaily, inspectDaily } from '../../../scripts/daily-package.mjs';
 
 const app = fileURLToPath(new URL('../', import.meta.url));
-const modes = ['hub-official'];
 
 test('the notices carry the original copyright lines and the MIT permission text', async () => {
   const text: string = await thirdPartyNotices();
@@ -21,11 +20,11 @@ test('the notices carry the original copyright lines and the MIT permission text
   assert.equal(text.match(/THE SOFTWARE IS PROVIDED "AS IS"/g)?.length, 3);
 });
 
-for (const mode of modes) test(`${mode}: every third-party module of the bundle is covered, and a package without notices is refused`, async () => {
-  const official = mode === 'hub-official', folder = await mkdtemp(join(app, 'dist-notices-'));
+test('every third-party module of the bundle is covered, and a package without notices is refused', async () => {
+  const folder = await mkdtemp(join(app, 'dist-notices-'));
   const found = new Set<string>();
   try {
-    await build({ root: app, configFile: join(app, 'vite.config.ts'), mode, logLevel: 'silent', build: { outDir: folder, emptyOutDir: true }, plugins: [{
+    await build({ root: app, configFile: join(app, 'vite.config.ts'), logLevel: 'silent', build: { outDir: folder, emptyOutDir: true }, plugins: [{
       name: 'collect', generateBundle(_, bundle) {
         for (const chunk of Object.values(bundle)) if (chunk.type === 'chunk') for (const [id, module] of Object.entries(chunk.modules))
           if (module.renderedLength) {
@@ -34,16 +33,16 @@ for (const mode of modes) test(`${mode}: every third-party module of the bundle 
           }
       } }] });
     assert.deepEqual([...found].sort(), bundledThirdParty.map((m: { id: string }) => m.id).sort());
-    await finalizeDaily(folder, official); await inspectDaily(folder, official);
+    await finalizeDaily(folder); await inspectDaily(folder);
     const page = await readFile(join(folder, 'index.html'), 'utf8');
     assert.ok(page.includes('id="third-party-notices"') && !page.includes('\r'));
 
     const notices = join(folder, NOTICES_FILE), original = await readFile(notices);
-    await rm(notices); await assert.rejects(() => inspectDaily(folder, official), 'missing file');
-    await writeFile(notices, original.toString().replace('Guy Bedford', '')); await assert.rejects(() => inspectDaily(folder, official), 'altered file');
-    await writeFile(notices, original); await inspectDaily(folder, official);
+    await rm(notices); await assert.rejects(() => inspectDaily(folder), 'missing file');
+    await writeFile(notices, original.toString().replace('Guy Bedford', '')); await assert.rejects(() => inspectDaily(folder), 'altered file');
+    await writeFile(notices, original); await inspectDaily(folder);
     const stripped = page.replace(/<details id="third-party-notices">[\s\S]*?<\/details>/, '');
     for (const name of ['index.html', 'daily.html']) await writeFile(join(folder, name), stripped);
-    await assert.rejects(() => inspectDaily(folder, official), 'notices missing from the page');
+    await assert.rejects(() => inspectDaily(folder), 'notices missing from the page');
   } finally { await rm(folder, { recursive: true, force: true }); }
 });

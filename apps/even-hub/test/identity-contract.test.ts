@@ -11,15 +11,8 @@ const v = authVector();
 const OTHER_ID = 'f818afd37a6dc3bc92fb447310112770';        // sha256(request || response)[0..32]: the EI1 family
 const OFFICIAL_ID = '9357658d2da49391dc95126ee77bcf48';     // sha256("com.even.intelligence\n" || request || response)[0..32]
 
-/** Loads durable-pair.ts as the Official build sees it: the flag is a build-time define. */
-async function load() {
-  const globals = globalThis as Record<string, unknown>;
-  const previous = globals.__EI_OFFICIAL_HUB__;
-  globals.__EI_OFFICIAL_HUB__ = true;
-  const variant = 'official';
-  try { return await import(`../src/durable-pair.ts?variant=${variant}`) as typeof import('../src/durable-pair'); }
-  finally { if (previous === undefined) delete globals.__EI_OFFICIAL_HUB__; else globals.__EI_OFFICIAL_HUB__ = previous; }
-}
+/** The plugin has a single build (19E.4: the build-time variant flag was removed). */
+const load = async () => import('../src/durable-pair');
 const otherCode = `EI1.${OTHER_ID}.${v.request}.${v.response}`;
 const officialCode = `EIO.${OFFICIAL_ID}.${v.request}.${v.response}`;
 
@@ -32,7 +25,6 @@ test('the pairing ids of the synthetic vector are the documented ones for both c
 
 test('the Official build stores its pairing and preferences under the Official namespace', async () => {
   const official = await load();
-  assert.equal(official.officialHub, true);
   assert.equal(official.PAIR_STORAGE_KEY, 'com.evenintelligence.official.hub.durable-pair.v1');
   assert.equal(official.PREFERENCES_STORAGE_KEY, 'com.evenintelligence.official.hub.durable-preferences.v1');
 });

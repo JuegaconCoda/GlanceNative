@@ -3,12 +3,12 @@
     <!-- The habitual server binds to IPv4 loopback in DurableServer. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="${eiReleaseLabel}"
+        android:label="@string/app_name"
         android:networkSecurityConfig="@xml/release_network_security"
         tools:replace="android:label">
         <service
             android:name=".notifications.IntelligenceNotificationListener"
-            android:label="${eiReleaseListenerLabel}"
+            android:label="@string/listener_name"
             tools:replace="android:label" />
     </application>
 </manifest>

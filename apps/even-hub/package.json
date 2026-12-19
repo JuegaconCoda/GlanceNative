@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:official": "tsc --noEmit && vite build --mode hub-official && node ../../scripts/daily-package.mjs --official --finalize",
+    "build:official": "tsc --noEmit && vite build && node ../../scripts/daily-package.mjs --finalize",
     "pack:official": "npm run build:official && evenhub pack app.official.json dist-official --sdk-ver 0.0.16 -o glancenative-official.ehpk",
     "test": "tsx --test test/*.test.ts"
   },

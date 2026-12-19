@@ -26,7 +26,6 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.lang.ref.WeakReference
 import com.glancenative.advanced.*
-import com.glancenative.BuildConfig
 import androidx.annotation.StringRes
 
 internal data class DurableUiState(
@@ -321,23 +320,21 @@ internal object DurableRuntime {
             .also { it.setBubbleDuration(bubbleSeconds) }
         val pair = checkNotNull(configuration.pair)
         val owned = generation
-        if (BuildConfig.ADVANCED_EXTRACTION) {
-            val engine = AdvancedExtractor(checkNotNull(app.get()))
-            extractor = engine
-            extraction = ExtractionQueue { ticket, result -> synchronized(this@DurableRuntime) {
-                if (generation != owned || extraction?.current(ticket) != true ||
-                    configured[result.source]?.transmit != true ||
-                    result.policyRevision != (policyRevisions[result.source] ?: 0L) || !eligibleSynchronized()) return@synchronized
-                session?.let { live ->
-                    live.receive(result.source, result.removed, true, { result.key }, { checkNotNull(result.input) }, { result.posted },
-                        result.reconstructed, result.groupSummary, result.groupKey, result.readContextSignals, result.labelOwner,
-                        result.callbackElapsedMs, includeStageTiming = AppHooks.navigationTraceSink() != null)
-                    scheduleContextCleanup(live, owned)
-                    if (!result.reconstructed) scheduleRestRefresh(live, result.source, result.key, owned)
-                    state.value = state.value.copy(events = live.eventRevision().coerceAtLeast(0), displaced = live.displaced)
-                }
-            } }
-        }
+        val engine = AdvancedExtractor(checkNotNull(app.get()))
+        extractor = engine
+        extraction = ExtractionQueue { ticket, result -> synchronized(this@DurableRuntime) {
+            if (generation != owned || extraction?.current(ticket) != true ||
+                configured[result.source]?.transmit != true ||
+                result.policyRevision != (policyRevisions[result.source] ?: 0L) || !eligibleSynchronized()) return@synchronized
+            session?.let { live ->
+                live.receive(result.source, result.removed, true, { result.key }, { checkNotNull(result.input) }, { result.posted },
+                    result.reconstructed, result.groupSummary, result.groupKey, result.readContextSignals, result.labelOwner,
+                    result.callbackElapsedMs, includeStageTiming = AppHooks.navigationTraceSink() != null)
+                scheduleContextCleanup(live, owned)
+                if (!result.reconstructed) scheduleRestRefresh(live, result.source, result.key, owned)
+                state.value = state.value.copy(events = live.eventRevision().coerceAtLeast(0), displaced = live.displaced)
+            }
+        } }
         binding = scope.launch {
             val pauses = longArrayOf(0, 1_000, 2_000, 4_000, 8_000, 16_000, 30_000)
             for (pause in pauses) {
@@ -510,13 +507,11 @@ internal object DurableRuntime {
         }.getOrNull()
     }
     fun event(sbn: StatusBarNotification, removed: Boolean, rankings: NotificationListenerService.RankingMap) {
-        if (BuildConfig.ADVANCED_EXTRACTION) {
-            val work = synchronized(this) {
-                if (!eligibleSynchronized()) return
-                Triple(extraction ?: return, extractor ?: return, generation)
-            }
-            enqueue(sbn, removed, rankings, work.first, work.second, work.third)
+        val work = synchronized(this) {
+            if (!eligibleSynchronized()) return
+            Triple(extraction ?: return, extractor ?: return, generation)
         }
+        enqueue(sbn, removed, rankings, work.first, work.second, work.third)
     }
     @Synchronized private fun enqueue(sbn: StatusBarNotification, removed: Boolean, rankings: NotificationListenerService.RankingMap?,
         queue: ExtractionQueue<Reading>, engine: AdvancedExtractor, owned: Int, before: Long? = null, expectedPolicyRevision: Long? = null) {

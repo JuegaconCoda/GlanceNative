@@ -26,9 +26,6 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            buildConfigField("boolean", "ADVANCED_EXTRACTION", "true")
-            manifestPlaceholders["eiReleaseLabel"] = "@string/app_name"
-            manifestPlaceholders["eiReleaseListenerLabel"] = "@string/listener_name"
         }
     }
     testBuildType = "release"
@@ -45,7 +42,8 @@ android {
         }).withPropertyName("durableInteropClient")
     }
 }
-// Only the Official build exists in this tree.
+// Only the Official build exists in this tree: the debug build type is switched off, so every task, test and lint run
+// uses the one release variant that is published.
 androidComponents.beforeVariants(androidComponents.selector().withBuildType("debug")) { it.enable = false }
 
 dependencies {
