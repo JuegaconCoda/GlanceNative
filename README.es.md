@@ -4,7 +4,7 @@
 
 [English](README.md) · **Español**
 
-![Version 0.9.2-beta](https://img.shields.io/badge/version-0.9.2--beta-2ea44f) ![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--only-blue) ![Android and Even G2](https://img.shields.io/badge/platform-Android%20%2B%20Even%20G2-0a7a2f) ![Public Beta](https://img.shields.io/badge/status-public%20beta-orange)
+![Version 0.9.6](https://img.shields.io/badge/version-0.9.6-2ea44f) ![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--only-blue) ![Android and Even G2](https://img.shields.io/badge/platform-Android%20%2B%20Even%20G2-0a7a2f) ![Public Beta](https://img.shields.io/badge/status-public%20beta-orange)
 
 **Tus notificaciones de Android, filtradas por ti, en tus gafas Even G2.**
 
@@ -64,7 +64,7 @@ No se han probado otros teléfonos. No se promete compatibilidad con todas las a
 
 La [guía de instalación](docs/installation.es.md) completa, paso a paso, no exige saber programar. En breve:
 
-1. **Descarga el APK** `GlanceNative-0.9.2-beta.apk` desde la página [Releases](../../releases) de este repositorio. Descárgalo solo de ahí.
+1. **Descarga el APK** `GlanceNative-0.9.6.apk` desde la página [Releases](../../releases) de este repositorio. Descárgalo solo de ahí.
 2. **Comprueba su SHA-256** antes de abrirlo (sección siguiente). Si no coincide, no lo instales.
 3. **Instálalo.** Android te pedirá permitir la instalación desde el navegador o el gestor de archivos; puedes retirar ese permiso después. No desactives Play Protect ni otras protecciones.
 4. **Permite el acceso a notificaciones:** GlanceNative → **Inicio** → *Abrir acceso de Android*. En **Android 13 o posterior** este ajuste puede aparecer como *restringido*, porque la app no viene de una tienda: Ajustes → Aplicaciones → GlanceNative → Más (⋮) → *Permitir ajustes restringidos*, y vuelve a intentarlo. Hazlo solo si el SHA-256 coincidió. El texto y el lugar cambian según el fabricante ([detalles](docs/installation.es.md#3-permite-el-acceso-a-notificaciones)).
@@ -76,16 +76,25 @@ El valor esperado está en las notas de la versión de la página Releases y en 
 
 - **Windows** (PowerShell, en la carpeta donde lo descargaste):
   ```powershell
-  Get-FileHash .\GlanceNative-0.9.2-beta.apk -Algorithm SHA256
+  Get-FileHash .\GlanceNative-0.9.6.apk -Algorithm SHA256
   ```
 - **macOS** (Terminal):
   ```sh
-  shasum -a 256 GlanceNative-0.9.2-beta.apk
+  shasum -a 256 GlanceNative-0.9.6.apk
   ```
-- **Linux:** `sha256sum GlanceNative-0.9.2-beta.apk`
+- **Linux:** `sha256sum GlanceNative-0.9.6.apk`
 - **Android:** no trae ninguna herramienta. Compruébalo en un ordenador o con un gestor de archivos que muestre sumas SHA-256.
 
-El APK oficial va firmado con el certificado cuyo SHA-256 es `0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e` ([SECURITY.es.md](SECURITY.es.md#verificar-un-apk-oficial)). También puedes [compilarlo tú](docs/building.md) y compararlo: el APK sin firmar compilado desde este repositorio es idéntico byte a byte al del mantenedor ([cómo](docs/releasing.md#verifying-against-this-source), en inglés).
+El APK oficial va firmado con el certificado cuyo SHA-256 es `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99` ([SECURITY.es.md](SECURITY.es.md#verificar-un-apk-oficial)). También puedes [compilarlo tú](docs/building.md) y compararlo: el APK sin firmar compilado desde este repositorio es idéntico byte a byte al del mantenedor ([cómo](docs/releasing.md#verifying-against-this-source), en inglés).
+
+### Cambio de certificado de firma
+
+Desde la **0.9.6** (19 de diciembre de 2026) el APK oficial va firmado con un certificado nuevo, porque la clave del antiguo ya no se podía usar. El nombre del paquete sigue siendo `com.glancenative`.
+
+- SHA-256 del certificado nuevo: `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`
+- SHA-256 del certificado antiguo (0.9.0 a 0.9.5): `0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e`
+
+Android no actualiza una app firmada con otra clave. Si tienes la 0.9.5 o anterior, **desinstálala antes de instalar la 0.9.6**: se pierde su configuración, así que después vuelve a vincular la app y el plugin.
 
 ## Acceso al plugin
 

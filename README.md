@@ -4,7 +4,7 @@
 
 **English** · [Español](README.es.md)
 
-![Version 0.9.2-beta](https://img.shields.io/badge/version-0.9.2--beta-2ea44f) ![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--only-blue) ![Android and Even G2](https://img.shields.io/badge/platform-Android%20%2B%20Even%20G2-0a7a2f) ![Public Beta](https://img.shields.io/badge/status-public%20beta-orange)
+![Version 0.9.6](https://img.shields.io/badge/version-0.9.6-2ea44f) ![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--only-blue) ![Android and Even G2](https://img.shields.io/badge/platform-Android%20%2B%20Even%20G2-0a7a2f) ![Public Beta](https://img.shields.io/badge/status-public%20beta-orange)
 
 **Your Android notifications, filtered by you, on your Even G2 glasses.**
 
@@ -64,7 +64,7 @@ Other phones have not been tested. Compatibility with every Android app or manuf
 
 The full, step-by-step [installation guide](docs/installation.md) needs no programming knowledge. In short:
 
-1. **Download the APK** `GlanceNative-0.9.2-beta.apk` from this repository's [Releases](../../releases) page. Only download it from there.
+1. **Download the APK** `GlanceNative-0.9.6.apk` from this repository's [Releases](../../releases) page. Only download it from there.
 2. **Check its SHA-256** before opening it (next section). If it does not match, do not install it.
 3. **Install it.** Android asks you to allow installing from your browser or file manager; you can withdraw that permission afterwards. Do not turn off Play Protect or other protections.
 4. **Allow notification access:** GlanceNative → **Inicio** → *Abrir acceso de Android*. On **Android 13 or later** this setting may appear as *restricted*, because the app did not come from a store: Settings → Apps → GlanceNative → More (⋮) → *Allow restricted settings*, then try again. Do this only if the SHA-256 matched. The wording and place vary by manufacturer ([details](docs/installation.md#3-allow-notification-access)).
@@ -76,16 +76,25 @@ The expected value is in the release notes on the Releases page and in `SHA256SU
 
 - **Windows** (PowerShell, in the folder where you downloaded it):
   ```powershell
-  Get-FileHash .\GlanceNative-0.9.2-beta.apk -Algorithm SHA256
+  Get-FileHash .\GlanceNative-0.9.6.apk -Algorithm SHA256
   ```
 - **macOS** (Terminal):
   ```sh
-  shasum -a 256 GlanceNative-0.9.2-beta.apk
+  shasum -a 256 GlanceNative-0.9.6.apk
   ```
-- **Linux:** `sha256sum GlanceNative-0.9.2-beta.apk`
+- **Linux:** `sha256sum GlanceNative-0.9.6.apk`
 - **Android:** there is no built-in tool. Check it on a computer, or with a file manager that shows SHA-256 checksums.
 
-The official APK is signed with the certificate whose SHA-256 is `0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e` ([SECURITY.md](SECURITY.md#verifying-an-official-apk)). You can also [build it yourself](docs/building.md) and compare: the unsigned APK built from this repository is byte-identical to the maintainer's ([how](docs/releasing.md#verifying-against-this-source)).
+The official APK is signed with the certificate whose SHA-256 is `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99` ([SECURITY.md](SECURITY.md#verifying-an-official-apk)). You can also [build it yourself](docs/building.md) and compare: the unsigned APK built from this repository is byte-identical to the maintainer's ([how](docs/releasing.md#verifying-against-this-source)).
+
+### Signing certificate change
+
+Since **0.9.6** (19 December 2026) the official APK is signed with a new certificate, because the key of the old one could no longer be used. The package name is still `com.glancenative`.
+
+- New certificate SHA-256: `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`
+- Old certificate SHA-256 (0.9.0 to 0.9.5): `0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e`
+
+Android does not update an app signed with another key. If you have 0.9.5 or earlier, **uninstall it before installing 0.9.6**: its settings are lost, so link the app and the plugin again afterwards.
 
 ## Plugin access
 

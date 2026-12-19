@@ -14,7 +14,7 @@ Button names are given in Spanish because the app's interface is currently only 
 
 ## 1. Install the app
 
-1. Download `GlanceNative-0.9.2-beta.apk` from this repository's **Releases** page, and nowhere else. Check its SHA-256 against the one published in the release (`SHA256SUMS.txt`) before opening it: [how](../README.md#check-the-sha-256). If it does not match, delete it.
+1. Download `GlanceNative-0.9.6.apk` from this repository's **Releases** page, and nowhere else. Check its SHA-256 against the one published in the release (`SHA256SUMS.txt`) before opening it: [how](../README.md#check-the-sha-256). If it does not match, delete it.
 2. Open it and follow Android's installer. Android asks you to allow installing from that source; you can withdraw that permission afterwards.
 3. If Play Protect or your phone warns you, read the warning. Do not turn off security protections to install GlanceNative.
 

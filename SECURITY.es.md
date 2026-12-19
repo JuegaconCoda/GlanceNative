@@ -37,8 +37,10 @@ Conocido y aceptado: el proceso que dibuja las vistas públicas de los avisos co
 
 ## Verificar un APK oficial
 
-SHA-256 del certificado:
+SHA-256 del certificado (desde la 0.9.6):
 
-`0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e`
+`0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`
+
+**Cambio de certificado de firma (19 de diciembre de 2026).** Las versiones 0.9.0 a 0.9.5 se firmaron con el certificado `0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e`. Su clave ya no se podía usar, así que la 0.9.6 y siguientes usan el nuevo de arriba; el nombre del paquete sigue siendo `com.glancenative`. Una instalación anterior se debe desinstalar antes de instalar la 0.9.6 (se pierde su configuración). Un APK posterior a la 0.9.5 firmado con el certificado antiguo no es oficial.
 
 Compruébalo con `apksigner verify --print-certs <apk>` y compara el SHA-256 del archivo con el publicado. Un APK firmado con otra clave no es oficial.
