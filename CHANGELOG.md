@@ -4,6 +4,16 @@
 
 Versions up to 0.9.1 were development candidates and were never published. 0.9.2 is the first public Beta.
 
+## 0.9.6 (65) · plugin 1.0.0
+
+- **New signing certificate.** The APK is signed with a new certificate (SHA-256 `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`), because the key of the old one could no longer be used. Android does not update an app signed with another key: **uninstall 0.9.5 or earlier before installing 0.9.6**. Its settings are lost; link the app and the plugin again. See [SECURITY.md](SECURITY.md#verifying-an-official-apk).
+- **Plugin 1.0.0, a new Even Hub app** (`com.glancenative.hub`). Link it again from the Android app; the earlier plugin registration is left as it was.
+- **Plugin in English and Spanish** (from 0.1.20): the phone page and the glasses follow the app language, with imperial distances and the English maneuvers exit, roundabout and merge.
+- **Own icons for exit, roundabout and merge**, on the glasses and in the HUD editor. They travel in a new version (14) of the local protocol; with an older plugin the app sends the rest of the design and says so in the editor.
+- **Demo mode**: without a link to the Android app, the plugin offers *Try demo*, a walk through the main screens with invented data, marked DEMO. No network, no notifications and nothing saved.
+- Every screen of the Android app in English (0.9.4) and the language and 12/24-hour clock setting (0.9.3), never published before.
+- No new permission and no new network access: the plugin still reaches only `http://127.0.0.1:4179`.
+
 ## Unreleased · 0.9.4 (63) · the whole app in English (internal candidate)
 
 - **Every screen of the Android app is now translated.** With *Ajustes → Idioma → English* (or a phone in any language other than Spanish), the whole app is in English; with Spanish, nothing changes. The glasses plugin is still in Spanish and follows in a later version.

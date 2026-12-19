@@ -4,6 +4,16 @@
 
 Las versiones hasta la 0.9.1 fueron candidatas de desarrollo y nunca se publicaron. La 0.9.2 es la primera Beta pública.
 
+## 0.9.6 (65) · plugin 1.0.0
+
+- **Certificado de firma nuevo.** El APK va firmado con un certificado nuevo (SHA-256 `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`), porque la clave del antiguo ya no se podía usar. Android no actualiza una app firmada con otra clave: **desinstala la 0.9.5 o anterior antes de instalar la 0.9.6**. Se pierde su configuración; vuelve a vincular la app y el plugin. Consulta [SECURITY.es.md](SECURITY.es.md#verificar-un-apk-oficial).
+- **Plugin 1.0.0, una app nueva de Even Hub** (`com.glancenative.hub`). Vuelve a vincularlo desde la app Android; el registro anterior del plugin se queda como estaba.
+- **Plugin en inglés y español** (desde la 0.1.20): la página del móvil y las gafas siguen el idioma de la app, con distancias imperiales y las maniobras en inglés de salida, rotonda e incorporación.
+- **Iconos propios para salida, rotonda e incorporación**, en las gafas y en el editor del HUD. Viajan en una versión nueva (14) del protocolo local; con un plugin anterior, la app envía el resto del diseño y lo indica en el editor.
+- **Modo demostración**: sin vínculo con la app Android, el plugin ofrece *Ver demostración*, un recorrido por las pantallas principales con datos inventados y marcado DEMO. Sin red, sin notificaciones y sin guardar nada.
+- Todas las pantallas de la app Android en inglés (0.9.4) y el ajuste de idioma y de reloj de 12/24 horas (0.9.3), que no se habían publicado.
+- Ningún permiso ni acceso a la red nuevos: el plugin solo llega a `http://127.0.0.1:4179`.
+
 ## Sin publicar · 0.9.4 (63) · la app entera en inglés (candidato interno)
 
 - **Todas las pantallas de la app Android están traducidas.** Con *Ajustes → Idioma → English* (o con el teléfono en un idioma distinto del español), toda la app está en inglés; en español no cambia nada. El plugin de las gafas sigue en español y se traducirá en una versión posterior.
