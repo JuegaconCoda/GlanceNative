@@ -148,6 +148,8 @@ internal object HudDesignStore {
     private var signedDesign: String? = null
     private var placedDesign: String? = null
     private var masterDesign: String? = null
+    private var currentDesign: String? = null
+    private var iconsSince14 = false
     private var partialAt11 = false
     private val served = kotlinx.coroutines.flow.MutableStateFlow<DesignDelivery?>(null)
     /** Last design actually included in a signed snapshot for the plugin, and the protocol that carried it. */
@@ -202,12 +204,16 @@ internal object HudDesignStore {
         updateCache(next)
     }
 
-    /** Design v1 for protocol 10, v2 for 11 (19B.1A), v3 with the General master for 12 or later (19B.1A.1). */
+    /**
+     * Design v1 for protocol 10, v2 for 11 (19B.1A), v3 with the General master for 12 and 13 (19B.1A.1), and the same v3
+     * with the icon slots of [GLYPHS_SINCE_14] for 14 or later (19E.4). A plugin up to 0.1.20 refuses a whole design that
+     * names a glyph it does not know, so those slots never travel below protocol 14.
+     */
     @Synchronized fun wire(context: Context, protocol: Int = 10): String? {
         if (stored == null && !failedLoad) runCatching { read(context) }.onFailure { failedLoad = true }
         return wireFor(protocol)
     }
-    private fun wireFor(protocol: Int) = when { protocol >= 12 -> masterDesign; protocol == 11 -> placedDesign; else -> signedDesign }
+    private fun wireFor(protocol: Int) = when { protocol >= 14 -> currentDesign; protocol >= 12 -> masterDesign; protocol == 11 -> placedDesign; else -> signedDesign }
 
     /** Records that [design] travelled to the plugin inside a signed snapshot of [protocol]. */
     @Synchronized fun markServed(design: String, protocol: Int) {
@@ -217,21 +223,23 @@ internal object HudDesignStore {
 
     /** What the editor can honestly say about the design applied now. */
     @Synchronized fun deliveryState(): DesignDeliveryState {
-        if (masterDesign == null) return DesignDeliveryState.ORIGINAL
+        if (currentDesign == null) return DesignDeliveryState.ORIGINAL
         val last = served.value
         return when {
             // Only the exact design this protocol expects counts: anything older is still pending.
             last == null || last.design != wireFor(last.protocol) -> DesignDeliveryState.PENDING
-            last.protocol >= 12 -> DesignDeliveryState.SENT
-            last.protocol == 11 -> if (partialAt11) DesignDeliveryState.SENT_PARTIAL else DesignDeliveryState.SENT
-            placedDesign != signedDesign -> DesignDeliveryState.PLUGIN_TOO_OLD
+            last.protocol >= 14 -> DesignDeliveryState.SENT
+            last.protocol == 11 && partialAt11 -> DesignDeliveryState.SENT_PARTIAL
+            last.protocol <= 10 && placedDesign != signedDesign -> DesignDeliveryState.PLUGIN_TOO_OLD
+            iconsSince14 -> DesignDeliveryState.SENT_WITHOUT_NEW_ICONS
             else -> DesignDeliveryState.SENT
         }
     }
 
     private fun updateCache(library: HudLibrary) {
-        val (v1, v2, v3) = wireDesigns(library)
-        signedDesign = v1; placedDesign = v2; masterDesign = v3
+        val (v1, v2, v3, v4) = wireDesigns(library)
+        signedDesign = v1; placedDesign = v2; masterDesign = v3; currentDesign = v4
+        iconsSince14 = library.icons.keys.any { it.substringAfter('/') in GLYPHS_SINCE_14 }
         // Protocol 11 has no master: its empty HUD uses the GENERIC entry, which differs when Notificaciones has its own template.
         partialAt11 = library.master != null && HudCategory.GENERIC in library.applied
         stored = library
@@ -245,8 +253,11 @@ internal object HudDesignStore {
      * Older plugins do not know the master, so for 11 and 10 Android resolves it itself: every category gets its own
      * template or the master ("materialised"). v1 keeps only what fits the original columns.
      */
-    internal fun wireDesigns(library: HudLibrary): Triple<String?, String?, String?> {
-        val icons = library.icons.toSortedMap().map { (slot, id) -> "\"$slot\":\"${library.variants.first { it.id == id }.pixels}\"" }
+    internal fun wireDesigns(library: HudLibrary): WireDesigns {
+        val every = library.icons.toSortedMap().map { (slot, id) -> slot to "\"$slot\":\"${library.variants.first { it.id == id }.pixels}\"" }
+        val all = every.map { it.second }
+        // 19E.4: below protocol 14 the slots of the glyphs added in 1.0.0 are left out (see wire()).
+        val icons = every.filter { it.first.substringAfter('/') !in GLYPHS_SINCE_14 }.map { it.second }
         val own = library.applied.toSortedMap().map { (category, id) -> category to library.templates.first { it.id == id }.layout }
         val resolved = notificationCategories.mapNotNull { category ->
             (own.firstOrNull { it.first == category }?.second ?: library.master)?.let { category to it } }
@@ -257,10 +268,10 @@ internal object HudDesignStore {
                 "{\"v\":$version,\"layouts\":{" + layouts(items) + "},\"icons\":{" + icons.joinToString(",") + "}}"
         val v1 = design(1, resolved.mapNotNull { (category, layout) -> layout.v1OrNull()?.let { category to it } })
         val v2 = if (resolved.none { it.second.anchors != null }) v1 else design(2, resolved)
-        val v3 = if (library.master == null && own.isEmpty() && icons.isEmpty()) null else
+        fun v3(slots: List<String>) = if (library.master == null && own.isEmpty() && slots.isEmpty()) null else
             "{\"v\":3,\"master\":" + (library.master?.values()?.joinToString(",", "[", "]") ?: "null") +
-                ",\"layouts\":{" + layouts(own) + "},\"icons\":{" + icons.joinToString(",") + "}}"
-        return Triple(v1, v2, v3)
+                ",\"layouts\":{" + layouts(own) + "},\"icons\":{" + slots.joinToString(",") + "}}"
+        return WireDesigns(v1, v2, v3(icons), v3(all))
     }
 
     // The file stays v1 (readable by 0.2.0) until a template uses free placement (v2); a General master makes it v3 (19B.1A.1).
@@ -297,4 +308,10 @@ internal object HudDesignStore {
 }
 
 internal data class DesignDelivery(val design: String, val protocol: Int)
-internal enum class DesignDeliveryState { ORIGINAL, PENDING, SENT, SENT_PARTIAL, PLUGIN_TOO_OLD }
+internal enum class DesignDeliveryState { ORIGINAL, PENDING, SENT, SENT_PARTIAL, PLUGIN_TOO_OLD, SENT_WITHOUT_NEW_ICONS }
+
+/** Icons of the catalog that only plugin 1.0.0 (protocol 14) knows: their own exit, roundabout and merge arrows. */
+internal val GLYPHS_SINCE_14 = setOf("exit", "roundabout", "merge")
+
+/** The applied design for protocols 10, 11, 12-13 and 14 (see HudDesignStore.wire). */
+internal data class WireDesigns(val v1: String?, val v2: String?, val v3: String?, val v4: String?)

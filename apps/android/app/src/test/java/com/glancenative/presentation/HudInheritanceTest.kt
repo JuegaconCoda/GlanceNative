@@ -90,10 +90,10 @@ class HudInheritanceTest {
             assertTrue(category.name, v2wire!!.contains("\"${category.name}\":${values(if (category == HudCategory.TRANSIT) own else master)}"))
         // Protocol 10 gets the part each resolved layout can draw in v1 (text block and icon of the master and of TRANSIT).
         for (category in notificationCategories) assertTrue(category.name, v1!!.contains("\"${category.name}\":${values(master.v1OrNull()!!)}"))
-        assertNull(HudDesignStore.wireDesigns(HudLibrary()).third)
+        assertNull(HudDesignStore.wireDesigns(HudLibrary()).v3)
         // A v1 master (no anchors) still reaches protocol 10 in every category.
         val classic = HudLayout(x = 104, y = 100, width = 440)
-        assertTrue(HudDesignStore.wireDesigns(HudLibrary(master = classic)).first!!.contains("\"REST\":${values(classic)}"))
+        assertTrue(HudDesignStore.wireDesigns(HudLibrary(master = classic)).v1!!.contains("\"REST\":${values(classic)}"))
         // The production plugin parser accepts each version only in its own protocol.
         val rows = listOf(Triple("v3-at-12", 12, v3!!), Triple("v3-at-11", 11, v3), Triple("v2-at-11", 11, v2wire!!), Triple("v1-at-10", 10, v1!!))
             .joinToString(",", "[", "]") { (name, protocol, design) -> "{\"name\":\"$name\",\"protocol\":$protocol,\"design\":\"${design.replace("\"", "\\\"")}\"}" }

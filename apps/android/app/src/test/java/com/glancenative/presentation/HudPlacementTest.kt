@@ -138,7 +138,7 @@ class HudPlacementTest {
         assertTrue(output, output.contains("PASS: design v2-at-11 GENERIC:15,MESSAGE:15,REST:9"))
         assertTrue(output, output.contains("REJECT: design v2-at-10"))
         // Nothing custom: no design at all, as before.
-        assertEquals(Triple(null, null, null), HudDesignStore.wireDesigns(HudLibrary()))
+        assertEquals(WireDesigns(null, null, null, null), HudDesignStore.wireDesigns(HudLibrary()))
     }
 
     @Test fun `a library with an unreadable v2 template cannot be validated (and so never saved)`() {

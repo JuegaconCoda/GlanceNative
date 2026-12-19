@@ -30,6 +30,9 @@ class AppStringsTest {
         "hud_sample_footer", "hud_sample_caption_navigation", "hud_sample_caption_transit", "hud_sample_clock_24", "hud_sample_clock_12",
         "language_partial")
 
+    /** 19E.4: new texts with no 0.9.3 origin (the exit, roundabout and merge icons, and the editor note about them). */
+    private val newIn19e4 = setOf("icon_exit", "icon_roundabout", "icon_merge", "hud_delivery_icons")
+
     /** name -> text; plurals as name#quantity. Android escapes are resolved. */
     private fun texts(folder: File): Map<String, Text> {
         val out = linkedMapOf<String, Text>()
@@ -182,7 +185,7 @@ class AppStringsTest {
         }
         // Only the shared texts of src/main need an origin; other source sets keep their own texts.
         val main = texts(app.resolve("main/res/values-es")).keys
-        val uncovered = main.filter { it.substringBefore('#') !in before && it !in covered && it !in changedIn19e3 }
+        val uncovered = main.filter { it.substringBefore('#') !in before && it !in covered && it !in changedIn19e3 && it !in newIn19e4 }
         assertEquals("Spanish texts without a 0.9.3 origin", emptyList<String>(), uncovered)
     }
 

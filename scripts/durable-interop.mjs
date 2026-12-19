@@ -22,7 +22,7 @@ const send = async (url, options) => {
   if (lifecycle) {
     // The browser excludes this CORS-safelisted Accept value from its preflight.
     const allowedHeaders = Object.entries(options.headers)
-      .filter(([name, value]) => name.toLowerCase() !== 'accept' || !/^application\/json; ei-presentation=([3-9]|1[0-3])$/.test(value))
+      .filter(([name, value]) => name.toLowerCase() !== 'accept' || !/^application\/json; ei-presentation=([3-9]|1[0-4])$/.test(value))
       .map(([name]) => name.toLowerCase()).sort();
     const preflight = await fetch(endpoint, { method: 'OPTIONS', headers: { Origin: origin,
       'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': allowedHeaders.join(',') } });
@@ -49,8 +49,8 @@ if (presentation) {
   const expected = [false, true, true, false, true, false];
   for (const [step, hasBubble] of expected.entries()) {
     const { epoch, envelope } = await client.poll(ack, AbortSignal.timeout(8000));
-    assert.equal(envelope.protocol, 13);
-    // 19E.1: protocol 13 always carries the language and the 12/24 h setting (Kotlin fallback here: no app context).
+    assert.equal(envelope.protocol, 14);
+    // 19E.1: protocol 13 (and 14) always carries the language and the 12/24 h setting (Kotlin fallback here: no app context).
     assert.equal(envelope.presentation.locale, 'es'); assert.equal(envelope.presentation.clock, '24');
     assert.equal(envelope.presentation.contexts[0]?.template, 'WORKOUT');
     assert.equal(envelope.presentation.pin, 'n-001');
@@ -102,7 +102,7 @@ if (presentation) {
   ];
   for (const [index, [icon, expected]] of navigationCases.entries()) {
     const { epoch, envelope } = await client.poll(ack, AbortSignal.timeout(8000));
-    assert.equal(envelope.protocol, 13);
+    assert.equal(envelope.protocol, 14);
     if (receiver.syncPresentation(envelope.presentation)) receiver.redrawNext();
     await receiver.receive(JSON.stringify(envelope.content), async () => {});
     const frame = receiver.frame();

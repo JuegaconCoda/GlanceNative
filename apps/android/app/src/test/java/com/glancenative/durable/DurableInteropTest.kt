@@ -40,7 +40,7 @@ class DurableInteropTest {
             } }, { step.toLong() + 1 }, groupSummary = summary, groupKey = "chat-group".takeIf { source == chat })
         }
         DurableServer.openVersioned(auth, { true }, { epoch, ack, protocol ->
-            check(protocol == 13)
+            check(protocol == 14)
             when (val step = phase.getAndIncrement()) {
                 0 -> emit(step, workout, "training")
                 1 -> emit(step, chat, "summary", summary = true)

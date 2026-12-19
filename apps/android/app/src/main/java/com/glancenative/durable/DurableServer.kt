@@ -155,6 +155,8 @@ internal class DurableServer private constructor(
         repeat(2) {
             val revision = snapshotPolicyRevision
             val protocol = when (h["accept"]) {
+                // 14 (19E.4) = 13 + design icon slots for the exit, roundabout and merge glyphs (HudDesignStore.wire).
+                "application/json; ei-presentation=14" -> 14
                 // 13 (19E.1) = 12 + presentation.locale and presentation.clock.
                 "application/json; ei-presentation=13" -> 13
                 "application/json; ei-presentation=12" -> 12

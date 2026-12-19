@@ -185,7 +185,7 @@ async function page(options: Options = {}) {
     const { contexts, labels, ...presentation } = supplied ?? {};
     const protocol = options.design ? 10 : labels ? 9 : contexts ? 5 : supplied?.pages ? 4 : supplied ? (Object.hasOwn(presentation, 'primary') ? 3 : 2) : 1;
     const accept = headers.get('accept');
-    assert.match(accept ?? '', /^application\/json; ei-presentation=([3-9]|10|11|12|13)$/);
+    assert.match(accept ?? '', /^application\/json; ei-presentation=([3-9]|10|11|12|13|14)$/);
     const raw = JSON.stringify({ protocol, omitted: 0, gap: false, content: {
       build: 'EI-F8B-UNIVERSAL-01', session: v.epoch, ...(options.content?.() ?? { sequence: 0, cards: [] }),
     }, ...(supplied ? { presentation } : {}), ...(contexts || labels || options.design ? { contexts: contexts ?? [] } : {}),

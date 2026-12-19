@@ -734,6 +734,7 @@
     <string name="hud_delivery_pending">Saved on the phone. It will be sent to the G2 plugin when it connects.</string>
     <string name="hud_delivery_sent">Sent to the G2 plugin. If the glasses could not draw it, the plugin goes back to the original design and says so on its page.</string>
     <string name="hud_delivery_partial">Sent to the G2 plugin. The installed plugin applies the positions to each category, but the empty HUD uses the Notifications template. Update the plugin.</string>
+    <string name="hud_delivery_icons">Sent to the G2 plugin. The installed plugin does not know the exit, roundabout and merge icons and keeps their original look. Update the plugin.</string>
     <string name="hud_delivery_old">The installed plugin does not support free positions: the glasses use the compatible part or the original design. Update the plugin.</string>
     <string name="hud_template_name">Template name</string>
     <string name="hud_fix_overlaps">Fix the overlaps to save</string>
@@ -753,6 +754,9 @@
     <string name="icon_left">Left turn</string>
     <string name="icon_right">Right turn</string>
     <string name="icon_uturn">U-turn</string>
+    <string name="icon_exit">Exit</string>
+    <string name="icon_roundabout">Roundabout</string>
+    <string name="icon_merge">Merge</string>
     <string name="icon_arrival">Arrival</string>
     <string name="icon_bus">Bus</string>
     <string name="icon_train">Train</string>

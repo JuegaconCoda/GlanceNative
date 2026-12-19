@@ -29,12 +29,14 @@ export interface DailyPresentation {
   clock?: ClockFormat;
 }
 interface DailySnapshot { omitted: number; gap: boolean; content: ContentSnapshot }
-export type DailyEnvelope = DailySnapshot & ({ protocol: 1 } | { protocol: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13; presentation: DailyPresentation });
+export type DailyEnvelope = DailySnapshot & ({ protocol: 1 } | { protocol: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14; presentation: DailyPresentation });
 // 11 (19B.1A) = 10 + design v2 with the free-placement anchors. Older Android releases answer 1 and the client steps down.
 // 12 (19B.1A.1) = 11 + design v3 with the General master layout that every category without its own template inherits.
 // 13 (19E.1) = 12 + presentation.locale ("es" | "en") and presentation.clock ("12" | "24"). Android 0.9.x answers 1 and the
 // client steps down to 12, which never carries them.
-const CURRENT_PRESENTATION = 13;
+// 14 (19E.4) = 13 whose design may name the exit, roundabout and merge glyphs. Android 0.9.5 answers 1 to it and the
+// client steps down to 13; Android 0.9.6 sends those icon slots only to 14.
+const CURRENT_PRESENTATION = 14;
 
 function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new DurableFailure('protocol');
@@ -48,7 +50,7 @@ function integer(value: unknown, min: number, max: number): number {
 export function parseDailyEnvelope(raw: string): DailyEnvelope {
   if (new TextEncoder().encode(raw).length > 16000) throw new DurableFailure('protocol');
   const v = object(JSON.parse(raw));
-  const hasDesign = v.protocol === 10 || v.protocol === 11 || v.protocol === 12 || v.protocol === 13;
+  const hasDesign = v.protocol === 10 || v.protocol === 11 || v.protocol === 12 || v.protocol === 13 || v.protocol === 14;
   const hasLabels = v.protocol === 8 || v.protocol === 9 || hasDesign;
   const hasIcons = v.protocol === 6 || v.protocol === 7 || hasLabels;
   const keys = v.protocol === 1 ? 'content,gap,omitted,protocol' : hasDesign ?
@@ -60,7 +62,7 @@ export function parseDailyEnvelope(raw: string): DailyEnvelope {
   const snapshot = { gap: v.gap, omitted: integer(v.omitted, 0, 2_000_000_000),
     content: parseContentSnapshot(JSON.stringify(v.content), v.protocol === 9 || hasDesign ? EXTENDED_HABITUAL_LIMITS : HABITUAL_LIMITS) };
   if (v.protocol === 1) return { protocol: 1, ...snapshot };
-  if (v.protocol !== 2 && v.protocol !== 3 && v.protocol !== 4 && v.protocol !== 5 && v.protocol !== 6 && v.protocol !== 7 && v.protocol !== 8 && v.protocol !== 9 && v.protocol !== 10 && v.protocol !== 11 && v.protocol !== 12 && v.protocol !== 13)
+  if (v.protocol !== 2 && v.protocol !== 3 && v.protocol !== 4 && v.protocol !== 5 && v.protocol !== 6 && v.protocol !== 7 && v.protocol !== 8 && v.protocol !== 9 && v.protocol !== 10 && v.protocol !== 11 && v.protocol !== 12 && v.protocol !== 13 && v.protocol !== 14)
     throw new DurableFailure('protocol');
   const p = object(v.presentation);
   const fields = v.protocol >= 13 ? 'arrival,bubble,clock,locale,mode,pages,phoneBattery,pin,primary,queued'

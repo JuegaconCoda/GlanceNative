@@ -249,6 +249,7 @@ internal fun HudEditor(startIcon: String? = null, close: () -> Unit) {
                                 DesignDeliveryState.SENT -> InlineNote(stringResource(R.string.hud_delivery_sent), Tone.Ok)
                                 DesignDeliveryState.SENT_PARTIAL -> InlineNote(stringResource(R.string.hud_delivery_partial), Tone.Warning)
                                 DesignDeliveryState.PLUGIN_TOO_OLD -> InlineNote(stringResource(R.string.hud_delivery_old), Tone.Warning)
+                                DesignDeliveryState.SENT_WITHOUT_NEW_ICONS -> InlineNote(stringResource(R.string.hud_delivery_icons), Tone.Warning)
                                 DesignDeliveryState.ORIGINAL -> Unit
                             }
                             val categoryPixels = items.variants.find { it.id == items.icons["${category.name}/${category.icon}"] }?.pixels
@@ -318,9 +319,10 @@ private val hudErrors = setOf(R.string.hud_save_failed, R.string.hud_limit_varia
 
 private fun validOptionalName(name: String) = name.isBlank() || HudLibrary.validName(name.trim())
 
-@StringRes private fun iconNameRes(key: String): Int? = when (key) {
+@StringRes internal fun iconNameRes(key: String): Int? = when (key) {
     "weight" -> R.string.icon_weight; "rest" -> R.string.icon_rest; "clock" -> R.string.icon_clock; "check" -> R.string.icon_check
     "straight" -> R.string.icon_straight; "left" -> R.string.icon_left; "right" -> R.string.icon_right; "uturn" -> R.string.icon_uturn
+    "exit" -> R.string.icon_exit; "roundabout" -> R.string.icon_roundabout; "merge" -> R.string.icon_merge
     "arrival" -> R.string.icon_arrival; "bus" -> R.string.icon_bus; "train" -> R.string.icon_train; "metro" -> R.string.icon_metro; "stop" -> R.string.icon_stop
     "message" -> R.string.icon_message; "call" -> R.string.icon_call; "timer" -> R.string.icon_timer; "media" -> R.string.icon_media
     "notice" -> R.string.icon_notice; "bank" -> R.string.icon_bank; "calendar" -> R.string.icon_calendar; "tasks" -> R.string.icon_tasks; "car" -> R.string.icon_car

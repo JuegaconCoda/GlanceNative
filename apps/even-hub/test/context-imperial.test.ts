@@ -37,12 +37,12 @@ test('case F negatives: look-alikes are not a distance (the turn is still drawn,
   }
 });
 
-test('case G: exit, roundabout and merge get their own label and the straight arrow; a side is allowed, a heading is not', () => {
+test('case G: exit, roundabout and merge get their own label and (19E.4) their own icon; a side is allowed, a heading is not', () => {
   const expected = { exit: ['Toma la salida', 'Take the exit'], roundabout: ['Rotonda', 'Roundabout'], merge: ['Incorpórate', 'Merge'] } as const;
   for (const [maneuver, [es, en]] of Object.entries(expected)) for (const direction of [undefined, 'left', 'right']) {
     const item = nav({ MANEUVER: maneuver, ...(direction && { DIRECTION: direction }), DISTANCE: '1 mi', INSTRUCTION: 'Synthetic', NEXT_POINT: 'Example City' });
     const view = contextualView(bare, item, true, true)!;
-    assert.deepEqual([view.icon, view.label, view.lines[0], view.lines.at(-1)], ['straight', es, '1 mi', 'Example City'], `${maneuver} ${direction}`);
+    assert.deepEqual([view.icon, view.label, view.lines[0], view.lines.at(-1)], [maneuver, es, '1 mi', 'Example City'], `${maneuver} ${direction}`);
     assert.equal(inEnglish(() => contextualView(bare, item, true, true))!.label, en);
     assert.equal(contextualView(bare, nav({ MANEUVER: maneuver, DIRECTION: 'north', INSTRUCTION: 'Synthetic' }), false, true), undefined);
   }

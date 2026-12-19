@@ -33,7 +33,7 @@ class HudIconChoicesTest {
 
     @Test fun `case A navigation offers only navigation icons and ends with show all`() {
         val list = choices(HudCategory.NAVIGATION)
-        assertEquals(listOf("straight", "left", "right", "uturn", "arrival", "stop"), keys(list))
+        assertEquals(listOf("straight", "left", "right", "uturn", "exit", "roundabout", "merge", "arrival", "stop"), keys(list))
         assertTrue(list.none { it is IconChoice.Icon && it.foreign })
         assertEquals(IconChoice.ShowAll, list.last())
     }
@@ -59,7 +59,7 @@ class HudIconChoicesTest {
         val list = choices(HudCategory.NAVIGATION, selected = "bus", assigned = listOf("bus"))
         assertEquals(IconChoice.Icon("bus", foreign = true), list.filterIsInstance<IconChoice.Icon>().last())
         assertEquals(1, list.count { it is IconChoice.Icon && it.foreign })
-        assertEquals(listOf("straight", "left", "right", "uturn", "arrival", "stop", "bus"), keys(list))
+        assertEquals(listOf("straight", "left", "right", "uturn", "exit", "roundabout", "merge", "arrival", "stop", "bus"), keys(list))
         // a selected foreign icon that is not assigned is shown too: the view filter never hides what is in use
         assertTrue("weight" in keys(choices(HudCategory.NAVIGATION, selected = "weight")))
     }
@@ -89,9 +89,23 @@ class HudIconChoicesTest {
             ".....##.....", "....####....", "...######...", "..########..", ".##########.",
             ".....##.....", ".....##.....", ".....##.....", ".....##.....", ".....##.....", ".....##.....", "............"), rows("straight"))
         assertEquals("row 6, columns 2 and 3", "..", rows("straight")[5].substring(1, 3))
-        val others = catalog.filter { it != "straight" }.sorted().joinToString("") { key -> "$key:${(0 until 12).joinToString(",") { glyphs.getValue(key)[it].toString() }};" }
+        // 19E.4: exit, roundabout and merge are new (case F below); every icon that existed before keeps its pixels.
+        val others = catalog.filter { it != "straight" && it !in GLYPHS_SINCE_14 }.sorted().joinToString("") { key -> "$key:${(0 until 12).joinToString(",") { glyphs.getValue(key)[it].toString() }};" }
         assertEquals("d56965863fb7856e5de265af11e1ebc6e8d4974c90f92adf55512b382655847b",
             MessageDigest.getInstance("SHA-256").digest(others.toByteArray()).joinToString("") { "%02x".format(it) })
+    }
+
+    // 19E.4: own icons for exit, roundabout and merge, drawn on the same 12 x 12 grid with 2-pixel strokes.
+    @Test fun `case F 19E4 exit roundabout and merge have their own icons, offered under Navigation`() {
+        fun rows(key: String) = List(12) { y -> (0 until 12).joinToString("") { x -> if (glyphs.getValue(key)[y] and (1 shl (11 - x)) != 0) "#" else "." } }
+        assertEquals(listOf("..##..#####.", "..##..#####.", "..##...####.", "..##..##.##.", "..##.##.....", "..####......",
+            "..##........", "..##........", "..##........", "..##........", "..##........", "............"), rows("exit"))
+        assertEquals(listOf(".....##.....", "....####....", "...######...", ".....##.....", "...######...", "..##....##..",
+            ".##......##.", ".##......##.", ".##......##.", "..##....##..", "...######...", "............"), rows("roundabout"))
+        assertEquals(listOf("......##....", ".....####...", "....######..", "......##....", "......##....", "......##....",
+            "....####....", "...##.##....", "..##..##....", ".##...##....", "##....##....", "............"), rows("merge"))
+        assertTrue(keys(choices(HudCategory.NAVIGATION)).containsAll(GLYPHS_SINCE_14))
+        for (key in GLYPHS_SINCE_14) assertTrue("$key has a name", com.glancenative.TestStrings.es(checkNotNull(iconNameRes(key))).isNotBlank())
     }
 
     @Test fun `case H a copy saved from the old straight icon is the user's and stays valid and untouched`() {

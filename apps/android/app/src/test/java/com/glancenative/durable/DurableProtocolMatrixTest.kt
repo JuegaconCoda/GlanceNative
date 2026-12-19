@@ -12,7 +12,8 @@ import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 
 /**
- * Characterizes the protocol 1-13 window (13 = 12 + presentation.locale/clock, 19E.1) as the Android side implements it today
+ * Characterizes the protocol 1-14 window (13 = 12 + presentation.locale/clock, 19E.1; 14 = 13 whose design may name the exit,
+ * roundabout and merge glyphs, 19E.4) as the Android side implements it today
  * (the plugin side is apps/even-hub/test/protocol-compatibility.test.ts).
  * It does not retire or add versions. All data is synthetic.
  */
@@ -38,18 +39,18 @@ class DurableProtocolMatrixTest {
         return get(server, "/daily/v1/snapshot", if (accept == null) headers else headers + ("Accept" to accept))
     }
 
-    @Test fun `Accept negotiates exactly versions 1 to 13 and every other value falls back to protocol 1`() {
+    @Test fun `Accept negotiates exactly versions 1 to 14 and every other value falls back to protocol 1`() {
         val pair = DurablePair.create()
         val reads = CopyOnWriteArrayList<Int>()
         DurableServer.openVersioned(DurableAuthenticator(pair, { 0 }, { "null" }, { true }), { true }, { _, _, requested ->
             reads.add(requested); """{"protocol":$requested}"""
         }, 0).use { server ->
-            for (version in 2..13) assertEquals("""{"protocol":$version}""", snapshot(server, pair, "application/json; ei-presentation=$version").body)
+            for (version in 2..14) assertEquals("""{"protocol":$version}""", snapshot(server, pair, "application/json; ei-presentation=$version").body)
             // Unknown, malformed or differently spelled values are not interpreted as a newer or older version.
             val fallbacks = listOf(null, "application/json", "application/json; ei-presentation=1", "application/json; ei-presentation=0",
-                "application/json; ei-presentation=14", "application/json; ei-presentation=013", "application/json; ei-presentation=04", "Application/JSON; ei-presentation=10", "application/json;ei-presentation=10", "text/plain", "*/*")
+                "application/json; ei-presentation=15", "application/json; ei-presentation=014", "application/json; ei-presentation=04", "Application/JSON; ei-presentation=10", "application/json;ei-presentation=10", "text/plain", "*/*")
             for (accept in fallbacks) assertEquals("Accept=$accept", """{"protocol":1}""", snapshot(server, pair, accept).body)
-            assertEquals((2..13).toList() + List(fallbacks.size) { 1 }, reads.toList())
+            assertEquals((2..14).toList() + List(fallbacks.size) { 1 }, reads.toList())
         }
     }
 
@@ -70,7 +71,7 @@ class DurableProtocolMatrixTest {
         }
         emit(workout, "w1", "Ejercicio: Sentadilla de prueba"); emit(chat, "c1", "Mensaje sintético")
         val epoch = "a".repeat(32)
-        val rows = (1..13).map { protocol ->
+        val rows = (1..14).map { protocol ->
             val projected = projectDurableSnapshot(session, epoch, 0, false, protocol, 61,
                 appLabel = { frame -> "App ${frame.alias}" }, design = null,
                 environment = com.glancenative.PresentationEnvironment.of("en", false))
@@ -91,7 +92,7 @@ class DurableProtocolMatrixTest {
             assertEquals("v$protocol locale", protocol >= 13, body.contains("\"locale\":"))
             assertEquals("v$protocol clock", protocol >= 13, body.contains("\"clock\":"))
         }
-        val v13 = rows.last().second
+        val v13 = rows.first { it.first == 13 }.second
         assertTrue(v13.substringAfter("\"presentation\":").take(400), v13.contains(",\"locale\":\"en\",\"clock\":\"12\"}"))
         val root = File(checkNotNull(System.getProperty("ei.repoRoot")))
         val file = File.createTempFile("ei-protocol-matrix", ".json").apply { deleteOnExit() }
@@ -102,7 +103,7 @@ class DurableProtocolMatrixTest {
         if (!process.waitFor(30, TimeUnit.SECONDS)) { process.destroyForcibly(); fail("Receiver parser check exceeded its deadline") }
         val output = process.inputStream.bufferedReader().readText().take(4000)
         assertEquals(output, 0, process.exitValue())
-        for (protocol in 1..13) assertTrue("missing PASS for v$protocol in: $output", output.contains("PASS: v$protocol "))
+        for (protocol in 1..14) assertTrue("missing PASS for v$protocol in: $output", output.contains("PASS: v$protocol "))
         assertFalse(output.contains("Sentadilla"))
         session.close()
     }

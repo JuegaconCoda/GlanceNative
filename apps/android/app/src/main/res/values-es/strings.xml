@@ -733,6 +733,7 @@
     <string name="hud_delivery_pending">Guardado en el teléfono. Se enviará al plugin de las G2 cuando se conecte.</string>
     <string name="hud_delivery_sent">Enviado al plugin de las G2. Si las gafas no pudieran dibujarlo, el plugin vuelve al diseño original y lo indica en su página.</string>
     <string name="hud_delivery_partial">Enviado al plugin de las G2. El plugin instalado aplica las posiciones a cada categoría, pero el HUD vacío usa la plantilla de Notificaciones. Actualiza el plugin.</string>
+    <string name="hud_delivery_icons">Enviado al plugin de las G2. El plugin instalado no conoce los iconos de salida, rotonda e incorporación y los deja con su aspecto original. Actualiza el plugin.</string>
     <string name="hud_delivery_old">El plugin instalado no admite posiciones libres: las gafas usan la parte compatible o el diseño original. Actualiza el plugin.</string>
     <string name="hud_template_name">Nombre de la plantilla</string>
     <string name="hud_fix_overlaps">Corrige las superposiciones para guardar</string>
@@ -752,6 +753,9 @@
     <string name="icon_left">Giro izquierdo</string>
     <string name="icon_right">Giro derecho</string>
     <string name="icon_uturn">Cambio de sentido</string>
+    <string name="icon_exit">Salida</string>
+    <string name="icon_roundabout">Rotonda</string>
+    <string name="icon_merge">Incorporación</string>
     <string name="icon_arrival">Llegada</string>
     <string name="icon_bus">Autobús</string>
     <string name="icon_train">Tren</string>
