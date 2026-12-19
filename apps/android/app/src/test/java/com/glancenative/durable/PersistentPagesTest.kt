@@ -244,4 +244,18 @@ class PersistentPagesTest {
         assertEquals(initial, live.presentation().pages)
         assertEquals(1L, live.displaced)
     }
+
+    // D18 Q5 (19E.4): when the bounded table is full, the bubble on the glasses is never the one evicted.
+    @Test fun `a full identity table never evicts the bubble being read`() {
+        val sources = (1..LocalContentSession.MAX_APPS).map { "org.example.app$it" }
+        val live = session(sources.associateWith { allowed })
+        val reading = sources.mapIndexed { index, source -> live.emit(source, "k$index") }.first()
+        assertEquals(reading, live.presentation().bubble?.notice)
+        assertEquals(LocalContentSession.MAX_IDENTITIES, live.transmittable().size)
+        // One more notification than the table holds: the oldest one that is not on screen makes room.
+        live.emit(sources[2], "overflow")
+        assertEquals(reading, live.presentation().bubble?.notice)
+        assertTrue("the bubble being read is still projected", live.transmittable().any { it.occurrence == reading })
+        assertEquals(LocalContentSession.MAX_IDENTITIES, live.transmittable().size)
+    }
 }

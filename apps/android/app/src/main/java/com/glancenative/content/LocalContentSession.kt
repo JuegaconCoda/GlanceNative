@@ -350,11 +350,13 @@ internal class LocalContentSession(
         if (known == null && identities.size >= MAX_IDENTITIES) {
             if (!habitual) { close("LIMIT_REACHED"); return }
             val display = presentation()
-            val protected = display.pages + listOfNotNull(display.primary)
+            // D18 Q5 (19E.4): the bubble the user is reading is protected like the pages and the main card, so a full table
+            // never evicts it while it is on the glasses; the oldest other notification makes room instead.
+            val protected = display.pages + listOfNotNull(display.primary, display.bubble?.notice)
             val preferred = latest.values.filter { it.occurrence !in protected }
             val retired = identities.values.firstOrNull { it !in active }
                 ?: preferred.minByOrNull { it.receivedMs }?.alias
-                ?: latest.values.firstOrNull { it.content.source == sourcePackage && it.groupSummary && !groupSummary }?.alias
+                ?: preferred.firstOrNull { it.content.source == sourcePackage && it.groupSummary && !groupSummary }?.alias
             if (retired == null) { displaced++; return }
             val projected = latest[retired]?.content?.source?.let { policies[it]?.transmit } == true
             if (projected) { wireSequence++; if (retired in active) displaced++ }
