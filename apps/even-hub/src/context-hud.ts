@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import type { ContentCard } from './content-sync-model';
 import { authorizedCopy, authorizedTexts } from './generic-card';
 import { t } from './i18n';

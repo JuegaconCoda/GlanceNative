@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 /**
  * Persisted daily reception preference (`<namespace>.durable-preferences.v1`), extracted unchanged from daily.ts
  * in phase 18.5B-7. The stored value is exactly `{"auto":<boolean>,"hidden":<boolean>}`.

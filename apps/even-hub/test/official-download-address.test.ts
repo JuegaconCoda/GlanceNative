@@ -35,8 +35,12 @@ test('no navigable element is added: no anchor, href, target, window.open or loc
 
 test('app.json: the network whitelist and permissions are unchanged and no domain was added', () => {
   const manifest = JSON.parse(readFileSync(new URL('../app.official.json', import.meta.url), 'utf8'));
-  assert.deepEqual(manifest.permissions, [{ name: 'network', desc: 'Vínculo revocable con GlanceNative para Android en el mismo teléfono.', whitelist: ['http://127.0.0.1:4179'] }]);
-  assert.equal(manifest.version, '0.1.20');
+  // 1.0.0 (19E.4): the description is in English, the listing language; the whitelist is still loopback only.
+  assert.deepEqual(manifest.permissions, [{ name: 'network',
+    desc: 'Revocable local link to the GlanceNative Android app on this same phone (127.0.0.1 only, never the internet).',
+    whitelist: ['http://127.0.0.1:4179'] }]);
+  assert.ok(manifest.permissions[0].desc.length >= 1 && manifest.permissions[0].desc.length <= 300);
+  assert.equal(manifest.version, '1.0.0');
   assert.equal(manifest.package_id, 'com.glancenative.hub');
 });
 

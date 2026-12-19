@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 /** The native image channel expects two grayscale pixels per byte, left pixel first. */
 export function gray4(width: number, height: number) {
   const bytes = new Uint8Array(width * height / 2);

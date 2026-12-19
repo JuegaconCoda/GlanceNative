@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import catalog from '../../android/app/src/main/assets/presentation/hud.json';
 import type { ContextIcon, TemplateId } from './context-hud';
 import { validPlacement, type HudLayoutV1, type HudLayoutV2 } from './hud-placement';

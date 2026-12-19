@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import { SnapshotReceiver } from './notification-sync-model';
 
 export const CONTENT_BUILD = 'EI-F8B-UNIVERSAL-01';

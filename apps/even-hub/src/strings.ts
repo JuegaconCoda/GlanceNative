@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 /**
  * Phase 19E.3: every fixed text of the Official plugin (phone page and glasses), in Spanish and English.
  *

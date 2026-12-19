@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 // Verified HTML transformations used by vite.config.ts (phase 18.5B-4C).
 //
 // The substitutions are the same ones the build always applied. What changed is that every mandatory one now

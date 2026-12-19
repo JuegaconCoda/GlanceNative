@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import { t } from './i18n';
 
 /** Startup diagnostics contain only fixed phases/codes, never host errors or payloads. */

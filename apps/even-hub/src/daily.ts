@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import { waitForEvenAppBridge, CreateStartUpPageContainer, RebuildPageContainer, TextContainerProperty, TextContainerUpgrade, ImageContainerProperty, ImageRawDataUpdate, ImageRawDataUpdateResult, OsEventTypeList, DeviceModel, DeviceConnectType, type DeviceStatus } from '@evenrealities/even_hub_sdk';
 import { initializePage, startupFailureMessage } from './page-startup';
 import { inputType } from './gestures';

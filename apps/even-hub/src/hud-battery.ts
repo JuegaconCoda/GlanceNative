@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import { gray4 } from './hud-gray4';
 
 export type BatteryLabel = 'G' | 'R' | 'M';

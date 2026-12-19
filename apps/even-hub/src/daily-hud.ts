@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import { ContentReceiver } from './content-sync-model';
 import { authorizedCopy } from './generic-card';
 import type { DailyPresentation } from './durable-client';

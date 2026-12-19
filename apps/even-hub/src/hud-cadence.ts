@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import type { HudFrame } from './daily-hud';
 
 /** Keep the signed receiver responsive without redrawing stable content. */

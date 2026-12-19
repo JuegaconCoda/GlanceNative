@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import catalog from '../../android/app/src/main/assets/presentation/hud.json';
 
 /**

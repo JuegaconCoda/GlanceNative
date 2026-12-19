@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import { OsEventTypeList } from '@evenrealities/even_hub_sdk';
 import type { EvenHubEvent } from '@evenrealities/even_hub_sdk';
 

@@ -1,8 +1,8 @@
 {
   "package_id": "com.glancenative.hub",
   "name": "GlanceNative",
-  "tagline": "GlanceNative for Even G2",
-  "description": "GlanceNative for Even G2 muestra en las gafas Even G2 las notificaciones de Android que autorices, con filtros de privacidad, presentación contextual y un HUD personalizable. Proyecto independiente, sin afiliación con Even Realities.",
+  "tagline": "Your chosen Android notifications on the G2",
+  "description": "GlanceNative shows on the G2 glasses the Android notifications you choose, with privacy filters, contextual cards (messages, navigation, workout rests, transit) and a customizable HUD. It needs the free GlanceNative Android app on the same phone: github.com/JuegaconCoda/GlanceNative/releases/latest. Without it, the plugin offers a demo with invented data. Independent open-source project (GPL-3.0-only), not affiliated with Even Realities.",
   "icon": "official.png",
   "distribution": "private"
 }

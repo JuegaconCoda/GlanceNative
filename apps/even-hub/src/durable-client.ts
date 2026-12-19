@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import { DurablePair, DURABLE_API, durableMessage, randomNonce, digest } from './durable-pair';
 import { parseContentSnapshot, HABITUAL_LIMITS, EXTENDED_HABITUAL_LIMITS, type ContentSnapshot } from './content-sync-model';
 import { configuredIcons, legacyConfiguredIcons, parseHudContexts, type ConfiguredIcon, type HudContext } from './context-hud';

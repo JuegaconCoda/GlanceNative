@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import type { ContextIcon } from './context-hud';
 import { gray4 } from './hud-gray4';
 import hud from '../../android/app/src/main/assets/presentation/hud.json';

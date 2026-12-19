@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 /**
  * Phase 19E.1: language and clock format of the plugin.
  *

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import { ContentReceiver, type ContentCard, type FieldValue } from './content-sync-model';
 import { t, tn } from './i18n';
 export interface Presentation { density: 'compact' | 'expanded'; notices: boolean }

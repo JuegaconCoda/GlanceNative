@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import type { DailyEnvelope } from './durable-client';
 import type { HudFrame } from './daily-hud';
 import { t } from './i18n';

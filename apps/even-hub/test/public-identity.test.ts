@@ -21,11 +21,17 @@ test('the Official plugin manifest has its own registration, loopback origin and
   assert.equal(manifest.min_sdk_version, '0.0.16');
 });
 
-test('the listing names the edition and states independence from Even Realities', () => {
-  const listing = json('listing.official.json');
-  assert.equal(listing.tagline, 'GlanceNative for Even G2');
-  assert.ok(listing.name.length <= 20 && listing.tagline.length <= 50);
-  assert.match(listing.description, /sin afiliación con Even Realities/);
+test('1.0.0 (19E.4): English listing within the Even Hub limits, naming the Android app, the demo and independence', () => {
+  const listing = json('listing.official.json'), manifest = json('app.official.json');
+  assert.equal(manifest.version, '1.0.0');
+  assert.deepEqual(manifest.supported_languages, ['en', 'es']);
+  assert.equal(listing.tagline, 'Your chosen Android notifications on the G2');
+  assert.ok(listing.name.length <= 20 && listing.tagline.length >= 1 && listing.tagline.length <= 50 && listing.description.length <= 2000);
+  assert.doesNotMatch(listing.name + listing.tagline, /even/i);
+  assert.match(listing.description, /not affiliated with Even Realities/);
+  assert.match(listing.description, /github\.com\/JuegaconCoda\/GlanceNative\/releases\/latest/);
+  assert.match(listing.description, /demo with invented data/);
+  assert.match(listing.description, /GPL-3\.0-only/);
 });
 
 test('the HUD and page texts use the GlanceNative brand', () => {

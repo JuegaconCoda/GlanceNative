@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 export const DURABLE_API = 'http://127.0.0.1:4179/daily/v1';
 function keys(namespace: string) {
   return { pair: `${namespace}.durable-pair.v1`, preferences: `${namespace}.durable-preferences.v1` };
