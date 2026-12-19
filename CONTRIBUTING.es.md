@@ -19,6 +19,7 @@ El proyecto tiene licencia `GPL-3.0-only` ([LICENSE](LICENSE)). Al enviar una co
 
 1. Crea una rama desde `main`, un tema por rama, con commits pequeños que expliquen el porqué.
 2. Ejecuta las pruebas de [docs/building.md](docs/building.md) y añade una para lo que cambies.
+   Antes de hacer push, ejecuta `node scripts/check-before-push.mjs` (o instálalo como hook: [building.md](docs/building.md#4-check-before-push)).
 3. Actualiza la documentación y [CHANGELOG.es.md](CHANGELOG.es.md) si el usuario lo va a notar.
 
 **Estilo:** sigue el código que rodea tu cambio. Kotlin con el estilo oficial; TypeScript en modo estricto; mejor funciones puras con pruebas.

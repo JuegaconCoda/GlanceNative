@@ -12,6 +12,8 @@
   "scripts": {
     "build:official": "npm run build:official --workspace apps/even-hub",
     "pack:official": "npm run pack:official --workspace apps/even-hub",
-    "test": "npm run test --workspace apps/even-hub"
+    "test": "npm run test --workspace apps/even-hub",
+    "check:push": "node scripts/check-before-push.mjs",
+    "test:push-check": "node --test scripts/check-before-push.test.mjs"
   }
 }

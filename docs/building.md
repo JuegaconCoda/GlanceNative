@@ -53,6 +53,26 @@ npm run pack:official    # apps/even-hub/glancenative-official.ehpk
 
 Publishing the package is the maintainer's task and is subject to Even Hub's terms.
 
+## 4. Check before push
+
+`scripts/check-before-push.mjs` (Node; `scripts/check-before-push.ps1` is the same from PowerShell) refuses anything that must not be published: key and certificate files, signing settings, build outputs, private keys and keystores by content (JKS, JCEKS, PKCS#12, DER and base64), also in UTF-16 and binary files, passwords and tokens, personal paths (`C:\Users\<name>`), the name of the current Windows user (read from the environment at run time), plugin identifiers other than the Official ones and, with a private patterns file (below), development-only identifiers and references to private material. Its exceptions are listed, with their reasons, in the script. It contains no secret.
+
+```sh
+node scripts/check-before-push.mjs             # current tree
+node scripts/check-before-push.mjs --history   # every commit of every ref
+node --test scripts/check-before-push.test.mjs # one trap file per rule
+```
+
+Git hooks are not cloned, so install it as a `pre-push` hook in every new clone (again after re-cloning):
+
+```sh
+node scripts/check-before-push.mjs --install-hook
+```
+
+The hook checks the commits and annotated tags being pushed (content, authors, taggers and messages) and the published tree, and blocks the push if it finds anything. Private names (of repositories, folders, internal builds or registrations) are never written in the public script: keep them, one regular expression per line (`#` comments, `cs:` for a case-sensitive line), in a file outside the repository and passed with `--patterns <file>` (also to `--install-hook`) or `GN_PRIVATE_PATTERNS_FILE`. If that file is missing the hook refuses every push (exit code 2), so reinstall it after moving it.
+
+Limits: it reads files as stored; a key that is compressed, hex-encoded or otherwise transformed is not recognized by its content (only by its name). It is a safety net, not a substitute for reviewing what you commit.
+
 ## What the tests cover
 
 - **Android:** levels L0–L4, classifier, rules and filters, stored formats and migrations, signed protocol against the plugin's real client, HUD, reconnection and first steps.

@@ -19,6 +19,7 @@ The project is licensed under `GPL-3.0-only` ([LICENSE](LICENSE)). By sending a 
 
 1. Branch from `main`, one topic per branch, small commits that explain why.
 2. Run the tests in [docs/building.md](docs/building.md) and add one for what you change.
+   Before pushing, run `node scripts/check-before-push.mjs` (or install it as a hook: [building.md](docs/building.md#4-check-before-push)).
 3. Update the documentation and [CHANGELOG.md](CHANGELOG.md) if users will notice.
 
 **Style:** follow the code around your change. Kotlin official style; TypeScript in strict mode; prefer pure functions with tests.
