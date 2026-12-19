@@ -18,7 +18,7 @@ import { localizePage } from './page-text';
 import type { StringKey } from './strings';
 import './daily.css';
 
-const densityKey = 'com.evenintelligence.official.hub.durable-density.v1';
+const densityKey = 'com.glancenative.hub.durable-density.v1';
 // 18.8: own key, like the density, so the strict reception preferences format is untouched and older plugins ignore it.
 // Derived from the preferences key.
 const motionKey = PREFERENCES_STORAGE_KEY.replace(/\.durable-preferences\.v1$/u, '.durable-motion.v1');

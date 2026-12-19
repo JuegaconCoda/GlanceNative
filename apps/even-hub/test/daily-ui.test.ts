@@ -222,7 +222,7 @@ async function page(options: Options = {}) {
 }
 
 // Each variant's own detail key, derived from its pairing key as the page does.
-const densityKey = (official: boolean) => official ? 'com.evenintelligence.official.hub.durable-density.v1'
+const densityKey = (official: boolean) => official ? 'com.glancenative.hub.durable-density.v1'
   : PAIR_STORAGE_KEY.replace(/\.durable-pair\.v1$/u, '.durable-density.v1');
 
 async function connectedPage(options: Options = {}) {
@@ -234,8 +234,8 @@ async function connectedPage(options: Options = {}) {
 
 test('Other and Official keep a valid link and require manual connection when preferences cannot be read', async () => {
   for (const official of [true]) {
-    const pairKey = official ? 'com.evenintelligence.official.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
-    const preferenceKey = official ? 'com.evenintelligence.official.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
+    const pairKey = official ? 'com.glancenative.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
+    const preferenceKey = official ? 'com.glancenative.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
     const savedCode = official ? officialCode : code;
     for (const preferences of ['missing', 'invalid', 'rejected']) {
       const storage = new Map([[pairKey, savedCode]]);
@@ -261,8 +261,8 @@ test('stored preferences outside the exact format are treated as unreadable; key
   const rejected = [valid.slice(0, -1) + ',"x":1}', '{"auto":"yes","hidden":false}', '{"auto":true}', 'null', '[]',
     valid + ' '.repeat(129 - valid.length)];
   for (const official of [true]) {
-    const pairKey = official ? 'com.evenintelligence.official.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
-    const preferenceKey = official ? 'com.evenintelligence.official.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
+    const pairKey = official ? 'com.glancenative.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
+    const preferenceKey = official ? 'com.glancenative.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
     const savedCode = official ? officialCode : code;
     for (const stored of rejected) {
       const p = await page({ official, storage: new Map([[pairKey, savedCode], [preferenceKey, stored]]), network: true });
@@ -322,8 +322,8 @@ test('controls(): visible phone state across the session lifecycle in Other and 
       assert.equal(ui(insecure).save, true);
     } finally { insecure.close(); }
 
-    const pairKey = official ? 'com.evenintelligence.official.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
-    const preferenceKey = official ? 'com.evenintelligence.official.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
+    const pairKey = official ? 'com.glancenative.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
+    const preferenceKey = official ? 'com.glancenative.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
     const p = await connectedPage({ official, deviceInfo: { model: 'g2', sn, status: { sn, connectType: 'connected' } },
       storage: new Map([[pairKey, official ? officialCode : code], [preferenceKey, '{"auto":true,"hidden":false}']]) });
     try {
@@ -500,8 +500,8 @@ test('Other and Official return from a standalone rest alert on a presentation-o
   const end = { ...sample, id: 'n-002', version: 2 };
   for (const official of [true]) {
     let ended = true;
-    const pairKey = official ? 'com.evenintelligence.official.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
-    const preferenceKey = official ? 'com.evenintelligence.official.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
+    const pairKey = official ? 'com.glancenative.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
+    const preferenceKey = official ? 'com.glancenative.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
     const storage = new Map([[pairKey, official ? officialCode : code], [preferenceKey, '{"auto":true,"hidden":false}']]);
     const p = await connectedPage({
       official, storage,
@@ -528,8 +528,8 @@ test('Other and Official return from a standalone rest alert on a presentation-o
 test('Other and Official resume into the latest mode without repainting an in-flight older phase', async () => {
   const { cards: [sample] } = contextFixture();
   for (const official of [true]) {
-    const pairKey = official ? 'com.evenintelligence.official.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
-    const preferenceKey = official ? 'com.evenintelligence.official.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
+    const pairKey = official ? 'com.glancenative.hub.durable-pair.v1' : PAIR_STORAGE_KEY;
+    const preferenceKey = official ? 'com.glancenative.hub.durable-preferences.v1' : PREFERENCES_STORAGE_KEY;
     const storage = new Map([[pairKey, official ? officialCode : code], [preferenceKey, '{"auto":true,"hidden":true}']]);
     let sequence = 1;
     let hold: Promise<void> | undefined;
@@ -1151,7 +1151,7 @@ for (const official of [true]) test(`${official ? 'Official' : 'Other'} starts i
   const text = 'Contenido sintético largo. '.repeat(8), sample = contentFixture().cards[0];
   const content = () => ({ sequence: 1, cards: [{ ...sample, version: 1,
     fields: { ...sample.fields, TEXT: { access: 'ACCESSIBLE', values: [text], truncated: false } } }] });
-  const keys = official ? { pair: 'com.evenintelligence.official.hub.durable-pair.v1', preferences: 'com.evenintelligence.official.hub.durable-preferences.v1' }
+  const keys = official ? { pair: 'com.glancenative.hub.durable-pair.v1', preferences: 'com.glancenative.hub.durable-preferences.v1' }
     : { pair: PAIR_STORAGE_KEY, preferences: PREFERENCES_STORAGE_KEY };
   const key = densityKey(official);
   const base = () => new Map([[keys.pair, official ? officialCode : code], [keys.preferences, '{"auto":true,"hidden":false}']]);
@@ -1168,7 +1168,7 @@ for (const official of [true]) test(`${official ? 'Official' : 'Other'} starts i
   }
 });
 for (const official of [true]) test(`19E.3 case C (${official ? 'Official' : 'Other'}): a stored English environment turns the page and the glasses to English`, async () => {
-  const prefix = official ? 'com.evenintelligence.official.hub' : PAIR_STORAGE_KEY.replace(/\.durable-pair\.v1$/u, '');
+  const prefix = official ? 'com.glancenative.hub' : PAIR_STORAGE_KEY.replace(/\.durable-pair\.v1$/u, '');
   const storage = new Map([[`${prefix}.durable-pair.v1`, official ? officialCode : code],
     [`${prefix}.durable-preferences.v1`, '{"auto":false,"hidden":false}'], [`${prefix}.durable-locale.v1`, '{"clock":"24","locale":"en"}']]);
   const p = await page({ official, storage, network: false });
@@ -1206,7 +1206,7 @@ for (const official of [true]) test(`${official ? 'Official' : 'Other'} detail c
   const text = 'Contenido sintético largo. '.repeat(8), sample = contentFixture().cards[0];
   const content = () => ({ sequence: 1, cards: [{ ...sample, version: 1,
     fields: { ...sample.fields, TEXT: { access: 'ACCESSIBLE', values: [text], truncated: false } } }] });
-  const keys = official ? { pair: 'com.evenintelligence.official.hub.durable-pair.v1', preferences: 'com.evenintelligence.official.hub.durable-preferences.v1' }
+  const keys = official ? { pair: 'com.glancenative.hub.durable-pair.v1', preferences: 'com.glancenative.hub.durable-preferences.v1' }
     : { pair: PAIR_STORAGE_KEY, preferences: PREFERENCES_STORAGE_KEY };
   const key = densityKey(official);
   const storage = new Map([[keys.pair, official ? officialCode : code], [keys.preferences, '{"auto":true,"hidden":false}'], [key, 'compact']]);

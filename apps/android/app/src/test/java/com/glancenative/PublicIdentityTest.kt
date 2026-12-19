@@ -25,6 +25,15 @@ class PublicIdentityTest {
         assertTrue(gradle.contains("""namespace = "com.glancenative""""))
     }
 
+    // 19E.4 (D20): the plugin moved from com.evenintelligence.official.hub (0.1.20) to com.glancenative.hub (1.0.0). The
+    // link never depends on that id (it is proven by the pairing keys and pinned to the WebView origin), so the app works
+    // with both plugins during the transition. A source that starts to filter by either id fails here.
+    @Test fun `the link accepts both Even Hub plugin ids because it never reads them`() {
+        val offenders = app.resolve("src/main").walkTopDown().filter { it.isFile && it.extension in setOf("kt", "xml", "json") }
+            .filter { file -> file.readText().let { it.contains("official.hub") || it.contains("glancenative.hub") } }.map { it.name }.toList()
+        assertEquals(emptyList<String>(), offenders)
+    }
+
     @Test fun `visible names and links`() {
         val strings = app.resolve("src/main/res/values/strings.xml").readText()
         assertTrue(strings.contains(""">GlanceNative</string>"""))

@@ -37,7 +37,7 @@ test('app.json: the network whitelist and permissions are unchanged and no domai
   const manifest = JSON.parse(readFileSync(new URL('../app.official.json', import.meta.url), 'utf8'));
   assert.deepEqual(manifest.permissions, [{ name: 'network', desc: 'Vínculo revocable con GlanceNative para Android en el mismo teléfono.', whitelist: ['http://127.0.0.1:4179'] }]);
   assert.equal(manifest.version, '0.1.20');
-  assert.equal(manifest.package_id, 'com.evenintelligence.official.hub');
+  assert.equal(manifest.package_id, 'com.glancenative.hub');
 });
 
 test('the unpaired glasses screen carries the short address; no other state does', () => {

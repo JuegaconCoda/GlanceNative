@@ -25,7 +25,7 @@ Android decides **what** is read, how it is classified, and which template, icon
 | `advanced/` | *Lectura ampliada* (optional, L4 only): public text of the notification view, in a separate non-exported process |
 | `kit/` | Connects the listener and timers with the runtime. In this tree the hooks of `src/release` are empty |
 
-`evenintelligence`, `com.even.intelligence\n` and `ei` identifiers come from the former name. They are kept because stored links and the signed protocol depend on them.
+`evenintelligence`, `com.even.intelligence\n` and `ei` identifiers come from the former name. They are kept because stored links and the signed protocol depend on them. The Even Hub plugin itself is `com.glancenative.hub` since 1.0.0.
 
 ## Privacy levels
 

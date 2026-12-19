@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const app = resolve(root, 'apps/even-hub');
 export async function dailyManifest() {
   const manifest = JSON.parse(await readFile(resolve(app, 'app.official.json'), 'utf8'));
-  assert.equal(manifest.package_id, 'com.evenintelligence.official.hub');
+  assert.equal(manifest.package_id, 'com.glancenative.hub');
   assert.equal(manifest.entrypoint, 'index.html');
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/); assert.equal(manifest.min_sdk_version, '0.0.16'); assert.equal(manifest.min_app_version, '2.2.10');
   assert.equal(manifest.permissions.length, 1); assert.equal(manifest.permissions[0].name, 'network');
@@ -54,8 +54,9 @@ export async function inspectDaily(directory = resolve(app, 'dist-official')) {
   assert.ok(html.includes('EI-F10-DAILY-01') && !html.includes('pairing-only'));
   assert.doesNotMatch(html, /Probar giro sintético|daily-test-turn/);
   const js = [...files].filter(([name]) => name.endsWith('.js')).map(([, value]) => value.bytes.toString('utf8')).join('\n');
-  assert.match(js, /com\.evenintelligence\.official\.hub\.durable-density\.v1/);
-  const forbidden = js.match(/com\.evenintelligence\.(?!official\.hub\b)[a-z]|PRUEBA SINTETICA|Prueba habitual actualizada|daily-bubble-expired|context-sample-error|__EI_OFFICIAL_HUB__|SIMULADOR \/ DATOS INYECTADOS/);
+  assert.match(js, /com\.glancenative\.hub\.durable-density\.v1/);
+  // 19E.4 (D20): no identifier of the former name may remain in the bundle.
+  const forbidden = js.match(/com\.evenintelligence\.[a-z]|PRUEBA SINTETICA|Prueba habitual actualizada|daily-bubble-expired|context-sample-error|__EI_OFFICIAL_HUB__|SIMULADOR \/ DATOS INYECTADOS/);
   assert.ok(!forbidden, `Unexpected code in the plugin bundle: ${forbidden?.[0]}`);
   assert.match(html, /<input type="radio" name="daily-density" value="auto"><span data-i18n="page.automatic">Automática<\/span>/);
   for (const ref of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.match(ref[1], /^\.\/assets\/[A-Za-z0-9_-]+\.(js|css)$/); assert.ok(files.has(ref[1].slice(2))); }

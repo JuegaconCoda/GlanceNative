@@ -66,8 +66,9 @@ export function buildRules(env = process.env, extra = []) {
   const user = (env.USERNAME || env.USER || '').trim();
   if (user.length >= 3) rules.push({ id: 'user-name', kind: 'text', re: new RegExp(`(?<![A-Za-z0-9])${escape(user)}(?![A-Za-z0-9])`, 'i') });
   rules.push(
-    // 5. Identifiers outside the Official ones. In the plugin namespace only com.evenintelligence.official.hub (plugin)
-    // and com.evenintelligence.durable.v1 (Android Keystore alias, PublicIdentityTest) are public.
+    // 5. Identifiers outside the Official ones. In the former namespace only com.evenintelligence.official.hub (plugin up
+    // to 0.1.20, still in the history) and com.evenintelligence.durable.v1 (Android Keystore alias, PublicIdentityTest)
+    // are public. The plugin is com.glancenative.hub since 1.0.0 (D20), outside this namespace.
     { id: 'non-official-id', kind: 'text', re: /\bcom\.evenintelligence\.(?!official\.hub\b|durable\.v1\b)[a-z0-9_]+/i },
   );
   // Extra patterns ignore case, except lines that start with "cs:" (case-sensitive).

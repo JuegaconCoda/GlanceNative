@@ -68,7 +68,8 @@ for (const [rule, path, content] of TRAPS) {
 
 test('Official identifiers and public text are not findings', () => {
   const clean = [
-    ['apps/even-hub/app.official.json', '"package_id": "com.evenintelligence.official.hub"'],
+    ['apps/even-hub/app.official.json', '"package_id": "com.glancenative.hub"'],
+    ['CHANGELOG.md', 'The plugin was com.evenintelligence.official.hub until 0.1.20'],
     ['apps/android/Store.kt', 'const val KEY_ALIAS = "com.evenintelligence.durable.v1"'],
     ['apps/android/A.kt', 'package com.glancenative.advanced'],
     ['README.md', 'The certificate SHA-256 is 0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e'],

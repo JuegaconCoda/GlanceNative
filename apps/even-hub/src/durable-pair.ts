@@ -2,8 +2,12 @@ export const DURABLE_API = 'http://127.0.0.1:4179/daily/v1';
 function keys(namespace: string) {
   return { pair: `${namespace}.durable-pair.v1`, preferences: `${namespace}.durable-preferences.v1` };
 }
-/** Explicit namespace: it also protects stable keys if a host shares its native string store. */
-const storageKeys = keys('com.evenintelligence.official.hub');
+/**
+ * Explicit namespace (the package id, D20): it also protects stable keys if a host shares its native string store.
+ * Until 0.1.20 the plugin was `com.evenintelligence.official.hub`; Even Hub keeps each app's storage apart, so 1.0.0
+ * starts without a saved pairing and nothing is migrated.
+ */
+const storageKeys = keys('com.glancenative.hub');
 export const PAIR_STORAGE_KEY = storageKeys.pair;
 export const PREFERENCES_STORAGE_KEY = storageKeys.preferences;
 const hex = (value: ArrayBuffer | Uint8Array) => Array.from(value instanceof Uint8Array ? value : new Uint8Array(value), n => n.toString(16).padStart(2, '0')).join('');

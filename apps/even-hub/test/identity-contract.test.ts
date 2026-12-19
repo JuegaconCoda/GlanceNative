@@ -23,10 +23,10 @@ test('the pairing ids of the synthetic vector are the documented ones for both c
   assert.equal(createHash('sha256').update(Buffer.concat([Buffer.from('com.even.intelligence\n', 'ascii'), keys])).digest('hex').slice(0, 32), OFFICIAL_ID);
 });
 
-test('the Official build stores its pairing and preferences under the Official namespace', async () => {
+test('the plugin stores its pairing and preferences under its package id (D20)', async () => {
   const official = await load();
-  assert.equal(official.PAIR_STORAGE_KEY, 'com.evenintelligence.official.hub.durable-pair.v1');
-  assert.equal(official.PREFERENCES_STORAGE_KEY, 'com.evenintelligence.official.hub.durable-preferences.v1');
+  assert.equal(official.PAIR_STORAGE_KEY, 'com.glancenative.hub.durable-pair.v1');
+  assert.equal(official.PREFERENCES_STORAGE_KEY, 'com.glancenative.hub.durable-preferences.v1');
 });
 
 test('Official accepts only EIO codes with their derived id', async () => {
@@ -45,7 +45,7 @@ test('saving a pairing writes only the Official pair key and refuses the other f
   const writes: [string, string][] = [];
   const store = { async getLocalStorage() { return ''; }, async setLocalStorage(key: string, value: string) { writes.push([key, value]); return true; } };
   await official.savePair(store, officialCode);
-  assert.deepEqual(writes.map(([key]) => key), ['com.evenintelligence.official.hub.durable-pair.v1']);
+  assert.deepEqual(writes.map(([key]) => key), ['com.glancenative.hub.durable-pair.v1']);
   writes.length = 0;
   await assert.rejects(official.savePair(store, otherCode), /pairing-environment/);
   assert.deepEqual(writes, []);
