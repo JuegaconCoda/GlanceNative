@@ -12,6 +12,7 @@ build/
 *.aab
 *.ehpk
 *.idsig
+artifacts/
 
 # Local configuration and IDEs
 local.properties
@@ -22,6 +23,7 @@ local.properties
 # Secrets and signing material
 .env
 .env.*
+.env*
 *.jks
 *.keystore
 *.p12
@@ -29,6 +31,9 @@ local.properties
 *.pem
 *.key
 credentials*
+signing*.json
+keystore.properties
+*.bks
 
 # Logs and system files
 *.log
