@@ -112,7 +112,7 @@ type Options = {
 async function page(options: Options = {}) {
   const clock = new Clock(), storage = options.storage ?? new Map<string, string>();
   const origin = options.origin ?? 'https://hub.example.invalid';
-  const ids = ['daily-status','daily-next','daily-preview','daily-device','daily-connect','daily-pause','daily-exit','daily-save','daily-forget','daily-code','daily-hidden','daily-form','daily-pairing','daily-settings','daily-density','daily-generic','daily-render-status','daily-performance','daily-diagnostics','daily-nav-trace','daily-nav-trace-result','daily-motion','daily-download'];
+  const ids = ['daily-status','daily-next','daily-preview','daily-device','daily-connect','daily-pause','daily-exit','daily-save','daily-forget','daily-code','daily-hidden','daily-form','daily-pairing','daily-settings','daily-density','daily-generic','daily-render-status','daily-performance','daily-diagnostics','daily-nav-trace','daily-nav-trace-result','daily-motion','daily-download','daily-demo','daily-demo-next','daily-demo-exit','daily-demo-badge','daily-demo-note'];
   const densityChoices = ['compact', 'expanded', 'auto'];
   const nodes = new Map(ids.map(id => [id, id === 'daily-density' ? new DensityGroup(densityChoices) : new Element()]));
   const element = (id: string) => { const node = nodes.get(id); assert.ok(node); return node; };
@@ -1945,4 +1945,101 @@ test('18.8: Other: a tap to the next pinned app slides the card in from the righ
     assert.match(p.element('daily-preview').textContent, /hevy/);
     assert.equal(steps.at(-1)!.content.trimStart(), steps.at(-1)!.content, 'the last step is the final frame');
   } finally { p.close(); }
+});
+
+// ---- 19E.4 (D18 Q1): demo mode ----
+const unpairedPage = (options: Options = {}) => page({ network: true, ...options });
+// The phone preview shows the whole current frame (header included), while the G2 may receive only the changed region.
+const previewOf = (p: Awaited<ReturnType<typeof page>>) => p.element('daily-preview').textContent;
+const tap = 0, doubleTap = 3, swipeDown = 2;
+
+test('19E.4 demo: offered only without a link, marked DEMO on the G2 and the phone, no network and no storage', async () => {
+  const p = await unpairedPage();
+  const demo = p.element('daily-demo');
+  assert.equal(demo.hidden, false); assert.equal(demo.disabled, false);
+  assert.equal(p.element('daily-demo-badge').hidden, true);
+  const writes = p.calls.writes, reads = p.calls.storedReads.length, before = p.calls.draws.length;
+  p.click('daily-demo'); await flush();
+  assert.equal(demo.hidden, true);
+  for (const id of ['daily-demo-next', 'daily-demo-exit', 'daily-demo-badge', 'daily-demo-note']) assert.equal(p.element(id).hidden, false, id);
+  assert.match(p.element('daily-demo-badge').textContent, /^DEMO 1\/8: /);
+  assert.match(p.element('daily-demo-note').textContent || 'github.com/JuegaconCoda/GlanceNative', /github\.com\/JuegaconCoda\/GlanceNative/);
+  assert.match(p.element('daily-next').textContent, /Demostración en curso/);
+  const seen = new Set<string>();
+  for (let step = 0; step < 9; step++) {
+    await until(() => p.calls.draws.length > before, 'demo drawn');
+    // A change may upgrade only the body region; the last full rebuild carries the header with DEMO.
+    assert.match(p.calls.layouts.at(-1)!.map(region => region.content).join('\n'), /DEMO/, 'every demo screen says DEMO');
+    assert.match(p.element('daily-preview').textContent, /DEMO/, 'and so does the phone preview');
+    seen.add(p.element('daily-demo-badge').textContent.split(':')[0]);
+    p.hub(tap); await flush(); await flush();
+  }
+  assert.deepEqual([...seen].sort(), ['DEMO 1/8', 'DEMO 2/8', 'DEMO 3/8', 'DEMO 4/8', 'DEMO 5/8', 'DEMO 6/8', 'DEMO 7/8', 'DEMO 8/8']);
+  const all = p.calls.draws.slice(before).join('\n');
+  for (const text of ['DEMO · Mensajes', 'Nuevo aviso autorizado', 'Laura', 'Rotonda', 'Toma la salida', 'Restan 0:', 'Autobús', 'DEMO · Notas',
+    'DEMO · Agenda', 'GLANCENATIVE · DEMO', 'github.com/JuegaconCoda/GlanceNative']) assert.ok(all.includes(text), text);
+  assert.equal(p.calls.requests, 0, 'the demo never opens a connection');
+  assert.equal(p.calls.writes, writes, 'the demo never writes storage');
+  assert.equal(p.calls.storedReads.length, reads, 'nor reads it');
+  p.click('daily-demo-exit'); await flush(); await flush();
+  assert.equal(p.element('daily-demo-badge').hidden, true); assert.equal(demo.hidden, false);
+  assert.match(p.calls.draws.at(-1)!, /Vincula este movil/);
+  assert.doesNotMatch(p.calls.draws.at(-1)!, /DEMO/);
+  assert.equal(p.calls.requests, 0); assert.equal(p.calls.writes, writes);
+});
+
+test('19E.4 demo: never offered with a saved link', async () => {
+  const p = await connectedPage();
+  assert.equal(p.element('daily-demo').hidden, true);
+  assert.equal(p.element('daily-demo').disabled, true);
+  assert.equal(p.element('daily-demo-badge').hidden, true);
+});
+
+test('19E.4 demo: pairing closes it and the real link starts with nothing of the demo', async () => {
+  const p = await unpairedPage();
+  p.click('daily-demo'); await flush();
+  p.hub(tap); await flush(); p.hub(tap); await flush();
+  assert.equal(p.element('daily-demo-badge').hidden, false);
+  p.element('daily-code').value = code; p.submit();
+  assert.equal(p.element('daily-demo-badge').hidden, true, 'pairing ends the demo at once');
+  await until(() => p.element('daily-status').textContent.startsWith('HTTP firmado OK'), 'the real link connects');
+  const after = p.calls.draws.at(-1)!;
+  assert.doesNotMatch(after, /DEMO|Laura|Rotonda/);
+  assert.equal(p.element('daily-demo').hidden, true);
+  // A tap now belongs to the real link only.
+  p.hub(tap); await flush();
+  assert.doesNotMatch(p.calls.draws.at(-1)!, /DEMO/);
+});
+
+test('19E.4 demo: double tap still opens the system exit dialog; the menu and a hidden page close the demo', async () => {
+  const p = await unpairedPage();
+  p.click('daily-demo'); await flush();
+  p.hub(doubleTap); await flush();
+  assert.deepEqual(p.calls.exitModes, [1]);
+  p.hub(4); await flush();
+  assert.equal(p.element('daily-demo-badge').hidden, true, 'the native menu closes the demo');
+  p.hub(5); await flush(); await flush();
+  assert.doesNotMatch(p.calls.draws.at(-1)!, /DEMO/);
+  p.click('daily-demo'); await flush();
+  p.document.hidden = true; p.document.dispatchEvent(new Event('visibilitychange')); await flush();
+  assert.equal(p.element('daily-demo-badge').hidden, true, 'a hidden page closes the demo');
+});
+
+test('19E.4 demo: English, a live rest countdown, and swipes page the pinned card', async () => {
+  const p = await unpairedPage({ navigatorLanguage: 'en-US' });
+  p.click('daily-demo'); await flush();
+  await until(() => /DEMO · Messages/.test(previewOf(p)), 'English demo');
+  for (let step = 0; step < 4; step++) { p.hub(tap); await flush(); await flush(); }
+  await until(() => /0:45 left/.test(previewOf(p)), 'rest scene');
+  await p.clock.advance(1000);
+  await until(() => p.calls.draws.some(text => text.includes('0:44 left')), 'the countdown moves every second');
+  p.hub(tap); await flush(); await flush(); p.hub(tap); await flush(); await flush();
+  await until(() => /DEMO · Notes/.test(previewOf(p)), 'pinned scene');
+  const before = p.calls.draws.length;
+  p.hub(swipeDown); await flush(); await flush();
+  await until(() => p.calls.draws.length > before, 'swipe pages');
+  assert.match(previewOf(p), /2\/2  Swipe/);
+  p.hub(tap); await flush(); await flush();
+  await until(() => /DEMO · Calendar/.test(previewOf(p)), 'tap turns to the second pinned card');
+  assert.equal(p.calls.requests, 0);
 });

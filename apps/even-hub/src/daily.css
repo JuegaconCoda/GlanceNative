@@ -70,6 +70,10 @@ pre { margin: 0; height: clamp(180px, 43vw, 264px); overflow: auto; padding: 16p
 #daily-next { border-left: 2px solid var(--green); background: #111c15; color: var(--ink); border-radius: 0 12px 12px 0; padding: 10px 12px; }
 .connection-detail { overflow-wrap: anywhere; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 19E.4: demo mode. The badge and the note are shown only while the invented scenes play. */
+.demo { display: grid; gap: 8px; }
+.demo-badge { justify-self: start; padding: 2px 10px; border: 1px solid var(--light); border-radius: 8px; color: var(--light); font-weight: 700; letter-spacing: .08em; }
+.demo-badge[hidden], .demo [hidden] { display: none; }
 button, select, input { font: inherit; }
 button, select { min-height: 44px; border: 1px solid #55735e; border-radius: 12px; background: #203529; color: var(--ink); font-size: .85rem; }
 button { padding: 9px 13px; cursor: pointer; transition: background-color .16s ease, border-color .16s ease; }

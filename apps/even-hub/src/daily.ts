@@ -15,6 +15,7 @@ import { parseDailyPreferences, serializeDailyPreferences } from './daily-prefer
 import { drawingTraceText, snapshotTraceText } from './daily-trace';
 import { currentEnvironment, detectLocale, parseStoredEnvironment, serializeEnvironment, setEnvironment, t, type PresentationEnvironment } from './i18n';
 import { localizePage } from './page-text';
+import { DemoPlayer } from './demo';
 import type { StringKey } from './strings';
 import './daily.css';
 
@@ -22,7 +23,7 @@ const densityKey = 'com.glancenative.hub.durable-density.v1';
 // 18.8: own key, like the density, so the strict reception preferences format is untouched and older plugins ignore it.
 // Derived from the preferences key.
 const motionKey = PREFERENCES_STORAGE_KEY.replace(/\.durable-preferences\.v1$/u, '.durable-motion.v1');
-// 19E.1: last language and 12/24 h setting received from Android (protocol 13), own key per variant like the motion.
+// 19E.1: last language and 12/24 h setting received from Android (protocol 13), own key like the motion.
 const environmentKey = PREFERENCES_STORAGE_KEY.replace(/\.durable-preferences\.v1$/u, '.durable-locale.v1');
 const webViewLanguage = () => typeof navigator === 'undefined' ? undefined : navigator.language;
 // Until Android says otherwise: the detection order of i18n.ts (no stored value yet at this point) and the 0.9.x clock.
@@ -87,6 +88,9 @@ const densityValue = () => densityChoices().find(choice => choice.checked)?.valu
 function showDensity(value: HudDetail): void { for (const choice of densityChoices()) choice.checked = choice.value === value; }
 const reducedMotion = element<HTMLInputElement>('daily-motion');
 const generic = element<HTMLInputElement>('daily-generic');
+// 19E.4 (D18 Q1): demo mode, offered only without a link (demo.ts).
+const demoStart = element<HTMLButtonElement>('daily-demo'), demoNext = element<HTMLButtonElement>('daily-demo-next');
+const demoExit = element<HTMLButtonElement>('daily-demo-exit'), demoBadge = element('daily-demo-badge'), demoNote = element('daily-demo-note');
 const renderStatus = element('daily-render-status');
 const performanceReport = element('daily-performance');
 const diagnostics = element<HTMLDetailsElement>('daily-diagnostics');
@@ -127,6 +131,7 @@ let deviceConnected: boolean | undefined, generation = 0, step = 0;
 let deviceConnecting = false;
 let request: AbortController | undefined, timer: ReturnType<typeof setTimeout> | undefined, notice: ReturnType<typeof setTimeout> | undefined;
 let clockTimer: ReturnType<typeof setTimeout> | undefined;
+let demo: DemoPlayer | undefined, demoTimer: ReturnType<typeof setTimeout> | undefined;
 let draws = Promise.resolve();
 let painted: HudFrame | undefined;
 type HudImages = { pin: boolean; battery: boolean; context: boolean };
@@ -190,6 +195,10 @@ function controls(): void {
   connect.hidden = !pair || polling && hasVerifiedResponse;
   downloadHint.hidden = !!pair && polling && hasVerifiedResponse;
   pause.hidden = !pair || !polling;
+  demoStart.hidden = !!pair || !!demo;
+  demoStart.disabled = !demoAllowed();
+  demoNext.hidden = demoExit.hidden = demoBadge.hidden = demoNote.hidden = !demo;
+  demoNext.disabled = demoExit.disabled = !demo;
   const deviceClass = retrying || deviceConnecting ? 'device-reconnecting'
     : hasVerifiedResponse && deviceConnected === true ? 'device-connected' : '';
   if (device.className !== deviceClass) device.className = deviceClass;
@@ -197,6 +206,7 @@ function controls(): void {
     : !active ? startupReady ? 'next.reopen' : 'next.preparing'
     : busy || savingPreference ? 'next.checking'
     : !globalThis.crypto?.subtle ? 'next.secure'
+    : demo ? 'next.demo'
     : !pair ? 'next.pair'
     : deviceConnecting ? 'next.connectingGlasses'
     : deviceConnected === false ? 'next.connectGlasses'
@@ -403,6 +413,8 @@ function draw(frame: HudFrame): Promise<void> {
   return next;
 }
 function stop(message: Message, preserve = false, paint = true, frame = idle()): void {
+  // Any stop (pairing, page hidden, menu, glasses off, exit) also closes the demo; its receiver is simply dropped.
+  dropDemo();
   polling = false; generation++; clearTimeout(timer); clearTimeout(notice); request?.abort(); request = undefined;
   endTrace();
   clearClock();
@@ -577,11 +589,13 @@ let densityEdits = 0;
 let densityWrites = Promise.resolve();
 function updateDetail(detail: HudDetail): void {
   receiver.setMode(detail);
+  demo?.setMode(detail);
   refreshHud();
 }
 /** Draws the current screen again (new detail or new language); nothing when the glasses cannot show it now. */
 function refreshHud(): void {
   if (!active || deviceConnected === false || overlayOpen || document.hidden && !background) return;
+  if (demo) { const shown = demo; void shown.apply().then(() => { if (shown === demo) paintDemo(); }, () => endDemo()); return; }
   repaint(hasVerifiedResponse && polling ? picture() : retrying ? statusFrame(receiver.mode, 'reconnecting') : idle());
 }
 let motionEdits = 0;
@@ -622,6 +636,7 @@ density.addEventListener('change', () => {
 });
 generic.addEventListener('change', () => {
   receiver.contextual = !generic.checked;
+  if (demo) { demo.contextual = !generic.checked; refreshHud(); }
   if (active && deviceConnected !== false && !overlayOpen &&
       hasVerifiedResponse && polling && (!document.hidden || background)) repaint(picture());
 });
@@ -697,6 +712,48 @@ async function overlayClosed(): Promise<void> {
   }
   if (owned === generation && intent && !stopped && !disposed) begin(false);
 }
+/** The demo may start only on an unpaired plugin whose glasses can show it now. */
+function demoAllowed(): boolean {
+  return active && startupReady && !disposed && !pair && !busy && !savingPreference && !overlayOpen && !demo &&
+    deviceConnected !== false && !(document.hidden && !background);
+}
+function dropDemo(): void { clearTimeout(demoTimer); demoTimer = undefined; demo = undefined; }
+function paintDemo(): void {
+  const shown = demo;
+  if (!shown) return;
+  const message: Message = () => t('status.demo', { step: shown.step, count: shown.count, scene: t(`demo.scene.${shown.scene}`) });
+  tell(demoBadge, message); tell(status, message);
+  repaint(shown.frame()); controls();
+  clearTimeout(demoTimer);
+  const wait = shown.tickMs;
+  demoTimer = wait === undefined ? undefined : setTimeout(() => {
+    if (shown !== demo) return;
+    void shown.apply().then(() => { if (shown === demo) paintDemo(); }, () => endDemo());
+  }, wait);
+}
+function startDemo(): void {
+  if (!demoAllowed()) return;
+  const shown = new DemoPlayer(densityValue() === 'expanded' ? 'expanded' : densityValue() === 'compact' ? 'compact' : 'auto', !generic.checked);
+  demo = shown; generation++; painted = undefined; controls();
+  void shown.go(0).then(() => { if (shown === demo) paintDemo(); }, () => endDemo());
+}
+function nextDemo(): void {
+  const shown = demo;
+  if (!shown || !active || overlayOpen || deviceConnected === false) return;
+  void shown.next().then(() => { if (shown === demo) { motionIntent = 'next'; paintDemo(); } }, () => endDemo());
+}
+/** Leaves the demo for the unpaired screen. Nothing of it is kept. */
+function endDemo(): void {
+  if (!demo) return;
+  dropDemo(); generation++;
+  tell(demoBadge, () => ''); tell(status, say('status.demoEnded'));
+  const frame = idle(); show(frame); controls();
+  const owned = generation;
+  if (active && deviceConnected !== false && !overlayOpen) void draw(frame).catch(() => { if (owned === generation && !disposed) { active = false; controls(); } });
+}
+demoStart.addEventListener('click', startDemo);
+demoNext.addEventListener('click', nextDemo);
+demoExit.addEventListener('click', endDemo);
 exit.addEventListener('click', () => { void requestExit(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && !background) stop(say('status.pageHidden'), true);
@@ -721,6 +778,14 @@ async function start(): Promise<void> {
   subscriptions.push(bridge.onEvenHubEvent(event => {
     const type = inputType(event);
     if (type === OsEventTypeList.DOUBLE_CLICK_EVENT) void requestExit();
+    if (demo && (!document.hidden || background)) {
+      if (type === OsEventTypeList.CLICK_EVENT) nextDemo();
+      if ((type === OsEventTypeList.SCROLL_BOTTOM_EVENT || type === OsEventTypeList.SCROLL_TOP_EVENT) && active && !overlayOpen &&
+          demo.move(type === OsEventTypeList.SCROLL_BOTTOM_EVENT ? 1 : -1)) {
+        motionIntent = type === OsEventTypeList.SCROLL_BOTTOM_EVENT ? 'down' : 'up';
+        paintDemo();
+      }
+    }
     if (type === OsEventTypeList.CLICK_EVENT && active && !overlayOpen &&
         deviceConnected !== false && hasVerifiedResponse && polling && (!document.hidden || background) &&
         (receiver.dismissBubble() || receiver.nextApp() && (motionIntent = 'next', true))) repaint(picture());
