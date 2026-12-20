@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.glancenative.notifications
 
 /** Rebinding restores the listener only; it never restores consent or message state. */

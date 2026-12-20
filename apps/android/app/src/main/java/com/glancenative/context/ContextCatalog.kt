@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.glancenative.context
 
 /** Exact package identities from the project's device records. A hint is never a classification. */

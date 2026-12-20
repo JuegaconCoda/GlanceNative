@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.glancenative.content
 
 /** Small wire allowlist; no reflection, object serialization or arbitrary Android data. */

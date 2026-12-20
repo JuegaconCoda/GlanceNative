@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.glancenative.content
 
 import com.glancenative.kit.TimerReason

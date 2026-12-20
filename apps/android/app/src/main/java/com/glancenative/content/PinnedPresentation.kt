@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.glancenative.content
 
 /** Identifies an occurrence even if the notification later reuses a display slot. */
