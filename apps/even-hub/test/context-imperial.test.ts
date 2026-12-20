@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { contextualView, type HudContext } from '../src/context-hud';
 import { setEnvironment } from '../src/i18n';
+import { contextIconPixels } from '../src/hud-icons';
 import { bare, card, corpusContexts } from './support/i18n-corpus';
 
 /**
@@ -51,6 +52,19 @@ test('case G: exit, roundabout and merge get their own label and (19E.4) their o
     [corpusContexts['nav.walk'], 'straight'], [corpusContexts['nav.turn-left-m'], 'left']] as const)
     assert.equal(contextualView(bare, item, false, true)?.icon, icon);
   assert.equal(contextualView(bare, corpusContexts['nav.unknown-maneuver'], false, true), undefined);
+});
+
+test('19E.4: exit and merge on the left use their glyph mirrored; the right side, no side and roundabout do not', () => {
+  for (const maneuver of ['exit', 'merge', 'roundabout']) for (const direction of [undefined, 'left', 'right']) {
+    const item = nav({ MANEUVER: maneuver, ...(direction && { DIRECTION: direction }), INSTRUCTION: 'Synthetic' });
+    const view = contextualView(bare, item, false, true)!;
+    assert.equal(view.mirrored === true, maneuver !== 'roundabout' && direction === 'left', `${maneuver} ${direction}`);
+  }
+  const right = contextIconPixels('exit', 12), left = contextIconPixels('exit', 12, undefined, true);
+  // Gray4 packs two pixels per byte: compare the unpacked rows, mirrored.
+  const unpack = (bytes: Uint8Array) => Array.from({ length: 12 }, (_, y) => Array.from({ length: 12 }, (_, x) => (bytes[(y * 12 + x) >> 1] >> ((x & 1) ? 4 : 0)) & 15));
+  assert.deepEqual(unpack(left), unpack(right).map(row => [...row].reverse()));
+  assert.notDeepEqual(unpack(left), unpack(right));
 });
 
 test('an imperial spelling in the text does not repeat the distance already shown', () => {

@@ -30,6 +30,8 @@ export interface HudFrame {
   contextLabel?: string;
   layout?: HudLayout;
   iconPixels?: string;
+  /** 19E.4: the context icon is drawn mirrored (exit or merge on the left). */
+  iconMirrored?: boolean;
   notice?: { id: string; version: number };
 }
 
@@ -414,7 +416,7 @@ export class DailyHudReceiver extends ContentReceiver {
           body: (alertView ? alertView.lines.flatMap(line => wrap(line, columns ?? 28)).slice(0, 3) :
             [...wrap(alert.title, columns), ...wrap(alert.body, columns)].slice(0, 4)).join('\n'),
           template: alertView?.template, contextState: alertView?.state,
-          contextIcon: alertView?.icon ?? this.basicIcon(bubble), contextLabel: alertView?.label,
+          contextIcon: alertView?.icon ?? this.basicIcon(bubble), ...alertView?.mirrored ? { iconMirrored: true } : {}, contextLabel: alertView?.label,
           footer: t('hud.tapToHide'), hasContent: true, bubble: bubbleText, clock: localClock(new Date()),
           notice: { id: bubble.id, version: bubble.version } };
       }
@@ -475,7 +477,7 @@ export class DailyHudReceiver extends ContentReceiver {
     const header = standalone ? '' : this.sourceName(card, Math.min(fixed ? 23 : 26, titleColumns));
     return { mode: expanded ? 'expanded' : 'compact', header, body: content, footer, hasContent: true, pinned: fixed,
       template: visual?.template, contextState: visual?.state, waitingForContext: visual?.waitingForContext,
-      contextIcon: icon, contextLabel: visual?.label, layout, iconPixels: pixels,
+      contextIcon: icon, ...visual?.mirrored ? { iconMirrored: true } : {}, contextLabel: visual?.label, layout, iconPixels: pixels,
       temporary: Boolean(temporary), bubble: temporary || !bubbleText ? undefined : abbreviate(bubbleText, Math.min(26, titleColumns)), clock: localClock(new Date()),
       notice: { id: card.id, version: card.version } };
   }

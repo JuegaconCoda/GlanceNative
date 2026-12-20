@@ -2043,3 +2043,34 @@ test('19E.4 demo: English, a live rest countdown, and swipes page the pinned car
   await until(() => /DEMO · Calendar/.test(previewOf(p)), 'tap turns to the second pinned card');
   assert.equal(p.calls.requests, 0);
 });
+
+test('19E.4 demo: once closed mid-countdown (menu, hidden page, G2 off or pairing) nothing of it is drawn again', async () => {
+  const sn = 'synthetic-g2';
+  const closers: [string, (p: Awaited<ReturnType<typeof unpairedPage>>) => void][] = [
+    ['menu', p => p.hub(4)],
+    ['hidden page', p => { p.document.hidden = true; p.document.dispatchEvent(new Event('visibilitychange')); }],
+    ['G2 off', p => p.device({ sn, connectType: 'disconnected' })],
+    ['pairing', p => { p.element('daily-code').value = code; p.submit(); }],
+  ];
+  for (const [name, close] of closers) {
+    const p = await unpairedPage({ deviceInfo: { model: 'g2', sn, status: { sn, connectType: 'connected' } } });
+    p.click('daily-demo'); await flush();
+    for (let step = 0; step < 4; step++) { p.hub(tap); await flush(); await flush(); }
+    await until(() => /Restan 0:45/.test(previewOf(p)), `${name}: rest scene`);
+    close(p); await flush(); await flush();
+    assert.equal(p.element('daily-demo-badge').hidden, true, `${name} closes the demo`);
+    const drawn = p.calls.draws.length;
+    await p.clock.advance(5000); await flush();
+    assert.ok(!p.calls.draws.slice(drawn).some(text => /DEMO|Restan/.test(text)), `${name}: the countdown never paints again`);
+  }
+});
+
+test('19E.4 demo: the header clock follows the minute on a scene without a countdown', async () => {
+  const p = await unpairedPage();
+  p.click('daily-demo'); await flush();
+  await until(() => p.calls.draws.length > 0 && /DEMO/.test(previewOf(p)), 'first scene');
+  const drawn = p.calls.draws.length;
+  await p.clock.advance(61_000); await flush(); await flush();
+  assert.ok(p.calls.draws.length > drawn, 'the clock is redrawn within a minute');
+  assert.match(previewOf(p), /DEMO/);
+});

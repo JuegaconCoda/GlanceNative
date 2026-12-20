@@ -285,7 +285,8 @@ function draw(frame: HudFrame): Promise<void> {
     if (!battery) batteryImage = undefined;
     // After a transient failure allow one attempt when there is a new icon or the page is rebuilt on reconnect.
     if (!imageInFlight) {
-      const changes = { context: !!frame.contextIcon && (frame.contextIcon !== previous?.contextIcon || frame.iconPixels !== previous?.iconPixels),
+      const changes = { context: !!frame.contextIcon && (frame.contextIcon !== previous?.contextIcon || frame.iconPixels !== previous?.iconPixels ||
+          !frame.iconMirrored !== !previous?.iconMirrored),
         pin: hasHudPin(frame) && (!previous || !hasHudPin(previous)),
         battery: !!battery && battery !== batterySignature(previous?.battery) };
       for (const key of retryableImages) {
@@ -345,8 +346,9 @@ function draw(frame: HudFrame): Promise<void> {
         const transfers = [
           { kind: 'pin', target: hudPin, update: rebuild,
             data: () => pinBytes ??= pinPixels() },
-          { kind: 'context', target: hudContextIcon, update: rebuild || previous?.contextIcon !== frame.contextIcon || previous?.iconPixels !== frame.iconPixels,
-            data: () => contextIconPixels(frame.contextIcon!, frame.layout?.[6], frame.iconPixels) },
+          { kind: 'context', target: hudContextIcon, update: rebuild || previous?.contextIcon !== frame.contextIcon || previous?.iconPixels !== frame.iconPixels ||
+              !frame.iconMirrored !== !previous?.iconMirrored,
+            data: () => contextIconPixels(frame.contextIcon!, frame.layout?.[6], frame.iconPixels, frame.iconMirrored) },
           { kind: 'battery', target: hudBattery, update: rebuild || battery !== batterySignature(previous?.battery),
             data: () => {
               if (batteryImage?.signature !== battery) batteryImage = { signature: battery, bytes: batteryPixels(frame.battery!) };
@@ -726,11 +728,14 @@ function paintDemo(): void {
   tell(demoBadge, message); tell(status, message);
   repaint(shown.frame()); controls();
   clearTimeout(demoTimer);
-  const wait = shown.tickMs;
-  demoTimer = wait === undefined ? undefined : setTimeout(() => {
+  // The countdown ticks when its scene has one; otherwise only the clock in the header moves, once a minute.
+  const tick = shown.tickMs, minute = untilNextMinute(Date.now());
+  const counting = tick !== undefined && tick <= minute;
+  demoTimer = setTimeout(() => {
     if (shown !== demo) return;
+    if (!counting) { paintDemo(); return; }
     void shown.apply().then(() => { if (shown === demo) paintDemo(); }, () => endDemo());
-  }, wait);
+  }, counting ? tick : minute);
 }
 function startDemo(): void {
   if (!demoAllowed()) return;

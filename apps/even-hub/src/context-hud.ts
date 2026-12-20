@@ -70,6 +70,8 @@ export interface ContextView {
   state: HudContext['state'];
   waitingForContext?: boolean;
   icon: ContextIcon;
+  /** 19E.4: draw the icon mirrored left to right (exit and merge are drawn for the right side). */
+  mirrored?: boolean;
   label: string;
   lines: string[];
   brief: string;
@@ -167,10 +169,13 @@ export function contextualView(card: ContentCard, context: HudContext | undefine
           sided && (f.MANEUVER === 'exit' || f.MANEUVER === 'roundabout' || f.MANEUVER === 'merge') ? f.MANEUVER : undefined;
       if (!maneuver) return;
       const icon = maneuver === 'walk' ? 'straight' : maneuver;
+      // The exit and merge glyphs point to the right; a maneuver on the left uses them mirrored.
+      const mirrored = (maneuver === 'exit' || maneuver === 'merge') && f.DIRECTION === 'left';
       const label = t(({ left: 'ctx.turnLeft', right: 'ctx.turnRight', straight: 'ctx.straight', uturn: 'ctx.uturn',
         walk: 'ctx.walk', exit: 'ctx.exit', roundabout: 'ctx.roundabout', merge: 'ctx.merge' } as const)[maneuver]);
       const distance = DISTANCE.test(f.DISTANCE ?? '') ? f.DISTANCE : undefined;
-      return view(icon, label, distance, f.INSTRUCTION, expanded ? f.NEXT_POINT || f.DESTINATION : undefined);
+      const navigation = view(icon, label, distance, f.INSTRUCTION, expanded ? f.NEXT_POINT || f.DESTINATION : undefined);
+      return mirrored ? { ...navigation, mirrored } : navigation;
     }
     case 'TRANSIT': {
       if (awaitingUpdate) return view('stop', t('ctx.transit'), t('ctx.waitingDirections'));
