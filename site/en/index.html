@@ -72,17 +72,18 @@
   </div>
 
   <h2>Download the Beta</h2>
-  <p>Public Beta <strong>0.9.2</strong> (Android app) with plugin <strong>0.1.18</strong>. This is test software: it may fail.</p>
+  <p>Android app <strong>0.9.6</strong> with plugin <strong>1.0.0</strong>. This is still test software: it may fail.</p>
   <p><a class="button primary" href="https://github.com/JuegaconCoda/GlanceNative/releases/latest">Download the Beta</a></p>
-  <p>SHA-256 of the APK <code>GlanceNative-0.9.2-beta.apk</code> (check it before installing):</p>
-  <pre><code>18f261ce7daffd285f7d2bf9972141f58a49d5fdbb998f7ffe14fc7f0a57a2c3</code></pre>
+  <p>SHA-256 of the APK <code>GlanceNative-0.9.6.apk</code> (check it before installing):</p>
+  <pre><code>4256a6c3554663ff6ceb9ba9394d6e3967064ca42a69647a14abc375ee2b213d</code></pre>
   <p>In PowerShell, from the download folder:</p>
-  <pre><code>Get-FileHash .\GlanceNative-0.9.2-beta.apk -Algorithm SHA256</code></pre>
+  <pre><code>Get-FileHash .\GlanceNative-0.9.6.apk -Algorithm SHA256</code></pre>
   <p>The result must match the value above.</p>
+  <p><strong>New signing certificate from 0.9.6</strong> (SHA-256 <code>0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99</code>). If you have 0.9.2, uninstall it before installing 0.9.6: Android does not update an app signed with another key, and its settings are lost. Details in <a href="https://github.com/JuegaconCoda/GlanceNative/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 
   <h2>Known limitations</h2>
   <ul>
-    <li>The interface is in Spanish only.</li>
+    <li>The interface is in English and Spanish.</li>
     <li>Up to 8 apps configured at a time.</li>
     <li>Tested on a single phone model (Nothing Phone (2)).</li>
     <li>With the phone locked, behavior is not fully verified.</li>
