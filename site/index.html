@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GlanceNative · tus notificaciones de Android en las gafas Even G2</title>
-<meta name="description" content="GlanceNative muestra en tus gafas Even G2 las notificaciones de Android que tú eliges, filtradas en tu teléfono. Código abierto, sin cuentas, sin telemetría. Beta pública.">
+<meta name="description" content="GlanceNative muestra en tus gafas Even G2 las notificaciones de Android que tú eliges, filtradas en tu teléfono. Código abierto, sin cuentas, sin telemetría. Versión 1.0.">
 <link rel="canonical" href="https://juegaconcoda.github.io/GlanceNative/">
 <link rel="alternate" hreflang="es" href="https://juegaconcoda.github.io/GlanceNative/">
 <link rel="alternate" hreflang="en" href="https://juegaconcoda.github.io/GlanceNative/en/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GlanceNative">
 <meta property="og:title" content="GlanceNative · tus notificaciones de Android en las gafas Even G2">
-<meta property="og:description" content="Las notificaciones que tú eliges, filtradas en tu teléfono, en tus gafas Even G2. Código abierto. Beta pública.">
+<meta property="og:description" content="Las notificaciones que tú eliges, filtradas en tu teléfono, en tus gafas Even G2. Código abierto. Versión 1.0.">
 <meta property="og:url" content="https://juegaconcoda.github.io/GlanceNative/">
 <meta property="og:image" content="https://juegaconcoda.github.io/GlanceNative/assets/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GlanceNative · tus notificaciones de Android en las gafas Even G2">
-<meta name="twitter:description" content="Las notificaciones que tú eliges, filtradas en tu teléfono, en tus gafas Even G2. Código abierto. Beta pública.">
+<meta name="twitter:description" content="Las notificaciones que tú eliges, filtradas en tu teléfono, en tus gafas Even G2. Código abierto. Versión 1.0.">
 <meta name="twitter:image" content="https://juegaconcoda.github.io/GlanceNative/assets/social-preview.png">
 <meta name="twitter:image:alt" content="GlanceNative: dos vistas de las gafas, un mensaje y una indicación de navegación, en verde sobre fondo oscuro">
 <link rel="stylesheet" href="style.css">
@@ -36,7 +36,7 @@
   <img class="banner" src="assets/banner-es.png" width="1600" height="500" alt="GlanceNative: tus notificaciones de Android, filtradas por ti, en tus gafas G2">
   <h1 class="sr-only">GlanceNative</h1>
   <div class="cta">
-    <a class="button primary" href="https://github.com/JuegaconCoda/GlanceNative/releases/latest">Descargar Beta</a>
+    <a class="button primary" href="https://github.com/JuegaconCoda/GlanceNative/releases/latest">Descargar</a>
     <a class="button" href="https://github.com/JuegaconCoda/GlanceNative">Ver en GitHub</a>
   </div>
 
@@ -52,7 +52,7 @@
   <h2>Cómo funciona</h2>
   <ol class="steps">
     <li><strong>Instala la app Android.</strong> Descarga el APK de la página de Releases y comprueba su SHA-256 antes de instalarlo.</li>
-    <li><strong>Pide el plugin.</strong> El plugin para Even App está en una Beta privada de Even Hub, por invitación: escribe a <a href="mailto:glancenative@gmail.com">glancenative@gmail.com</a> con el correo de tu cuenta de Even.</li>
+    <li><strong>Consigue el plugin.</strong> <!-- EVEN-HUB-REVIEW:start -->El plugin para Even App está pendiente de la revisión de Even Hub. Hasta que lo aprueben, está en una Beta privada, por invitación: escribe a <a href="mailto:glancenative@gmail.com">glancenative@gmail.com</a> con el correo de tu cuenta de Even.<!-- EVEN-HUB-REVIEW:end --></li>
     <li><strong>Elige y vincula.</strong> En la app eliges las apps y su nivel de privacidad, vinculas el móvil con el plugin y las gafas muestran lo que autorizaste.</li>
   </ol>
 
@@ -65,29 +65,42 @@
     <figure><img src="assets/hud-bus.webp" width="1920" height="1080" loading="lazy" alt="Maqueta de la pantalla de las gafas: tarjeta de Moovit, línea B12, subir en Plaza del Parque, destino Museo del Río, sobre una parada de autobús desenfocada"><figcaption>Autobús</figcaption></figure>
   </div>
 
+  <h2>Demostración del plugin</h2>
+  <p>Sin vínculo con la app Android, el plugin ofrece un modo demostración con datos inventados. Son capturas del simulador; todas las pantallas dicen DEMO.</p>
+  <div class="shots">
+    <figure><img src="assets/demo-es-message.png" width="1152" height="576" loading="lazy" alt="Pantalla simulada de las gafas, modo demostración: un mensaje de Laura que propone quedar a las 7 en la plaza"><figcaption>Mensaje</figcaption></figure>
+    <figure><img src="assets/demo-es-roundabout.png" width="1152" height="576" loading="lazy" alt="Pantalla simulada de las gafas, modo demostración: en la rotonda, toma la segunda salida, con el icono de rotonda"><figcaption>Rotonda</figcaption></figure>
+    <figure><img src="assets/demo-es-rest.png" width="1152" height="576" loading="lazy" alt="Pantalla simulada de las gafas, modo demostración: un descanso entre series con cuenta atrás"><figcaption>Descanso</figcaption></figure>
+  </div>
+
   <h2>Privacidad</h2>
   <div class="note">
     <p>Las notificaciones se procesan en tu teléfono y su texto solo se guarda <strong>en memoria</strong>; el proyecto no tiene servidores ni telemetría. Pero lo que muestran las gafas <strong>pasa por Even App</strong>, que es de Even Realities y se rige por sus propias condiciones.</p>
     <p>Cada app tiene un nivel de privacidad que eliges tú: <strong>L0</strong> no se lee nada, <strong>L1</strong> solo que hay un aviso, <strong>L2</strong> el título, <strong>L3</strong> título y texto, <strong>L4</strong> los campos estándar autorizados. Ninguna app está autorizada por defecto y puedes revocarlo cuando quieras. Detalles en <a href="https://github.com/JuegaconCoda/GlanceNative/blob/main/PRIVACY.es.md">PRIVACY.es.md</a>.</p>
   </div>
 
-  <h2>Descargar la Beta</h2>
-  <p>Versión <strong>0.9.6</strong> de la app Android con el plugin <strong>1.0.0</strong>. Sigue siendo software en pruebas: puede fallar.</p>
-  <p><a class="button primary" href="https://github.com/JuegaconCoda/GlanceNative/releases/latest">Descargar Beta</a></p>
-  <p>SHA-256 del APK <code>GlanceNative-0.9.6.apk</code> (compruébalo antes de instalarlo):</p>
-  <pre><code>4256a6c3554663ff6ceb9ba9394d6e3967064ca42a69647a14abc375ee2b213d</code></pre>
+  <h2>Descargar</h2>
+  <p>Versión <strong>1.0.0</strong> de la app Android con el plugin <strong>1.0.0</strong>. Software libre mantenido por una sola persona: aún puede fallar en teléfonos distintos de los probados.</p>
+  <!-- RELEASE-PENDING:start -->
+  <p><strong>Estado de la publicación.</strong> La 1.0.0 aparecerá en la página Releases cuando Even Hub apruebe el plugin. Hasta entonces, la descarga más reciente es la 0.9.6 (mismo certificado, mismo plugin), y la 1.0.0 la actualizará encima.</p>
+  <!-- RELEASE-PENDING:end -->
+  <p><a class="button primary" href="https://github.com/JuegaconCoda/GlanceNative/releases/latest">Descargar</a></p>
+  <p>SHA-256 del APK <code>GlanceNative-1.0.0.apk</code> (compruébalo antes de instalarlo):</p>
+  <pre><code>@@APK_SHA256@@</code></pre>
   <p>En PowerShell, desde la carpeta de la descarga:</p>
-  <pre><code>Get-FileHash .\GlanceNative-0.9.6.apk -Algorithm SHA256</code></pre>
+  <pre><code>Get-FileHash .\GlanceNative-1.0.0.apk -Algorithm SHA256</code></pre>
   <p>El resultado debe coincidir con el valor de arriba.</p>
-  <p><strong>Certificado de firma nuevo desde la 0.9.6</strong> (SHA-256 <code>0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99</code>). Si tienes la 0.9.2, desinstálala antes de instalar la 0.9.6: Android no actualiza una app firmada con otra clave, y se pierde su configuración. Detalles en <a href="https://github.com/JuegaconCoda/GlanceNative/blob/main/SECURITY.es.md">SECURITY.es.md</a>.</p>
+  <p><strong>Certificado de firma</strong> (0.9.6 y posteriores): SHA-256 <code>0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99</code>. La 1.0.0 actualiza la 0.9.6 encima. <strong>Si tenías una versión anterior a la 0.9.6, desinstálala antes, en todos los usuarios y perfiles del teléfono</strong> (usuario principal, otros usuarios, Espacio privado y perfil de trabajo): Android no actualiza una app firmada con otra clave, y se pierde su configuración. <a href="https://github.com/JuegaconCoda/GlanceNative/blob/main/docs/installation.es.md#si-tenías-una-versión-anterior-a-la-096-desinstálala-de-todos-los-usuarios-y-perfiles">Cómo hacerlo</a>. Detalles en <a href="https://github.com/JuegaconCoda/GlanceNative/blob/main/SECURITY.es.md">SECURITY.es.md</a>.</p>
 
   <h2>Limitaciones conocidas</h2>
   <ul>
     <li>La interfaz está en inglés y en español.</li>
     <li>Hasta 8 apps configuradas a la vez.</li>
-    <li>Probada en un único modelo de teléfono (Nothing Phone (2)).</li>
+    <li>Probada en dos modelos de teléfono (Pixel 9 y Nothing Phone (2)); sin promesa para otros teléfonos.</li>
+    <li>El nombre de paquete de las apps autorizadas llega a Even App desde el nivel L1; los alias opacos están previstos para la 1.1.</li>
+    <li>La conexión es local, por <code>127.0.0.1</code>.</li>
     <li>Con el teléfono bloqueado, el comportamiento no está del todo verificado.</li>
-    <li>El plugin se obtiene por invitación a su Beta de Even Hub.</li>
+    <!-- EVEN-HUB-REVIEW:start --><li>El plugin está pendiente de la revisión de Even Hub; mientras tanto se obtiene por invitación a su Beta.</li><!-- EVEN-HUB-REVIEW:end -->
   </ul>
   <p>La lista completa está en el <a href="https://github.com/JuegaconCoda/GlanceNative/blob/main/README.es.md#limitaciones-conocidas">README</a>.</p>
 </main>

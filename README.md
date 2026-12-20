@@ -4,11 +4,11 @@
 
 **English** · [Español](README.es.md)
 
-![Version 0.9.6](https://img.shields.io/badge/version-0.9.6-2ea44f) ![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--only-blue) ![Android and Even G2](https://img.shields.io/badge/platform-Android%20%2B%20Even%20G2-0a7a2f) ![Public Beta](https://img.shields.io/badge/status-public%20beta-orange)
+![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-2ea44f) ![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--only-blue) ![Android and Even G2](https://img.shields.io/badge/platform-Android%20%2B%20Even%20G2-0a7a2f)
 
 **Your Android notifications, filtered by you, on your Even G2 glasses.**
 
-<p align="center"><a href="https://github.com/JuegaconCoda/GlanceNative/releases/latest"><b>⬇ Download the Beta</b></a> &nbsp;·&nbsp; <a href="https://juegaconcoda.github.io/GlanceNative/en/"><b>Website</b></a></p>
+<p align="center"><a href="https://github.com/JuegaconCoda/GlanceNative/releases/latest"><b>⬇ Download</b></a> &nbsp;·&nbsp; <a href="https://juegaconcoda.github.io/GlanceNative/en/"><b>Website</b></a></p>
 
 <p align="center">
   <img src="docs/assets/hud-navigation-1152.png" width="32%" alt="Glasses view: a navigation instruction, turn right in 150 metres">
@@ -20,7 +20,11 @@ GlanceNative shows the notifications you choose from your Android phone on your 
 
 > **Independent project.** GlanceNative is not an official Even Realities app. It is not developed, sponsored or endorsed by Even Realities, nor affiliated with it. "Even", "Even Realities", "Even G2", "Even App" and "Even Hub" belong to their owners and are mentioned only to describe compatibility.
 
-> **Version 0.9.6.** This is still test software: it may fail, and it has been tested on a single phone model. Do not rely only on what the glasses show for anything important. Current versions: Android app 0.9.6 and plugin 1.0.0 ([changelog](CHANGELOG.md)). 0.9.6 has a new signing certificate: [uninstall earlier versions first](#signing-certificate-change). The project was formerly called "Even Intelligence".
+> **Version 1.0.0.** The first stable version of the Android app, working with plugin 1.0.0 ([changelog](CHANGELOG.md)). It is free software maintained by one person: it may still fail on phones other than the ones it was tested on, so do not rely only on what the glasses show for anything important. If you had a version older than 0.9.6, you must [uninstall it first](#signing-certificate-change), on **every** user and profile of the phone. The project was formerly called "Even Intelligence".
+
+<!-- RELEASE-PENDING:start -->
+> **Release status.** Version 1.0.0 will be published on the Releases page once Even Hub approves the plugin. Until then, the newest download there is **0.9.6**, which has the same certificate and works with the same plugin; 1.0.0 then updates it in place.
+<!-- RELEASE-PENDING:end -->
 
 ## What it does
 
@@ -46,6 +50,16 @@ Mock-ups with sample data: the text is made up and the background is a blurred i
 </tr>
 </table>
 
+## Plugin demo
+
+Captures of the plugin's demo mode, taken in Even Hub's simulator with invented data. Every screen says DEMO. The dark background is only there for the picture: on the real glasses you see the green text over what is in front of you.
+
+<p align="center">
+  <img src="docs/assets/demo-en-message.png" width="32%" alt="Simulated glasses screen, demo mode: a message from Laura asking to meet at 7 at the square">
+  <img src="docs/assets/demo-en-roundabout.png" width="32%" alt="Simulated glasses screen, demo mode: at the roundabout, take the second exit, with the roundabout icon">
+  <img src="docs/assets/demo-en-rest.png" width="32%" alt="Simulated glasses screen, demo mode: a rest between sets with a countdown">
+</p>
+
 ## Requirements
 
 | | |
@@ -54,21 +68,23 @@ Mock-ups with sample data: the text is made up and the background is a blurred i
 | Glasses | Even G2, set up in Even App |
 | Even App | 2.2.10 or later, with Even Hub plugins |
 | Interface language | English and Spanish |
-| Actually tested | **One phone only: a Nothing Phone (2)**, with real Even G2; plus Android emulators (API 36 and 37) |
+| Actually tested | **Two phones: a Google Pixel 9 and a Nothing Phone (2)**, with real Even G2; plus Android emulators (API 36 and 37) |
 
-Other phones have not been tested. Compatibility with every Android app or manufacturer is not promised.
+Other phones have not been tested, and some manufacturers restrict background apps. Compatibility with every phone, Android app or manufacturer is not promised.
 
 ## Install
 
-**[⬇ Download the latest Beta](https://github.com/JuegaconCoda/GlanceNative/releases/latest)** (the Releases page of this repository).
+**[⬇ Download the latest version](https://github.com/JuegaconCoda/GlanceNative/releases/latest)** (the Releases page of this repository).
 
-The full, step-by-step [installation guide](docs/installation.md) needs no programming knowledge. In short:
+The full, step-by-step [installation guide](docs/installation.md) needs no programming knowledge, and names every button in English and Spanish. In short:
 
-1. **Download the APK** `GlanceNative-0.9.6.apk` from this repository's [Releases](../../releases) page. Only download it from there.
+1. **Download the APK** `GlanceNative-1.0.0.apk` from this repository's [Releases](../../releases) page. Only download it from there.
 2. **Check its SHA-256** before opening it (next section). If it does not match, do not install it.
 3. **Install it.** Android asks you to allow installing from your browser or file manager; you can withdraw that permission afterwards. Do not turn off Play Protect or other protections.
-4. **Allow notification access:** GlanceNative → **Inicio** → *Abrir acceso de Android*. On **Android 13 or later** this setting may appear as *restricted*, because the app did not come from a store: Settings → Apps → GlanceNative → More (⋮) → *Allow restricted settings*, then try again. Do this only if the SHA-256 matched. The wording and place vary by manufacturer ([details](docs/installation.md#3-allow-notification-access)).
+4. **Allow notification access:** GlanceNative → **Home** (*Inicio*) → *Open Android access* (*Abrir acceso de Android*). On **Android 13 or later** this setting may appear as *restricted*, because the app did not come from a store: Settings → Apps → GlanceNative → More (⋮) → *Allow restricted settings*, then try again. Do this only if the SHA-256 matched. The wording and place vary by manufacturer ([details](docs/installation.md#3-allow-notification-access)).
 5. **Get the plugin** (see [Plugin access](#plugin-access)), then link the app and the plugin as the guide explains.
+
+**Had a version older than 0.9.6?** [Uninstall it first](docs/installation.md#if-you-had-a-version-older-than-096-uninstall-it-from-every-user-and-profile), from **every** user and profile of the phone (main user, other users, Private space and work profile).
 
 ### Check the SHA-256
 
@@ -76,35 +92,45 @@ The expected value is in the release notes on the Releases page and in `SHA256SU
 
 - **Windows** (PowerShell, in the folder where you downloaded it):
   ```powershell
-  Get-FileHash .\GlanceNative-0.9.6.apk -Algorithm SHA256
+  Get-FileHash .\GlanceNative-1.0.0.apk -Algorithm SHA256
   ```
 - **macOS** (Terminal):
   ```sh
-  shasum -a 256 GlanceNative-0.9.6.apk
+  shasum -a 256 GlanceNative-1.0.0.apk
   ```
-- **Linux:** `sha256sum GlanceNative-0.9.6.apk`
+- **Linux:** `sha256sum GlanceNative-1.0.0.apk`
 - **Android:** there is no built-in tool. Check it on a computer, or with a file manager that shows SHA-256 checksums.
 
-The official APK is signed with the certificate whose SHA-256 is `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99` ([SECURITY.md](SECURITY.md#verifying-an-official-apk)). You can also [build it yourself](docs/building.md) and compare: the unsigned APK built from this repository is byte-identical to the maintainer's ([how](docs/releasing.md#verifying-against-this-source)).
+SHA-256 of `GlanceNative-1.0.0.apk`:
+
+`@@APK_SHA256@@`
+
+The official APK is signed with the certificate whose SHA-256 is `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99` (check it with `apksigner verify --print-certs`: [SECURITY.md](SECURITY.md#verifying-an-official-apk)). You can also [build it yourself](docs/building.md) and compare: the unsigned APK built from this repository is byte-identical to the maintainer's ([how](docs/releasing.md#verifying-against-this-source)).
 
 ### Signing certificate change
 
-Since **0.9.6** (19 December 2026) the official APK is signed with a new certificate, because the key of the old one could no longer be used. The package name is still `com.glancenative`.
+Since **0.9.6** (19 December 2026) the official APK is signed with a new certificate, because the key of the old one could no longer be used. The package name is still `com.glancenative`. Version 1.0.0 uses the same certificate as 0.9.6, so it **updates 0.9.6 in place** without uninstalling.
 
-- New certificate SHA-256: `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`
-- Old certificate SHA-256 (0.9.0 to 0.9.5): `0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e`
+- Current certificate SHA-256 (0.9.6 and later): `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`
+- Old certificate SHA-256 (0.9.0 to 0.9.5; only 0.9.2 was published): `0d0b881bf19accaef82ed5a3a798c01634410a3af8199ac59ae09ace1157ff1e`. An APK signed with it and newer than 0.9.5 is not official.
 
-Android does not update an app signed with another key. If you have 0.9.5 or earlier, **uninstall it before installing 0.9.6**: its settings are lost, so link the app and the plugin again afterwards.
+Android does not update an app signed with another key. If you have 0.9.2 (or any build before 0.9.6), **uninstall it before installing**, [from every user and profile](docs/installation.md#if-you-had-a-version-older-than-096-uninstall-it-from-every-user-and-profile) of the phone: its settings are lost, so link the app and the plugin again afterwards.
 
 ## Plugin access
 
-The plugin **GlanceNative** is in a private Beta of Even Hub, by invitation:
+The plugin **GlanceNative** (Even Hub ID `com.glancenative.hub`, version 1.0.0) is the part that runs inside Even App. It is a new Even Hub app: the earlier one is no longer used, so the link is created again.
+
+<!-- EVEN-HUB-REVIEW:start -->
+**Status: waiting for Even Hub's review.** It is not in the public catalog yet. Until it is approved, it is available in a private Beta, by invitation:
 
 1. Write to **glancenative@gmail.com** from any address, giving **the email address of your Even account** (the one you use in Even App).
 2. The maintainer adds that account to the plugin's Beta by hand. There is no fixed delay: it may take some days.
 3. When you are added, accept the invitation in Even App and install the plugin from there.
 
 **Do not post your email address in an Issue**: Issues are public. Your address is used only to give you access to the Beta, and you can ask for it to be removed at the same address ([PRIVACY.md](PRIVACY.md)).
+<!-- EVEN-HUB-REVIEW:end -->
+
+Without a link to the Android app, the plugin offers **Try demo**: a walk through its main screens with invented data, marked DEMO, with no network and no notifications.
 
 ## Privacy
 
@@ -112,15 +138,15 @@ Notifications are processed on your phone and their text is kept **in memory onl
 
 ## Known limitations
 
-- The interface is in **English and Spanish** (app and plugin).
+- The interface is in **English and Spanish** (app and plugin). Technical diagnostics of development builds are Spanish only.
 - **Up to 8 apps** configured at a time.
-- **The package name reaches Even App.** From L1, Even App can receive the package name (for example, `com.whatsapp`) of every authorized app, even when no text is sent. Replacing it with an alias is being considered for a future version, with no committed date ([PRIVACY.md](PRIVACY.md)).
+- **The package name reaches Even App.** From L1, Even App can receive the package name (for example, `com.whatsapp`) of every authorized app, even when no text is sent. Replacing it with an opaque alias is planned for 1.1, with no committed date ([PRIVACY.md](PRIVACY.md)).
+- **The connection is local.** The app and the plugin talk over `127.0.0.1`, port 4179, inside the phone; nothing goes out to the internet from the app. Only one installed app can use that port at a time.
 - **Locked phone: not fully verified.** With the default settings the plugin stops receiving when the phone locks and asks to clear the glasses, and normally resumes on return. This has not been fully verified on real hardware.
-- **Tested on a single phone model** (Nothing Phone (2)). Other manufacturers may stop background apps and cut the connection. Battery use has not been measured.
-- **Card limit:** the app keeps up to 8 notifications at once. When a new one arrives with the limit full, the oldest one that is not pinned or the main card is dropped; that can be the temporary alert shown at that moment.
+- **Tested on two phone models** (Pixel 9 and Nothing Phone (2)). Other manufacturers may stop background apps and cut the connection. Battery use has not been measured.
+- **Card limit:** the app keeps up to 8 notifications at once. When a new one arrives with the limit full, the oldest one that is not pinned, the main card or the notice being read is dropped.
 - The glasses do not confirm what they drew; "sent" means the plugin received it.
 - Your own filters share the *Notificaciones* layout. Rules do not inspect chat-style messages, calls or media notifications at L4.
-- Only one installed app can use local port 4179 at a time.
 - On Android 15 or later, Android itself hides notices in which it detects one-time codes.
 
 Compatibility with other glasses or platforms (for example MentraOS) is **not available**. It is only a possible future line of work.
@@ -139,7 +165,7 @@ GlanceNative is free and will stay free, with no paid features. If you want to, 
 
 ## Develop
 
-[Architecture](docs/architecture.md) · [Build and test](docs/building.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/releasing.md) · [0.9.2 release notes](docs/release-notes-0.9.2.md) · [Changelog](CHANGELOG.md)
+[Architecture](docs/architecture.md) · [Build and test](docs/building.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/releasing.md) · [Changelog](CHANGELOG.md)
 
 ## License
 

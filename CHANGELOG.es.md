@@ -2,7 +2,19 @@
 
 [English](CHANGELOG.md) · **Español**
 
-Las versiones hasta la 0.9.1 fueron candidatas de desarrollo y nunca se publicaron. La 0.9.2 es la primera Beta pública.
+Las versiones hasta la 0.9.1 fueron candidatas de desarrollo y nunca se publicaron. La 0.9.2 fue la primera Beta pública; la 1.0.0 es la primera versión estable.
+
+## 1.0.0 (100) · plugin 1.0.0 · primera versión estable
+
+La primera versión estable. Mismo certificado de firma que la 0.9.6 (SHA-256 `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`): **actualiza la 0.9.6 encima** y conserva sus ajustes y el vínculo. El plugin 1.0.0 no cambia respecto al que venía con la 0.9.6.
+
+- **Tabla local de notificaciones:** cuando está llena (8 notificaciones), una nueva ya no expulsa el aviso que se está leyendo; deja sitio la notificación más antigua de las demás. Nada más cambia del tope.
+- **Los textos de Acerca de, Privacidad y código abierto** ya no dicen que la app está «en desarrollo previo a su primera versión pública», que la licencia «se publicará» ni que la política de privacidad llegará más adelante. Acerca de indica la licencia (`GPL-3.0-only`) y dónde está el código fuente. Acerca de muestra *Versión 1.0.0 (100)* y Diagnóstico muestra 1.0.0.
+- **Cabeceras SPDX** (`GPL-3.0-only`) en todos los fuentes Kotlin de la app.
+- **Documentación:** guía de instalación con todos los botones en español y en inglés, pasos para los ajustes restringidos de Android, comprobación del certificado y cómo desinstalar una versión anterior en todos los usuarios y perfiles (usuario principal, otros usuarios, Espacio privado, perfil de trabajo). README, privacidad, seguridad y publicación de versiones al día para la 1.0, y también la web.
+- **Limitaciones en la 1.0:** el nombre de paquete de las apps autorizadas sigue llegando a Even App desde L1 (los alias opacos están previstos para la 1.1); la conexión es local, `127.0.0.1:4179`; probada en un Pixel 9 y un Nothing Phone (2), sin prometer otros teléfonos.
+- Sin permisos nuevos, sin acceso nuevo a la red, sin cambios en el protocolo local.
+- Si tienes una versión anterior a la 0.9.6 (la 0.9.2 o una compilación más antigua), **desinstálala antes, en todos los usuarios y perfiles del teléfono**: está firmada con otro certificado.
 
 ## 0.9.6 (65) · plugin 1.0.0
 

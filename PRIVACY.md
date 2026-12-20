@@ -2,7 +2,7 @@
 
 **English** · [Español](PRIVACY.es.md)
 
-> Applies to Android app 0.9.6 and plugin 1.0.0 (Even Hub ID `com.glancenative.hub`); the plugin's demo mode uses only invented data built into the plugin. It describes the verified behavior of this code. It has had no legal review.
+> Applies to Android app 1.0.0 and plugin 1.0.0 (Even Hub ID `com.glancenative.hub`); the plugin's demo mode uses only invented data built into the plugin. It describes the verified behavior of this code. It has had no legal review.
 >
 > **Responsible:** the maintainer of GlanceNative, an individual volunteer developer who publishes under the project's name. **Privacy contact:** glancenative@gmail.com.
 
@@ -66,7 +66,7 @@ Backups and device transfer are disabled for all of it. *Probar regla* uses only
 
 Only toward the plugin, inside the phone, through an authenticated local channel: the fields allowed by each app's level, **the package name of the authorized app**, its visible name, aliases instead of the native identifiers of notices and channels, icon, template, your HUD design and, if enabled, the phone's battery. Rules, filter names and statistics are not sent.
 
-**The package name reaches Even App.** The plugin runs inside Even App, so Even App can receive the package name (for example, `com.whatsapp`) of every authorized app from L1, even when no text is sent. This is a known limitation of this version. Replacing it with an opaque per-app alias is being considered for a future version, with no committed date.
+**The package name reaches Even App.** The plugin runs inside Even App, so Even App can receive the package name (for example, `com.whatsapp`) of every authorized app from L1, even when no text is sent. This is a known limitation of version 1.0. Replacing it with an opaque per-app alias is planned for 1.1, with no committed date.
 
 ## Even App and the glasses
 
@@ -86,9 +86,9 @@ Diagnostics show states, fixed codes and counters, without notification text, an
 - *Quitar* deletes a picture of your glasses.
 - Uninstalling deletes all the app's data. The plugin's data stays in Even App until you remove it there.
 
-## Contacting the project and Beta access
+## Contacting the project and plugin access
 
-To get the plugin you write to glancenative@gmail.com with the email address of your Even account. The maintainer uses it only to add you to the plugin's Beta in Even Hub (where Even Realities processes it under its terms) and, if you ask, to tell you about new versions. It is not published, sold or shared with anyone else, and it is never put in this repository. Ask at the same address to have it removed; that also removes your Beta access. Do not post your address in a public Issue.
+While the plugin is waiting for Even Hub's review and is available only in a private Beta, you get it by writing to glancenative@gmail.com with the email address of your Even account. The maintainer uses it only to add you to the plugin's Beta in Even Hub (where Even Realities processes it under its terms) and, if you ask, to tell you about new versions. It is not published, sold or shared with anyone else, and it is never put in this repository. Ask at the same address to have it removed; that also removes your Beta access. Once the plugin is in the public catalog, no email is needed to get it; this address stays only for contact, security reports and, if you ask, news of new versions. Do not post your address in a public Issue.
 
 Issues on GitHub are public and governed by GitHub's terms. The *Reportar un problema* form (Google Forms) is processed by Google under its terms; the maintainer reads the answers.
 

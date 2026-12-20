@@ -2,7 +2,19 @@
 
 **English** · [Español](CHANGELOG.es.md)
 
-Versions up to 0.9.1 were development candidates and were never published. 0.9.2 is the first public Beta.
+Versions up to 0.9.1 were development candidates and were never published. 0.9.2 was the first public Beta; 1.0.0 is the first stable version.
+
+## 1.0.0 (100) · plugin 1.0.0 · first stable version
+
+The first stable version. Same signing certificate as 0.9.6 (SHA-256 `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`): it **updates 0.9.6 in place** and keeps its settings and link. Plugin 1.0.0 is unchanged from the one that came with 0.9.6.
+
+- **Local notification table:** when it is full (8 notifications), a new one no longer drops the notice that is being read; the oldest other notification makes room instead. Nothing else about the cap changes.
+- **About, Privacy and open-source texts** no longer say the app is "in development before its first public version", that the license "will be published" or that the privacy policy is yet to come. About states the license (`GPL-3.0-only`) and where the source code is. About shows *Version 1.0.0 (100)* and Diagnostics shows 1.0.0.
+- **SPDX headers** (`GPL-3.0-only`) in every Kotlin source of the app.
+- **Documentation:** installation guide with every button in English and Spanish, steps for Android's restricted settings, certificate check, and how to uninstall an older version from every user and profile (main user, other users, Private space, work profile). README, privacy, security and releasing documents brought up to 1.0, and the website too.
+- **Limitations as of 1.0:** the package name of authorized apps still reaches Even App from L1 (opaque aliases are planned for 1.1); the connection is local, `127.0.0.1:4179`; tested on a Pixel 9 and a Nothing Phone (2), with no promise for other phones.
+- No new permission, no new network access, no change to the local protocol.
+- If you have a version older than 0.9.6 (0.9.2 or an older build), **uninstall it first, from every user and profile of the phone**: it is signed with another certificate.
 
 ## 0.9.6 (65) · plugin 1.0.0
 

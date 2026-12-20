@@ -2,7 +2,7 @@
 
 [English](PRIVACY.md) · **Español**
 
-> Se aplica a la app Android 0.9.6 y al plugin 1.0.0 (ID de Even Hub `com.glancenative.hub`); el modo demostración del plugin solo usa datos inventados incluidos en el propio plugin. Describe el comportamiento verificado de este código. No ha tenido revisión jurídica.
+> Se aplica a la app Android 1.0.0 y al plugin 1.0.0 (ID de Even Hub `com.glancenative.hub`); el modo demostración del plugin solo usa datos inventados incluidos en el propio plugin. Describe el comportamiento verificado de este código. No ha tenido revisión jurídica.
 >
 > **Responsable:** el mantenedor de GlanceNative, un desarrollador voluntario particular que publica con el nombre del proyecto. **Contacto de privacidad:** glancenative@gmail.com.
 
@@ -66,7 +66,7 @@ Las copias de seguridad y la transferencia entre dispositivos están desactivada
 
 Solo hacia el plugin, dentro del teléfono, por un canal local autenticado: los campos que permite el nivel de cada app, **el nombre de paquete de la app autorizada**, su nombre visible, alias en lugar de los identificadores nativos de avisos y canales, el icono, la plantilla, tu diseño del HUD y, si la activas, la batería del teléfono. No se envían reglas, nombres de filtros ni estadísticas.
 
-**El nombre de paquete llega a Even App.** El plugin se ejecuta dentro de Even App, así que Even App puede recibir el nombre de paquete (por ejemplo, `com.whatsapp`) de cada app autorizada desde L1, aunque no se envíe ningún texto. Es una limitación conocida de esta versión. Se estudia sustituirlo por un alias opaco por app en una versión futura, sin fecha comprometida.
+**El nombre de paquete llega a Even App.** El plugin se ejecuta dentro de Even App, así que Even App puede recibir el nombre de paquete (por ejemplo, `com.whatsapp`) de cada app autorizada desde L1, aunque no se envíe ningún texto. Es una limitación conocida de la versión 1.0. Sustituirlo por un alias opaco por app está previsto para la 1.1, sin fecha comprometida.
 
 ## Even App y las gafas
 
@@ -86,9 +86,9 @@ Los diagnósticos muestran estados, códigos fijos y contadores, sin texto de av
 - *Quitar* elimina una imagen de tus gafas.
 - Desinstalar elimina todos los datos de la app. Los del plugin siguen en Even App hasta que los quites allí.
 
-## Contacto con el proyecto y acceso a la Beta
+## Contacto con el proyecto y acceso al plugin
 
-Para conseguir el plugin escribes a glancenative@gmail.com con el correo de tu cuenta de Even. El mantenedor lo usa solo para añadirte a la Beta del plugin en Even Hub (donde lo trata Even Realities según sus condiciones) y, si lo pides, para avisarte de versiones nuevas. No se publica, no se vende ni se comparte con nadie más, y nunca se guarda en este repositorio. Pide en esa misma dirección que se borre; eso también retira tu acceso a la Beta. No publiques tu dirección en un Issue público.
+Mientras el plugin esté pendiente de la revisión de Even Hub y solo disponible en una Beta privada, lo consigues escribiendo a glancenative@gmail.com con el correo de tu cuenta de Even. El mantenedor lo usa solo para añadirte a la Beta del plugin en Even Hub (donde lo trata Even Realities según sus condiciones) y, si lo pides, para avisarte de versiones nuevas. No se publica, no se vende ni se comparte con nadie más, y nunca se guarda en este repositorio. Pide en esa misma dirección que se borre; eso también retira tu acceso a la Beta. Cuando el plugin esté en el catálogo público, no hará falta ningún correo para conseguirlo; esa dirección queda solo para contacto, avisos de seguridad y, si lo pides, novedades de versiones. No publiques tu dirección en un Issue público.
 
 Los Issues de GitHub son públicos y se rigen por las condiciones de GitHub. El formulario *Reportar un problema* (Google Forms) lo trata Google según sus condiciones; el mantenedor lee las respuestas.
 
