@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -13,8 +14,8 @@ android {
         applicationId = "com.glancenative"
         minSdk = 26
         targetSdk = 37
-        versionCode = 65
-        versionName = "0.9.6"
+        versionCode = 100
+        versionName = "1.0.0"
     }
     buildFeatures { compose = true; buildConfig = true }
     // Per-app language (Android 13+ system settings), generated from res/values-*; res/values is English, see res/resources.properties.

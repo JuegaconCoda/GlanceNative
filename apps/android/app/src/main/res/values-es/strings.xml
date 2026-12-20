@@ -31,9 +31,9 @@
     <string name="language_other_fallback">Si tu teléfono usa otro idioma, GlanceNative usa el inglés.</string>
 
     <string name="about_version">Versión %1$s (%2$d)</string>
-    <string name="about_summary">Lleva tus notificaciones de Android, filtradas por ti, a las gafas Even G2. Proyecto independiente, sin afiliación con Even Realities, en desarrollo previo a su primera versión pública.</string>
+    <string name="about_summary">Lleva tus notificaciones de Android, filtradas por ti, a las gafas Even G2. Proyecto independiente, sin afiliación con Even Realities.</string>
     <string name="about_open_source">Código abierto</string>
-    <string name="about_open_source_body">Se publicará como software libre. La licencia y el enlace al código fuente se añadirán cuando estén formalizados.</string>
+    <string name="about_open_source_body">Software libre bajo la Licencia Pública General de GNU, versión 3 solamente (GPL-3.0-only). Código fuente: github.com/JuegaconCoda/GlanceNative</string>
     <string name="about_third_party">Componentes de terceros: AndroidX, Jetpack Compose, Material 3 y Kotlin (Apache 2.0).</string>
     <string name="about_support_title">Apoyar el proyecto</string>
     <string name="about_support_body">GlanceNative es y seguirá siendo gratuita, sin funciones de pago ni publicidad. Si quieres, puedes apoyar su desarrollo con una aportación voluntaria.</string>
@@ -91,7 +91,7 @@
     <string name="privacy_level_4">Los campos estándar del aviso (texto ampliado, líneas, resumen) y, si activas «Lectura ampliada» para esa app, el texto público que muestra en pantalla.</string>
     <string name="privacy_manage_apps">Gestionar aplicaciones</string>
     <string name="privacy_local_title">Procesamiento local</string>
-    <string name="privacy_local_body">Los avisos se procesan en este teléfono y solo viven en memoria. La app no se conecta a Internet: entrega el contenido autorizado al plugin de Even App por un canal local firmado. La política de privacidad se publicará con la versión pública.</string>
+    <string name="privacy_local_body">Los avisos se procesan en este teléfono y solo viven en memoria. La app no se conecta a Internet: entrega el contenido autorizado al plugin de Even App por un canal local firmado. La política de privacidad está en el repositorio del proyecto (PRIVACY.md).</string>
     <string name="privacy_protect_screen">Proteger contenido de pantalla</string>
     <string name="privacy_protect_screen_note">Puede bloquear capturas, grabaciones y compartición de esta app.</string>
     <string name="disclosure_expanded">Expandido</string>

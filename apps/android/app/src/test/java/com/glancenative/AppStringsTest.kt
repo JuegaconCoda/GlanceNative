@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.glancenative
 
 import org.junit.Assert.assertEquals
@@ -34,7 +35,7 @@ class AppStringsTest {
     private val newIn19e4 = setOf("icon_exit", "icon_roundabout", "icon_merge", "hud_delivery_icons")
 
     /** 19E.4 (D20): the plugin is called «GlanceNative» in Even Hub, so these texts no longer match their 0.9.3 origin. */
-    private val changedIn19e4 = setOf("setup_requirements_why", "trouble_no_plugin_text")
+    private val changedIn19e4 = setOf("setup_requirements_why", "trouble_no_plugin_text", "privacy_local_body") // 19E.5: privacy_local_body no longer says the policy is yet to be published
 
     /** name -> text; plurals as name#quantity. Android escapes are resolved. */
     private fun texts(folder: File): Map<String, Text> {

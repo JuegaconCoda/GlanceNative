@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.glancenative
 
 import org.junit.Assert.assertEquals
@@ -61,9 +62,9 @@ class AppLanguageResourcesTest {
             "settings_report_unavailable" to "No hay ninguna app para abrir el formulario. Dirección: %1\$s",
             "about_version" to "Versión %1\$s (%2\$d)",
             "about_summary" to "Lleva tus notificaciones de Android, filtradas por ti, a las gafas Even G2. Proyecto independiente, sin " +
-                "afiliación con Even Realities, en desarrollo previo a su primera versión pública.",
+                "afiliación con Even Realities.",
             "about_open_source" to "Código abierto",
-            "about_open_source_body" to "Se publicará como software libre. La licencia y el enlace al código fuente se añadirán cuando estén formalizados.",
+            "about_open_source_body" to "Software libre bajo la Licencia Pública General de GNU, versión 3 solamente (GPL-3.0-only). Código fuente: github.com/JuegaconCoda/GlanceNative",
             "about_third_party" to "Componentes de terceros: AndroidX, Jetpack Compose, Material 3 y Kotlin (Apache 2.0).",
             "about_support_title" to "Apoyar el proyecto",
             "about_support_body" to "GlanceNative es y seguirá siendo gratuita, sin funciones de pago ni publicidad. Si quieres, puedes apoyar " +
