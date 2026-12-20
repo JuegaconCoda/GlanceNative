@@ -24,6 +24,10 @@ This is a small volunteer project, without rewards. We will try to reply and to 
 | Earlier versions (0.9.6 and before) | None: update to the latest |
 | Development candidates (up to 0.9.1) | Never published; no support |
 
+<!-- RELEASE-PENDING:start -->
+Until 1.0.0 is published, 0.9.6 is the latest published version and gets the same support.
+<!-- RELEASE-PENDING:end -->
+
 ## Relevant surface
 
 - **Local channel** on IPv4 loopback: HMAC per purpose, single-use challenges, pinned origin (with a local origin, a change of port is accepted by default and can be turned off), size and time limits, signed responses.

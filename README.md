@@ -23,7 +23,7 @@ GlanceNative shows the notifications you choose from your Android phone on your 
 > **Version 1.0.0.** The first stable version of the Android app, working with plugin 1.0.0 ([changelog](CHANGELOG.md)). It is free software maintained by one person: it may still fail on phones other than the ones it was tested on, so do not rely only on what the glasses show for anything important. If you had a version older than 0.9.6, you must [uninstall it first](#signing-certificate-change), on **every** user and profile of the phone. The project was formerly called "Even Intelligence".
 
 <!-- RELEASE-PENDING:start -->
-> **Release status.** Version 1.0.0 will be published on the Releases page once Even Hub approves the plugin. Until then, the newest download there is **0.9.6**, which has the same certificate and works with the same plugin; 1.0.0 then updates it in place.
+> **Release status.** Version 1.0.0 will be published on the Releases page once Even Hub approves the plugin. Until then, the newest download there is **0.9.6**, which has the same certificate and works with the same plugin; 1.0.0 then updates it in place. The SHA-256 of `GlanceNative-0.9.6.apk` is `4256a6c3554663ff6ceb9ba9394d6e3967064ca42a69647a14abc375ee2b213d`; the 1.0.0 value below applies only once 1.0.0 is published.
 <!-- RELEASE-PENDING:end -->
 
 ## What it does
@@ -153,9 +153,9 @@ Compatibility with other glasses or platforms (for example MentraOS) is **not av
 
 ## Report a problem
 
-- **Bugs and ideas:** open an [Issue](../../issues/new/choose) with the form. Never include notification contents, contact names, link codes (`EIO.…`), passwords, keys, or screenshots with personal data. The app's *Reportar un problema* button opens a separate form (Google Forms) run by the maintainer; Issues are the main channel.
+- **Bugs and ideas:** open an [Issue](../../issues/new/choose) with the form. Never include notification contents, contact names, link codes (`EIO.…`), passwords, keys, or screenshots with personal data. The app's *Report a problem* (*Reportar un problema*) button opens a separate form (Google Forms) run by the maintainer; Issues are the main channel.
 - **Security problems:** never in an Issue. Read [SECURITY.md](SECURITY.md) and write to glancenative@gmail.com.
-- **Troubleshooting:** Ajustes → Diagnóstico → *Solución de problemas*, and the [installation guide](docs/installation.md#if-something-does-not-work).
+- **Troubleshooting:** Settings → Diagnostics → *Troubleshooting* (*Ajustes → Diagnóstico → Solución de problemas*), and the [installation guide](docs/installation.md#if-something-does-not-work).
 
 Help is voluntary and has no guaranteed response times.
 

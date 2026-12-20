@@ -24,6 +24,10 @@ Es un proyecto pequeño y voluntario, sin recompensas. Se intentará responder y
 | Versiones anteriores (la 0.9.6 y anteriores) | Ninguno: actualiza a la última |
 | Candidatos de desarrollo (hasta la 0.9.1) | Nunca publicados; sin soporte |
 
+<!-- RELEASE-PENDING:start -->
+Hasta que se publique la 1.0.0, la 0.9.6 es la última versión publicada y tiene el mismo soporte.
+<!-- RELEASE-PENDING:end -->
+
 ## Superficie relevante
 
 - **Canal local** en el loopback IPv4: HMAC por propósito, desafíos de un solo uso, origen fijado (con un origen local se admite por defecto un cambio de puerto, y se puede desactivar), límites de tamaño y de tiempo, respuestas firmadas.
