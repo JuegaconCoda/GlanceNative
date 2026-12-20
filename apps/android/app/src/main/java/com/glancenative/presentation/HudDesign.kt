@@ -213,24 +213,30 @@ internal object HudDesignStore {
         if (stored == null && !failedLoad) runCatching { read(context) }.onFailure { failedLoad = true }
         return wireFor(protocol)
     }
-    private fun wireFor(protocol: Int) = when { protocol >= 14 -> currentDesign; protocol >= 12 -> masterDesign; protocol == 11 -> placedDesign; else -> signedDesign }
+    private fun wireFor(protocol: Int) = WireDesigns(signedDesign, placedDesign, masterDesign, currentDesign).at(protocol)
 
-    /** Records that [design] travelled to the plugin inside a signed snapshot of [protocol]. */
-    @Synchronized fun markServed(design: String, protocol: Int) {
+    /**
+     * Records that [design] travelled to the plugin inside a signed snapshot of [protocol]. 19E.4: null means the snapshot
+     * carried no design because none applies at that protocol (a design made only of icons new in protocol 14).
+     */
+    @Synchronized fun markServed(design: String?, protocol: Int) {
         val next = DesignDelivery(design, protocol)
         if (served.value != next) served.value = next
     }
 
     /** What the editor can honestly say about the design applied now. */
-    @Synchronized fun deliveryState(): DesignDeliveryState {
-        if (currentDesign == null) return DesignDeliveryState.ORIGINAL
-        val last = served.value
+    @Synchronized fun deliveryState(): DesignDeliveryState =
+        deliveryStateOf(WireDesigns(signedDesign, placedDesign, masterDesign, currentDesign), iconsSince14, partialAt11, served.value)
+
+    /** Pure form of [deliveryState], for tests. */
+    internal fun deliveryStateOf(wire: WireDesigns, iconsSince14: Boolean, partialAt11: Boolean, last: DesignDelivery?): DesignDeliveryState {
+        if (wire.v4 == null) return DesignDeliveryState.ORIGINAL
         return when {
             // Only the exact design this protocol expects counts: anything older is still pending.
-            last == null || last.design != wireFor(last.protocol) -> DesignDeliveryState.PENDING
+            last == null || last.design != wire.at(last.protocol) -> DesignDeliveryState.PENDING
             last.protocol >= 14 -> DesignDeliveryState.SENT
             last.protocol == 11 && partialAt11 -> DesignDeliveryState.SENT_PARTIAL
-            last.protocol <= 10 && placedDesign != signedDesign -> DesignDeliveryState.PLUGIN_TOO_OLD
+            last.protocol <= 10 && wire.v2 != wire.v1 -> DesignDeliveryState.PLUGIN_TOO_OLD
             iconsSince14 -> DesignDeliveryState.SENT_WITHOUT_NEW_ICONS
             else -> DesignDeliveryState.SENT
         }
@@ -307,11 +313,14 @@ internal object HudDesignStore {
     }
 }
 
-internal data class DesignDelivery(val design: String, val protocol: Int)
+internal data class DesignDelivery(val design: String?, val protocol: Int)
 internal enum class DesignDeliveryState { ORIGINAL, PENDING, SENT, SENT_PARTIAL, PLUGIN_TOO_OLD, SENT_WITHOUT_NEW_ICONS }
 
 /** Icons of the catalog that only plugin 1.0.0 (protocol 14) knows: their own exit, roundabout and merge arrows. */
 internal val GLYPHS_SINCE_14 = setOf("exit", "roundabout", "merge")
 
 /** The applied design for protocols 10, 11, 12-13 and 14 (see HudDesignStore.wire). */
-internal data class WireDesigns(val v1: String?, val v2: String?, val v3: String?, val v4: String?)
+internal data class WireDesigns(val v1: String?, val v2: String?, val v3: String?, val v4: String?) {
+    /** The design a snapshot of [protocol] carries. */
+    fun at(protocol: Int) = when { protocol >= 14 -> v4; protocol >= 12 -> v3; protocol == 11 -> v2; else -> v1 }
+}

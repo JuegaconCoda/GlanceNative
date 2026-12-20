@@ -489,6 +489,9 @@ internal object DurableRuntime {
             design, environment) ?: return null
         // Only a design that really fitted in the signed body counts as delivered to the plugin.
         if (design != null && snapshot.body.contains(""""design":$design""")) com.glancenative.presentation.HudDesignStore.markServed(design, protocol)
+        // 19E.4: a design made only of the icons new in protocol 14 has nothing to send below 14; that is delivered too,
+        // so the editor says the plugin keeps the original icons instead of waiting forever.
+        else if (design == null && protocol >= 10 && app.get() != null) com.glancenative.presentation.HudDesignStore.markServed(null, protocol)
         state.value = state.value.copy(acknowledged = maxOf(state.value.acknowledged, ack),
             responses = (server?.served ?: 0) + 1, displaced = snapshot.omitted)
         return snapshot.body

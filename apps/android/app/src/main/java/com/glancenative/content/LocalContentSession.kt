@@ -356,7 +356,8 @@ internal class LocalContentSession(
             val preferred = latest.values.filter { it.occurrence !in protected }
             val retired = identities.values.firstOrNull { it !in active }
                 ?: preferred.minByOrNull { it.receivedMs }?.alias
-                ?: preferred.firstOrNull { it.content.source == sourcePackage && it.groupSummary && !groupSummary }?.alias
+                // Everything else protected: as before, a group summary of the same app may make room, but never the bubble.
+                ?: latest.values.firstOrNull { it.occurrence != display.bubble?.notice && it.content.source == sourcePackage && it.groupSummary && !groupSummary }?.alias
             if (retired == null) { displaced++; return }
             val projected = latest[retired]?.content?.source?.let { policies[it]?.transmit } == true
             if (projected) { wireSequence++; if (retired in active) displaced++ }
