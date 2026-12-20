@@ -2,15 +2,15 @@
 
 **English** · [Español](installation.es.md)
 
-> **Public Beta 0.9.2** ([notes](release-notes-0.9.2.md)). The APK is on this repository's Releases page; the plugin is available by invitation (step 2). You can also [build it yourself](building.md).
+> **Version 0.9.6** (notes on its GitHub release). The APK is on this repository's Releases page; the plugin is available by invitation (step 2). You can also [build it yourself](building.md).
 
-Button names are given in Spanish because the app's interface is currently only in Spanish.
+The app and the plugin are in English and Spanish. Button names below are given in Spanish; with the app in English, the tabs are Home, Apps and Session.
 
 ## What you need
 
 - A phone with Android 8.0 or later. Only one physical model has been tested so far.
 - Even G2 glasses, already working in Even App 2.2.10 or later.
-- The Android app **GlanceNative** and the plugin **GlanceNative for Even G2**. They work together; one alone does nothing.
+- The Android app **GlanceNative** and the plugin **GlanceNative**. They work together; one alone does nothing.
 
 ## 1. Install the app
 
@@ -20,7 +20,7 @@ Button names are given in Spanish because the app's interface is currently only 
 
 ## 2. Get the plugin
 
-The plugin **GlanceNative for Even G2** is in a private Beta of Even Hub, by invitation:
+The plugin **GlanceNative** is in a private Beta of Even Hub, by invitation:
 
 1. Write to **glancenative@gmail.com** with the email address of your Even account. Never post it in an Issue: Issues are public.
 2. Wait until the maintainer adds you. There is no fixed delay.

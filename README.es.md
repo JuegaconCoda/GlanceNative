@@ -16,7 +16,7 @@
   <img src="docs/assets/hud-message-1152.png" width="32%" alt="Vista de las gafas: un mensaje de un contacto llamado Alex">
 </p>
 
-GlanceNative muestra en tus gafas **Even G2** las notificaciones que elijas de tu teléfono Android, filtradas en el propio teléfono con las reglas que tú pongas. Tiene dos partes que funcionan juntas: la app Android **GlanceNative** y el plugin **GlanceNative for Even G2**, que se ejecuta dentro de Even App.
+GlanceNative muestra en tus gafas **Even G2** las notificaciones que elijas de tu teléfono Android, filtradas en el propio teléfono con las reglas que tú pongas. Tiene dos partes que funcionan juntas: la app Android **GlanceNative** y el plugin de Even Hub **GlanceNative**, que se ejecuta dentro de Even App.
 
 > **Proyecto independiente.** GlanceNative no es una app oficial de Even Realities. No está desarrollada, patrocinada ni avalada por Even Realities, ni afiliada a ella. «Even», «Even Realities», «Even G2», «Even App» y «Even Hub» son de sus titulares y se citan solo para indicar compatibilidad.
 
@@ -98,7 +98,7 @@ Android no actualiza una app firmada con otra clave. Si tienes la 0.9.5 o anteri
 
 ## Acceso al plugin
 
-El plugin **GlanceNative for Even G2** está en una Beta privada de Even Hub, por invitación:
+El plugin **GlanceNative** está en una Beta privada de Even Hub, por invitación:
 
 1. Escribe a **glancenative@gmail.com**, desde cualquier dirección, indicando **el correo de tu cuenta de Even** (el que usas en Even App).
 2. El mantenedor añade esa cuenta a la Beta del plugin a mano. No hay un plazo fijo: puede tardar unos días.
@@ -112,7 +112,7 @@ Las notificaciones se procesan en tu teléfono y su texto se guarda **solo en me
 
 ## Limitaciones conocidas
 
-- La interfaz está **solo en español** (app y plugin).
+- La interfaz está **en inglés y en español** (app y plugin).
 - **Hasta 8 apps** configuradas a la vez.
 - **El nombre de paquete llega a Even App.** Desde L1, Even App puede recibir el nombre de paquete (por ejemplo, `com.whatsapp`) de cada app autorizada, aunque no se envíe texto. Se estudia sustituirlo por un alias en una versión futura, sin fecha comprometida ([PRIVACY.es.md](PRIVACY.es.md)).
 - **Teléfono bloqueado: sin verificar del todo.** Con los ajustes por defecto, el plugin deja de recibir al bloquear el teléfono y pide borrar las gafas, y normalmente se reanuda al volver. No se ha verificado del todo con hardware real.

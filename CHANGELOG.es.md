@@ -6,7 +6,9 @@ Las versiones hasta la 0.9.1 fueron candidatas de desarrollo y nunca se publicar
 
 ## 0.9.6 (65) · plugin 1.0.0
 
-- **Certificado de firma nuevo.** El APK va firmado con un certificado nuevo (SHA-256 `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`), porque la clave del antiguo ya no se podía usar. Android no actualiza una app firmada con otra clave: **desinstala la 0.9.5 o anterior antes de instalar la 0.9.6**. Se pierde su configuración; vuelve a vincular la app y el plugin. Consulta [SECURITY.es.md](SECURITY.es.md#verificar-un-apk-oficial).
+La primera versión publicada desde la 0.9.2. Incluye las candidatas sin publicar de abajo (0.9.3 y 0.9.4), además de la 0.9.5 y el plugin 0.1.20, que no tuvieron entrada propia y nunca se publicaron.
+
+- **Certificado de firma nuevo.** El APK va firmado con un certificado nuevo (SHA-256 `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`), porque la clave del antiguo ya no se podía usar. Android no actualiza una app firmada con otra clave: **desinstala cualquier versión anterior (la 0.9.2 o una compilación más antigua) antes de instalar la 0.9.6**. Se pierde su configuración; vuelve a vincular la app y el plugin. Consulta [SECURITY.es.md](SECURITY.es.md#verificar-un-apk-oficial).
 - **Plugin 1.0.0, una app nueva de Even Hub** (`com.glancenative.hub`). Vuelve a vincularlo desde la app Android; el registro anterior del plugin se queda como estaba.
 - **Plugin en inglés y español** (desde la 0.1.20): la página del móvil y las gafas siguen el idioma de la app, con distancias imperiales y las maniobras en inglés de salida, rotonda e incorporación.
 - **Iconos propios para salida, rotonda e incorporación**, en las gafas y en el editor del HUD. Viajan en una versión nueva (14) del protocolo local; con un plugin anterior, la app envía el resto del diseño y lo indica en el editor.

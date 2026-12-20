@@ -16,7 +16,7 @@
   <img src="docs/assets/hud-message-1152.png" width="32%" alt="Glasses view: a message from a contact called Alex">
 </p>
 
-GlanceNative shows the notifications you choose from your Android phone on your **Even G2** glasses, filtered on the phone by rules you set. It has two parts that work together: the Android app **GlanceNative** and the plugin **GlanceNative for Even G2**, which runs inside Even App.
+GlanceNative shows the notifications you choose from your Android phone on your **Even G2** glasses, filtered on the phone by rules you set. It has two parts that work together: the Android app **GlanceNative** and the Even Hub plugin **GlanceNative**, which runs inside Even App.
 
 > **Independent project.** GlanceNative is not an official Even Realities app. It is not developed, sponsored or endorsed by Even Realities, nor affiliated with it. "Even", "Even Realities", "Even G2", "Even App" and "Even Hub" belong to their owners and are mentioned only to describe compatibility.
 
@@ -98,7 +98,7 @@ Android does not update an app signed with another key. If you have 0.9.5 or ear
 
 ## Plugin access
 
-The plugin **GlanceNative for Even G2** is in a private Beta of Even Hub, by invitation:
+The plugin **GlanceNative** is in a private Beta of Even Hub, by invitation:
 
 1. Write to **glancenative@gmail.com** from any address, giving **the email address of your Even account** (the one you use in Even App).
 2. The maintainer adds that account to the plugin's Beta by hand. There is no fixed delay: it may take some days.
@@ -112,7 +112,7 @@ Notifications are processed on your phone and their text is kept **in memory onl
 
 ## Known limitations
 
-- The interface is in **Spanish only** (app and plugin).
+- The interface is in **English and Spanish** (app and plugin).
 - **Up to 8 apps** configured at a time.
 - **The package name reaches Even App.** From L1, Even App can receive the package name (for example, `com.whatsapp`) of every authorized app, even when no text is sent. Replacing it with an alias is being considered for a future version, with no committed date ([PRIVACY.md](PRIVACY.md)).
 - **Locked phone: not fully verified.** With the default settings the plugin stops receiving when the phone locks and asks to clear the glasses, and normally resumes on return. This has not been fully verified on real hardware.

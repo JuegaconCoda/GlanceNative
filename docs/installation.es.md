@@ -2,13 +2,13 @@
 
 [English](installation.md) · **Español**
 
-> **Beta pública 0.9.2** ([notas](release-notes-0.9.2.es.md)). El APK está en la página Releases de este repositorio; el plugin se consigue por invitación (paso 2). También puedes [compilarlo tú](building.md).
+> **Versión 0.9.6** (notas en su release de GitHub). El APK está en la página Releases de este repositorio; el plugin se consigue por invitación (paso 2). También puedes [compilarlo tú](building.md).
 
 ## Qué necesitas
 
 - Un teléfono con Android 8.0 o posterior. Solo se ha probado un modelo físico.
 - Gafas Even G2, ya funcionando en Even App 2.2.10 o posterior.
-- La app Android **GlanceNative** y el plugin **GlanceNative for Even G2**. Funcionan juntos; uno solo no hace nada.
+- La app Android **GlanceNative** y el plugin **GlanceNative**. Funcionan juntos; uno solo no hace nada.
 
 ## 1. Instala la app
 
@@ -18,7 +18,7 @@
 
 ## 2. Consigue el plugin
 
-El plugin **GlanceNative for Even G2** está en una Beta privada de Even Hub, por invitación:
+El plugin **GlanceNative** está en una Beta privada de Even Hub, por invitación:
 
 1. Escribe a **glancenative@gmail.com** con el correo de tu cuenta de Even. No lo publiques nunca en un Issue: los Issues son públicos.
 2. Espera a que el mantenedor te añada. No hay un plazo fijo.

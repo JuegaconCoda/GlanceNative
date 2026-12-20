@@ -15,12 +15,12 @@ How official Android versions are published. The channel is GitHub Releases, sta
 6. The maintainer signs outside Gradle, with a key that is never in the repository or in CI.
 7. `apksigner verify --verbose --print-certs`: schemes v2 and v3, one signer, and the certificate in [SECURITY.md](../SECURITY.md).
 8. `aapt2 dump badging`: package, `versionCode` and `versionName`.
-9. Compute the SHA-256 of the signed APK. Install it **over** the previous version on a test phone and check that settings survive.
+9. Compute the SHA-256 of the signed APK. Install it **over** the previous version on a test phone and check that settings survive. Exception: 0.9.6 is the first version with the new certificate (see [SECURITY.md](../SECURITY.md)), so it cannot install over 0.9.5 or earlier; test it on a clean install instead.
 
 ## Publish
 
 10. Create the tag on a reviewed commit of the publication branch. GitHub attaches source archives of that tag automatically.
-11. Draft the release as a **pre-release**. Attach only the signed APK, named `GlanceNative-<version>-beta.apk` while in Beta (for example `GlanceNative-0.9.2-beta.apk`), and `SHA256SUMS.txt`.
+11. Draft the release. Up to 0.9.2 it was a **pre-release** with the APK named `GlanceNative-<version>-beta.apk`; from 0.9.6 it is a normal release marked latest, with the APK named `GlanceNative-<version>.apk` (for example `GlanceNative-0.9.6.apk`). Attach only the signed APK and `SHA256SUMS.txt`.
 12. Notes: what changes, requirements, matching plugin version, known limits, checksum, certificate, and a link to the [installation guide](installation.md).
 13. Download the attached APK, compare its SHA-256, and only then publish.
 
@@ -33,7 +33,7 @@ How official Android versions are published. The channel is GitHub Releases, sta
 
 ## Verifying against this source
 
-From 0.9.1 the maintainer's builds and this tree use the same names and texts, so the unsigned official APK and the official plugin package built from this tree are meant to be **byte-identical** to the maintainer's. Build as described in [building.md](building.md), then compare the SHA-256 of the unsigned APK (`app-release-unsigned.apk`) and of the plugin package with those in the [0.9.2 release notes](release-notes-0.9.2.md). From 0.9.2 this holds for any clone settings: the repository fixes its own line endings. The signed APK differs from the unsigned one only by the signature; verify it with `apksigner verify --print-certs` and compare the certificate fingerprint.
+From 0.9.1 the maintainer's builds and this tree use the same names and texts, so the unsigned official APK and the official plugin package built from this tree are meant to be **byte-identical** to the maintainer's. Build as described in [building.md](building.md), then compare the SHA-256 of the unsigned APK (`app-release-unsigned.apk`) and of the plugin package with those in the notes of the matching GitHub release (for 0.9.2, the [0.9.2 release notes](release-notes-0.9.2.md)). From 0.9.2 this holds for any clone settings: the repository fixes its own line endings. The signed APK differs from the unsigned one only by the signature; verify it with `apksigner verify --print-certs` and compare the certificate fingerprint.
 
 Versions up to 0.9.0 are not byte-identical to this tree (see the [0.9.0 notes](release-notes-0.9.0.md)): one internal package and hook object were named differently, and one connection hint. The manifest, permissions and resources were the same.
 
