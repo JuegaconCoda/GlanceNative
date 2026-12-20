@@ -103,7 +103,7 @@ El valor esperado está en las notas de la versión de la página Releases y en 
 
 SHA-256 de `GlanceNative-1.0.0.apk`:
 
-`@@APK_SHA256@@`
+`6d6fb8376e74fdfc488a53a26aef11e1dcff3b9a6601faf4660d03fb28a82bf3`
 
 El APK oficial va firmado con el certificado cuyo SHA-256 es `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99` (compruébalo con `apksigner verify --print-certs`: [SECURITY.es.md](SECURITY.es.md#verificar-un-apk-oficial)). También puedes [compilarlo tú](docs/building.md) y compararlo: el APK sin firmar compilado desde este repositorio es idéntico byte a byte al del mantenedor ([cómo](docs/releasing.md#verifying-against-this-source), en inglés).
 

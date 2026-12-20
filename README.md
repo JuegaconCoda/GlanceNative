@@ -103,7 +103,7 @@ The expected value is in the release notes on the Releases page and in `SHA256SU
 
 SHA-256 of `GlanceNative-1.0.0.apk`:
 
-`@@APK_SHA256@@`
+`6d6fb8376e74fdfc488a53a26aef11e1dcff3b9a6601faf4660d03fb28a82bf3`
 
 The official APK is signed with the certificate whose SHA-256 is `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99` (check it with `apksigner verify --print-certs`: [SECURITY.md](SECURITY.md#verifying-an-official-apk)). You can also [build it yourself](docs/building.md) and compare: the unsigned APK built from this repository is byte-identical to the maintainer's ([how](docs/releasing.md#verifying-against-this-source)).
 
