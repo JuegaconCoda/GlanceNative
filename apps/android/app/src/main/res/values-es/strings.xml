@@ -104,7 +104,7 @@
     <string name="preview_footer_compact">1 aviso / Compacta</string>
     <string name="preview_note">Composición orientativa. La tipografía y el paso de página se comprueban en las G2.</string>
     <string name="setup_requirements_title">Qué necesitas</string>
-    <string name="setup_requirements_why">Necesitas gafas Even G2 vinculadas en Even App, y el plugin «GlanceNative for Even G2» instalado en Even App (Even Hub). GlanceNative en el teléfono y el plugin en Even App trabajan juntos.</string>
+    <string name="setup_requirements_why">Necesitas gafas Even G2 vinculadas en Even App, y el plugin «GlanceNative» instalado en Even App (Even Hub). GlanceNative en el teléfono y el plugin en Even App trabajan juntos.</string>
     <string name="setup_access_title">Permite leer notificaciones</string>
     <string name="setup_access_why">Android solo deja leer avisos a una app que tú activas en sus ajustes. GlanceNative solo leerá las apps que elijas después, con el nivel de privacidad que decidas.</string>
     <string name="setup_access_action">Abrir acceso de Android</string>
@@ -127,7 +127,7 @@
     <string name="trouble_even_closed">Even App está cerrada</string>
     <string name="trouble_even_closed_text">La conexión se queda «Esperando a Even App». Abre Even App y el plugin GlanceNative; se conecta solo.</string>
     <string name="trouble_no_plugin">El plugin no está instalado</string>
-    <string name="trouble_no_plugin_text">Instala «GlanceNative for Even G2» en Even App y pega en él el código de vínculo de Sesión.</string>
+    <string name="trouble_no_plugin_text">Instala el plugin «GlanceNative» en Even App y pega en él el código de vínculo de Sesión.</string>
     <string name="trouble_glasses_off">Las gafas están desconectadas</string>
     <string name="trouble_glasses_off_text">GlanceNative sigue preparado en el teléfono. Reconecta las G2 en Even App; los avisos nuevos volverán a mostrarse.</string>
     <string name="trouble_access_removed">Android retiró el acceso a notificaciones</string>

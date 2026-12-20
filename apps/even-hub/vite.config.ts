@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite';
 import { transformOfficialDaily } from './html-transforms';
 
-// GlanceNative for Even G2 (the only plugin this tree builds). Use `npm run build:official`.
+// GlanceNative (the only plugin this tree builds). Use `npm run build:official`.
 export default defineConfig(() => {
   return {
     base: './',

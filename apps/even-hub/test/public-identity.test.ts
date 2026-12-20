@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-/** GlanceNative for Even G2: manifest, listing and visible texts of the Official plugin. */
+/** GlanceNative: manifest, listing and visible texts of the Official plugin. */
 const app = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const json = (name: string) => JSON.parse(readFileSync(path.join(app, name), 'utf8'));
 

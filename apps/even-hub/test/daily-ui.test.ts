@@ -2069,8 +2069,10 @@ test('19E.4 demo: the header clock follows the minute on a scene without a count
   const p = await unpairedPage();
   p.click('daily-demo'); await flush();
   await until(() => p.calls.draws.length > 0 && /DEMO/.test(previewOf(p)), 'first scene');
-  const drawn = p.calls.draws.length;
+  const drawn = p.calls.draws.length, before = previewOf(p).match(/\d{1,2}:\d{2}/)?.[0];
   await p.clock.advance(61_000); await flush(); await flush();
   assert.ok(p.calls.draws.length > drawn, 'the clock is redrawn within a minute');
   assert.match(previewOf(p), /DEMO/);
+  const after = previewOf(p).match(/\d{1,2}:\d{2}/)?.[0];
+  assert.ok(before && after && before !== after, `the header shows the new minute (${before} → ${after})`);
 });

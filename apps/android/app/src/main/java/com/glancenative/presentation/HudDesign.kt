@@ -220,7 +220,8 @@ internal object HudDesignStore {
      * carried no design because none applies at that protocol (a design made only of icons new in protocol 14).
      */
     @Synchronized fun markServed(design: String?, protocol: Int) {
-        val next = DesignDelivery(design, protocol)
+        // The design applied at that moment travels with the record: a later design never inherits this delivery.
+        val next = DesignDelivery(design, protocol, currentDesign)
         if (served.value != next) served.value = next
     }
 
@@ -233,7 +234,7 @@ internal object HudDesignStore {
         if (wire.v4 == null) return DesignDeliveryState.ORIGINAL
         return when {
             // Only the exact design this protocol expects counts: anything older is still pending.
-            last == null || last.design != wire.at(last.protocol) -> DesignDeliveryState.PENDING
+            last == null || last.applied != wire.v4 || last.design != wire.at(last.protocol) -> DesignDeliveryState.PENDING
             last.protocol >= 14 -> DesignDeliveryState.SENT
             last.protocol == 11 && partialAt11 -> DesignDeliveryState.SENT_PARTIAL
             last.protocol <= 10 && wire.v2 != wire.v1 -> DesignDeliveryState.PLUGIN_TOO_OLD
@@ -313,7 +314,7 @@ internal object HudDesignStore {
     }
 }
 
-internal data class DesignDelivery(val design: String?, val protocol: Int)
+internal data class DesignDelivery(val design: String?, val protocol: Int, val applied: String? = null)
 internal enum class DesignDeliveryState { ORIGINAL, PENDING, SENT, SENT_PARTIAL, PLUGIN_TOO_OLD, SENT_WITHOUT_NEW_ICONS }
 
 /** Icons of the catalog that only plugin 1.0.0 (protocol 14) knows: their own exit, roundabout and merge arrows. */

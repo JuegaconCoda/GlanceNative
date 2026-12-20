@@ -65,6 +65,9 @@ test('19E.4: exit and merge on the left use their glyph mirrored; the right side
   const unpack = (bytes: Uint8Array) => Array.from({ length: 12 }, (_, y) => Array.from({ length: 12 }, (_, x) => (bytes[(y * 12 + x) >> 1] >> ((x & 1) ? 4 : 0)) & 15));
   assert.deepEqual(unpack(left), unpack(right).map(row => [...row].reverse()));
   assert.notDeepEqual(unpack(left), unpack(right));
+  // A drawing from the HUD editor is never mirrored.
+  const drawn = 'f'.repeat(6) + '0'.repeat(138);
+  assert.deepEqual(unpack(contextIconPixels('exit', 12, drawn, true)), unpack(contextIconPixels('exit', 12, drawn)));
 });
 
 test('an imperial spelling in the text does not repeat the distance already shown', () => {

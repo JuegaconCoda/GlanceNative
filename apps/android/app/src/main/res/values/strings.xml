@@ -111,7 +111,7 @@
     <string name="preview_footer_compact">1 notification / Compact</string>
     <string name="preview_note">Approximate layout. Check the font and page turns on G2.</string>
     <string name="setup_requirements_title">What you need</string>
-    <string name="setup_requirements_why">You need Even G2 glasses paired in Even App, and the “GlanceNative for Even G2” plugin installed in Even App (Even Hub). GlanceNative on the phone and the plugin in Even App work together.</string>
+    <string name="setup_requirements_why">You need Even G2 glasses paired in Even App, and the “GlanceNative” plugin installed in Even App (Even Hub). GlanceNative on the phone and the plugin in Even App work together.</string>
     <string name="setup_access_title">Allow notification reading</string>
     <string name="setup_access_why">Android only lets an app read notifications if you turn on its access in Android settings. GlanceNative will only read notifications from the apps you choose next, at the privacy level you decide.</string>
     <string name="setup_access_action">Open Android access</string>
@@ -134,7 +134,7 @@
     <string name="trouble_even_closed">Even App is closed</string>
     <string name="trouble_even_closed_text">The connection stays at “Waiting for Even App”. Open Even App and the GlanceNative plugin; it connects by itself.</string>
     <string name="trouble_no_plugin">The plugin is not installed</string>
-    <string name="trouble_no_plugin_text">Install “GlanceNative for Even G2” in Even App and paste the pairing code from Session into it.</string>
+    <string name="trouble_no_plugin_text">Install the “GlanceNative” plugin in Even App and paste the pairing code from Session into it.</string>
     <string name="trouble_glasses_off">The glasses are disconnected</string>
     <string name="trouble_glasses_off_text">GlanceNative is still ready on the phone. Reconnect G2 in Even App; new notifications will show again.</string>
     <string name="trouble_access_removed">Android removed notification access</string>

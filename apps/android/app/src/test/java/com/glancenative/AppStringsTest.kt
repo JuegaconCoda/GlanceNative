@@ -33,6 +33,9 @@ class AppStringsTest {
     /** 19E.4: new texts with no 0.9.3 origin (the exit, roundabout and merge icons, and the editor note about them). */
     private val newIn19e4 = setOf("icon_exit", "icon_roundabout", "icon_merge", "hud_delivery_icons")
 
+    /** 19E.4 (D20): the plugin is called «GlanceNative» in Even Hub, so these texts no longer match their 0.9.3 origin. */
+    private val changedIn19e4 = setOf("setup_requirements_why", "trouble_no_plugin_text")
+
     /** name -> text; plurals as name#quantity. Android escapes are resolved. */
     private fun texts(folder: File): Map<String, Text> {
         val out = linkedMapOf<String, Text>()
@@ -166,7 +169,7 @@ class AppStringsTest {
         fun nested(part: String, file: String) = origin.any { other -> other[1] == file && other.drop(2).any { "\"$part\"" in it && inInventory(it, inventory[file].orEmpty()) } }
         for (row in origin) {
             val key = row[0]; val file = row[1]; val parts = row.drop(2)
-            if (key in changedIn19e3) { covered += key; continue }
+            if (key in changedIn19e3 || key in changedIn19e4) { covered += key; continue }
             val literals = inventory[file].orEmpty()
             if (parts.first().matches(Regex("""^(zero|one|two|few|many|other)=.*"""))) {
                 for (part in parts) {

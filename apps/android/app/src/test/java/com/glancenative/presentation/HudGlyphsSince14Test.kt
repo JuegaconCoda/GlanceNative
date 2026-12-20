@@ -48,12 +48,14 @@ class HudGlyphsSince14Test {
         assertEquals(DesignDeliveryState.ORIGINAL, state(WireDesigns(null, null, null, null), false, null))
         assertEquals(DesignDeliveryState.PENDING, state(onlyNew, true, null))
         // Plugin 0.1.20 (protocol 13): a design made only of new icons has nothing to send and is not pending forever.
-        assertEquals(DesignDeliveryState.SENT_WITHOUT_NEW_ICONS, state(onlyNew, true, DesignDelivery(null, 13)))
-        assertEquals(DesignDeliveryState.SENT, state(onlyNew, true, DesignDelivery(onlyNew.v4, 14)))
-        assertEquals(DesignDeliveryState.SENT_WITHOUT_NEW_ICONS, state(mixed, true, DesignDelivery(mixed.v3, 13)))
-        assertEquals(DesignDeliveryState.SENT, state(mixed, true, DesignDelivery(mixed.v4, 14)))
+        assertEquals(DesignDeliveryState.SENT_WITHOUT_NEW_ICONS, state(onlyNew, true, DesignDelivery(null, 13, onlyNew.v4)))
+        assertEquals(DesignDeliveryState.SENT, state(onlyNew, true, DesignDelivery(onlyNew.v4, 14, onlyNew.v4)))
+        assertEquals(DesignDeliveryState.SENT_WITHOUT_NEW_ICONS, state(mixed, true, DesignDelivery(mixed.v3, 13, mixed.v4)))
+        assertEquals(DesignDeliveryState.SENT, state(mixed, true, DesignDelivery(mixed.v4, 14, mixed.v4)))
         // A stale delivery (the design changed since) is still pending.
-        assertEquals(DesignDeliveryState.PENDING, state(onlyNew, true, DesignDelivery(old.v3, 13)))
-        assertEquals(DesignDeliveryState.SENT, state(old, false, DesignDelivery(old.v3, 13)))
+        assertEquals(DesignDeliveryState.PENDING, state(onlyNew, true, DesignDelivery(old.v3, 13, old.v4)))
+        assertEquals(DesignDeliveryState.SENT, state(old, false, DesignDelivery(old.v3, 13, old.v4)))
+        // No design was applied when the plugin last asked: a design made since is pending, even if it sends nothing at 13.
+        assertEquals(DesignDeliveryState.PENDING, state(onlyNew, true, DesignDelivery(null, 13, null)))
     }
 }
