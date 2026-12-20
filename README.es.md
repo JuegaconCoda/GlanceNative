@@ -20,7 +20,7 @@ GlanceNative muestra en tus gafas **Even G2** las notificaciones que elijas de t
 
 > **Proyecto independiente.** GlanceNative no es una app oficial de Even Realities. No está desarrollada, patrocinada ni avalada por Even Realities, ni afiliada a ella. «Even», «Even Realities», «Even G2», «Even App» y «Even Hub» son de sus titulares y se citan solo para indicar compatibilidad.
 
-> **Beta pública 0.9.2.** Es software en pruebas: puede fallar y solo se ha probado en un modelo de teléfono. No dependas solo de lo que muestran las gafas para nada importante. Versiones actuales: app Android 0.9.2 y plugin 0.1.18 ([notas de versión](docs/release-notes-0.9.2.es.md)). El proyecto se llamaba antes «Even Intelligence».
+> **Versión 0.9.6.** Sigue siendo software en pruebas: puede fallar y solo se ha probado en un modelo de teléfono. No dependas solo de lo que muestran las gafas para nada importante. Versiones actuales: app Android 0.9.6 y plugin 1.0.0 ([cambios](CHANGELOG.es.md)). La 0.9.6 tiene un certificado de firma nuevo: [desinstala antes las versiones anteriores](#cambio-de-certificado-de-firma). El proyecto se llamaba antes «Even Intelligence».
 
 ## Qué hace
 
@@ -53,7 +53,7 @@ Maquetas con datos de ejemplo: el texto es inventado y el fondo es una ilustraci
 | Teléfono | Android 8.0 (API 26) o posterior |
 | Gafas | Even G2, configuradas en Even App |
 | Even App | 2.2.10 o posterior, con plugins de Even Hub |
-| Idioma de la interfaz | Español |
+| Idioma de la interfaz | Inglés y español |
 | Probado de verdad | **Un solo teléfono: un Nothing Phone (2)**, con Even G2 reales; y emuladores Android (API 36 y 37) |
 
 No se han probado otros teléfonos. No se promete compatibilidad con todas las apps ni con todos los fabricantes.

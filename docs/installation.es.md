@@ -79,6 +79,6 @@ El código es un secreto: no lo compartas ni lo muestres en una captura. Si se f
 
 ## Actualizar y desinstalar
 
-- **Actualizar:** instala el APK nuevo encima del anterior; se conservan tus ajustes. Solo pueden actualizarlo APK firmados con el mismo certificado.
+- **Actualizar:** instala el APK nuevo encima del anterior; se conservan tus ajustes. Solo pueden actualizarlo APK firmados con el mismo certificado. **Excepción: la 0.9.6** tiene un certificado nuevo, así que desinstala antes cualquier versión anterior (se pierde su configuración; consulta [SECURITY.es.md](../SECURITY.es.md)).
 - **Volver** a una versión anterior exige desinstalar, y eso borra tus ajustes.
 - **Desinstalar:** Android borra los datos de la app. El plugin conserva su vínculo hasta que lo quites en Even App.

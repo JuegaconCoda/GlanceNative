@@ -81,6 +81,6 @@ The code is a secret: do not share it or show it in a screenshot. If it leaks, u
 
 ## Update and uninstall
 
-- **Update:** install the newer APK over the old one; your settings are kept. Only APKs signed with the same certificate can update it.
+- **Update:** install the newer APK over the old one; your settings are kept. Only APKs signed with the same certificate can update it. **Exception: 0.9.6** has a new certificate, so uninstall any earlier version first (its settings are lost; see [SECURITY.md](../SECURITY.md)).
 - **Going back** to an older version requires uninstalling, which deletes your settings.
 - **Uninstall:** Android deletes the app's data. The plugin keeps its link until you remove it in Even App.

@@ -6,7 +6,7 @@ Las versiones hasta la 0.9.1 fueron candidatas de desarrollo y nunca se publicar
 
 ## 0.9.6 (65) · plugin 1.0.0
 
-La primera versión publicada desde la 0.9.2. Incluye las candidatas sin publicar de abajo (0.9.3 y 0.9.4), además de la 0.9.5 y el plugin 0.1.20, que no tuvieron entrada propia y nunca se publicaron.
+La primera versión publicada desde la 0.9.2. Incluye las entradas sin publicar de abajo (0.9.3, 0.9.4 y plugin 0.1.18), además de la 0.9.5 y el plugin 0.1.20, que no tuvieron entrada propia y nunca se publicaron.
 
 - **Certificado de firma nuevo.** El APK va firmado con un certificado nuevo (SHA-256 `0e9e8247d174e82586e8f5c5c42791cd36f9bac6b8a4ebb31d9784aff0cd7d99`), porque la clave del antiguo ya no se podía usar. Android no actualiza una app firmada con otra clave: **desinstala cualquier versión anterior (la 0.9.2 o una compilación más antigua) antes de instalar la 0.9.6**. Se pierde su configuración; vuelve a vincular la app y el plugin. Consulta [SECURITY.es.md](SECURITY.es.md#verificar-un-apk-oficial).
 - **Plugin 1.0.0, una app nueva de Even Hub** (`com.glancenative.hub`). Vuelve a vincularlo desde la app Android; el registro anterior del plugin se queda como estaba.

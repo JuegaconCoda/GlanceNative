@@ -20,7 +20,7 @@ GlanceNative shows the notifications you choose from your Android phone on your 
 
 > **Independent project.** GlanceNative is not an official Even Realities app. It is not developed, sponsored or endorsed by Even Realities, nor affiliated with it. "Even", "Even Realities", "Even G2", "Even App" and "Even Hub" belong to their owners and are mentioned only to describe compatibility.
 
-> **Public Beta 0.9.2.** This is test software: it may fail, and it has been tested on a single phone model. Do not rely only on what the glasses show for anything important. Current versions: Android app 0.9.2, plugin 0.1.18 ([release notes](docs/release-notes-0.9.2.md)). The project was formerly called "Even Intelligence".
+> **Version 0.9.6.** This is still test software: it may fail, and it has been tested on a single phone model. Do not rely only on what the glasses show for anything important. Current versions: Android app 0.9.6 and plugin 1.0.0 ([changelog](CHANGELOG.md)). 0.9.6 has a new signing certificate: [uninstall earlier versions first](#signing-certificate-change). The project was formerly called "Even Intelligence".
 
 ## What it does
 
@@ -53,7 +53,7 @@ Mock-ups with sample data: the text is made up and the background is a blurred i
 | Phone | Android 8.0 (API 26) or later |
 | Glasses | Even G2, set up in Even App |
 | Even App | 2.2.10 or later, with Even Hub plugins |
-| Interface language | Spanish |
+| Interface language | English and Spanish |
 | Actually tested | **One phone only: a Nothing Phone (2)**, with real Even G2; plus Android emulators (API 36 and 37) |
 
 Other phones have not been tested. Compatibility with every Android app or manufacturer is not promised.

@@ -2,7 +2,7 @@
 
 [English](PRIVACY.md) · **Español**
 
-> Se aplica a la Beta pública: app Android 0.9.2 y plugin 0.1.18. Describe el comportamiento verificado de este código. No ha tenido revisión jurídica.
+> Se aplica a la app Android 0.9.6 y al plugin 1.0.0 (ID de Even Hub `com.glancenative.hub`); el modo demostración del plugin solo usa datos inventados incluidos en el propio plugin. Describe el comportamiento verificado de este código. No ha tenido revisión jurídica.
 >
 > **Responsable:** el mantenedor de GlanceNative, un desarrollador voluntario particular que publica con el nombre del proyecto. **Contacto de privacidad:** glancenative@gmail.com.
 
