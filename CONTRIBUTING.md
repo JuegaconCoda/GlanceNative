@@ -7,7 +7,7 @@ Thank you for your interest. GlanceNative is maintained by one volunteer, so thi
 - **Bugs and ideas:** open an Issue with its form. English and Spanish are both fine.
 - **Pull requests:** please **open an Issue first** and wait for a reply before writing code. A pull request without a prior Issue may be closed.
 - **Security problems:** never in public. Read [SECURITY.md](SECURITY.md).
-- **Plugin access:** by email, never in an Issue ([README](README.md#plugin-access)).
+- **Plugin:** installed from Even Hub; questions by email, never in an Issue ([README](README.md#plugin-access)).
 
 Never include real notification contents, contact names, link codes (`EIO.…`), passwords, keys, unreviewed logs or screenshots with personal data.
 

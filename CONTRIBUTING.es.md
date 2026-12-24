@@ -7,7 +7,7 @@ Gracias por tu interés. GlanceNative la mantiene una sola persona voluntaria, a
 - **Fallos e ideas:** abre un Issue con su formulario. Vale en español o en inglés.
 - **Pull requests:** **abre antes un Issue** y espera respuesta antes de escribir código. Un pull request sin Issue previo puede cerrarse.
 - **Problemas de seguridad:** nunca en público. Lee [SECURITY.es.md](SECURITY.es.md).
-- **Acceso al plugin:** por correo, nunca en un Issue ([README](README.es.md#acceso-al-plugin)).
+- **Plugin:** se instala desde Even Hub; las dudas, por correo, nunca en un Issue ([README](README.es.md#acceso-al-plugin)).
 
 No incluyas nunca contenido real de notificaciones, nombres de contactos, códigos de vínculo (`EIO.…`), contraseñas, claves, registros sin revisar ni capturas con datos personales.
 

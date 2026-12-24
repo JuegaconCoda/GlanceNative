@@ -86,9 +86,9 @@ Los diagnósticos muestran estados, códigos fijos y contadores, sin texto de av
 - *Quitar* elimina una imagen de tus gafas.
 - Desinstalar elimina todos los datos de la app. Los del plugin siguen en Even App hasta que los quites allí.
 
-## Contacto con el proyecto y acceso al plugin
+## Contacto con el proyecto
 
-Mientras el plugin esté pendiente de la revisión de Even Hub y solo disponible en una Beta privada, lo consigues escribiendo a glancenative@gmail.com con el correo de tu cuenta de Even. El mantenedor lo usa solo para añadirte a la Beta del plugin en Even Hub (donde lo trata Even Realities según sus condiciones) y, si lo pides, para avisarte de versiones nuevas. No se publica, no se vende ni se comparte con nadie más, y nunca se guarda en este repositorio. Pide en esa misma dirección que se borre; eso también retira tu acceso a la Beta. Cuando el plugin esté en el catálogo público, no hará falta ningún correo para conseguirlo; esa dirección queda solo para contacto, avisos de seguridad y, si lo pides, novedades de versiones. No publiques tu dirección en un Issue público.
+El plugin se instala desde Even Hub y no necesita ningún correo. Si te dieron acceso a su Beta privada anterior escribiendo a glancenative@gmail.com con el correo de tu cuenta de Even, el mantenedor lo usa solo para añadirte a la Beta del plugin en Even Hub (donde lo trata Even Realities según sus condiciones) y, si lo pides, para avisarte de versiones nuevas. No se publica, no se vende ni se comparte con nadie más, y nunca se guarda en este repositorio. Pide en esa misma dirección que se borre; eso también retira tu acceso a la Beta. Esa dirección queda para contacto, avisos de seguridad y, si lo pides, novedades de versiones. No publiques tu dirección en un Issue público.
 
 Los Issues de GitHub son públicos y se rigen por las condiciones de GitHub. El formulario *Reportar un problema* (Google Forms) lo trata Google según sus condiciones; el mantenedor lee las respuestas.
 

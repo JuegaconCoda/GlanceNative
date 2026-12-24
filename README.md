@@ -22,10 +22,6 @@ GlanceNative shows the notifications you choose from your Android phone on your 
 
 > **Version 1.0.0.** The first stable version of the Android app, working with plugin 1.0.0 ([changelog](CHANGELOG.md)). It is free software maintained by one person: it may still fail on phones other than the ones it was tested on, so do not rely only on what the glasses show for anything important. If you had a version older than 0.9.6, you must [uninstall it first](#signing-certificate-change), on **every** user and profile of the phone. The project was formerly called "Even Intelligence".
 
-<!-- RELEASE-PENDING:start -->
-> **Release status.** Version 1.0.0 will be published on the Releases page once Even Hub approves the plugin. Until then, the newest download there is **0.9.6**, which has the same certificate and works with the same plugin; 1.0.0 then updates it in place. The SHA-256 of `GlanceNative-0.9.6.apk` is `4256a6c3554663ff6ceb9ba9394d6e3967064ca42a69647a14abc375ee2b213d`; the 1.0.0 value below applies only once 1.0.0 is published.
-<!-- RELEASE-PENDING:end -->
-
 ## What it does
 
 - **You choose what reaches the glasses.** No app is authorized by default. Each one has a privacy level: L0 nothing, L1 only that there is a notice, L2 title, L3 title and text, L4 standard fields.
@@ -120,15 +116,7 @@ Android does not update an app signed with another key. If you have 0.9.2 (or an
 
 The plugin **GlanceNative** (Even Hub ID `com.glancenative.hub`, version 1.0.0) is the part that runs inside Even App. It is a new Even Hub app: the earlier one is no longer used, so the link is created again.
 
-<!-- EVEN-HUB-REVIEW:start -->
-**Status: waiting for Even Hub's review.** It is not in the public catalog yet. Until it is approved, it is available in a private Beta, by invitation:
-
-1. Write to **glancenative@gmail.com** from any address, giving **the email address of your Even account** (the one you use in Even App).
-2. The maintainer adds that account to the plugin's Beta by hand. There is no fixed delay: it may take some days.
-3. When you are added, accept the invitation in Even App and install the plugin from there.
-
-**Do not post your email address in an Issue**: Issues are public. Your address is used only to give you access to the Beta, and you can ask for it to be removed at the same address ([PRIVACY.md](PRIVACY.md)).
-<!-- EVEN-HUB-REVIEW:end -->
+**Status: published.** Install it from the [GlanceNative page in Even Hub](https://hub.evenrealities.com/hub/com.glancenative.hub/store-listing), inside Even App. No invitation or email is needed.
 
 Without a link to the Android app, the plugin offers **Try demo**: a walk through its main screens with invented data, marked DEMO, with no network and no notifications.
 

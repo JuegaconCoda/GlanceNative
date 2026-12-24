@@ -86,9 +86,9 @@ Diagnostics show states, fixed codes and counters, without notification text, an
 - *Quitar* deletes a picture of your glasses.
 - Uninstalling deletes all the app's data. The plugin's data stays in Even App until you remove it there.
 
-## Contacting the project and plugin access
+## Contacting the project
 
-While the plugin is waiting for Even Hub's review and is available only in a private Beta, you get it by writing to glancenative@gmail.com with the email address of your Even account. The maintainer uses it only to add you to the plugin's Beta in Even Hub (where Even Realities processes it under its terms) and, if you ask, to tell you about new versions. It is not published, sold or shared with anyone else, and it is never put in this repository. Ask at the same address to have it removed; that also removes your Beta access. Once the plugin is in the public catalog, no email is needed to get it; this address stays only for contact, security reports and, if you ask, news of new versions. Do not post your address in a public Issue.
+The plugin is installed from Even Hub and needs no email. If you were given access to its earlier private Beta by writing to glancenative@gmail.com with the email address of your Even account, the maintainer used that address only to add you to the Beta in Even Hub (where Even Realities processes it under its terms) and, if you ask, to tell you about new versions. It is not published, sold or shared with anyone else, and it is never put in this repository. Ask at the same address to have it removed; that also removes your Beta access. This address stays for contact, security reports and, if you ask, news of new versions. Do not post your address in a public Issue.
 
 Issues on GitHub are public and governed by GitHub's terms. The *Reportar un problema* form (Google Forms) is processed by Google under its terms; the maintainer reads the answers.
 

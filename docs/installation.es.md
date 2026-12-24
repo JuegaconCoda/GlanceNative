@@ -3,8 +3,6 @@
 [English](installation.md) · **Español**
 
 > **Versión 1.0.0** (notas en su release de GitHub). El APK está en la página Releases de este repositorio; el plugin se explica en el paso 2. También puedes [compilarlo tú](building.md).
->
-> <!-- RELEASE-PENDING:start -->**Estado de la publicación.** La 1.0.0 se publicará en la página Releases cuando Even Hub apruebe el plugin. Hasta entonces, la descarga más reciente es la 0.9.6 (mismo certificado, mismo plugin): donde esta guía dice `GlanceNative-1.0.0.apk`, usa `GlanceNative-0.9.6.apk` y su SHA-256 publicado, y actualiza a la 1.0.0 más tarde.<!-- RELEASE-PENDING:end -->
 
 La app y el plugin están en inglés y en español, y siguen el idioma de tu teléfono (o el que elijas en *Ajustes → Idioma*). Cada botón se da como **español** (*inglés*), para que puedas seguir la guía sea cual sea el idioma de tu app.
 
@@ -76,13 +74,7 @@ Cuando ningún usuario la tenga, instala la versión nueva (paso 1).
 
 El plugin **GlanceNative** (identificador de Even Hub `com.glancenative.hub`) se ejecuta dentro de Even App. Es una app nueva de Even Hub, así que el vínculo se crea de nuevo aunque hubieras usado un plugin anterior.
 
-<!-- EVEN-HUB-REVIEW:start -->
-Está pendiente de la revisión de Even Hub y todavía no está en el catálogo público. Hasta que lo aprueben, se consigue en una Beta privada, por invitación:
-
-1. Escribe a **glancenative@gmail.com** con el correo de tu cuenta de Even. No lo publiques nunca en un Issue: los Issues son públicos.
-2. Espera a que el mantenedor te añada. No hay un plazo fijo.
-3. Acepta la invitación en Even App e instala el plugin desde ahí.
-<!-- EVEN-HUB-REVIEW:end -->
+Instálalo desde la [página de GlanceNative en Even Hub](https://hub.evenrealities.com/hub/com.glancenative.hub/store-listing), dentro de Even App. No hace falta invitación ni correo.
 
 Puedes probar el plugin sin la app Android: sin vínculo, ofrece **Ver demostración**, un recorrido por sus pantallas con datos inventados, marcado DEMO.
 
